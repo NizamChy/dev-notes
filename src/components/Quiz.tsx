@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import type { QuizQuestion } from "@/lib/content";
+import { t, type Lang } from "@/lib/i18n";
 
-export function Quiz({ questions }: { questions: QuizQuestion[] }) {
+export function Quiz({ questions, lang }: { questions: QuizQuestion[]; lang: Lang }) {
+  const d = t(lang);
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
 
   const answered = picked.filter((p) => p !== null).length;
@@ -45,7 +47,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
               </fieldset>
               {done && (
                 <p className={`verdict${right ? "" : " missed"}`} aria-live="polite">
-                  <span className="margin-note">{right ? "thik!" : "hoyni."}</span>
+                  <span className="margin-note">{right ? d.right : d.wrong}</span>
                   {q.explain}
                 </p>
               )}
@@ -57,12 +59,12 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
       <div className="score">
         <span aria-live="polite">
           {answered === 0
-            ? `${questions.length} questions. Pick an answer to check it.`
-            : `${correct} correct out of ${answered} answered (${questions.length} total)`}
+            ? d.quizIdle(questions.length)
+            : d.quizScore(correct, answered, questions.length)}
         </span>
         {answered > 0 && (
           <button type="button" className="button quiet" onClick={() => setPicked(questions.map(() => null))}>
-            Start over
+            {d.startOver}
           </button>
         )}
       </div>

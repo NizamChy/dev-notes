@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { t, type Lang } from "@/lib/i18n";
 
 const key = (topic: string) => `dev-notes:read:${topic}`;
 const EVENT = "dev-notes:progress";
@@ -76,31 +77,31 @@ export function Tick({ fresh = false }: { fresh?: boolean }) {
 }
 
 /** Margin tick next to a section in the topic list. */
-export function SectionTick({ topic, slug }: { topic: string; slug: string }) {
+export function SectionTick({ topic, slug, lang }: { topic: string; slug: string; lang: Lang }) {
   const read = useReadSections(topic);
   if (!read.includes(slug)) return null;
   return (
     <span className="tick-slot">
       <Tick />
-      <span className="visually-hidden">Read</span>
+      <span className="visually-hidden">{t(lang).readLabel}</span>
     </span>
   );
 }
 
 /** Handwritten "5/16" in the margin of the home page. */
-export function TopicProgress({ topic, slugs }: { topic: string; slugs: string[] }) {
+export function TopicProgress({ topic, slugs, lang }: { topic: string; slugs: string[]; lang: Lang }) {
   const read = useReadSections(topic);
   const done = slugs.filter((s) => read.includes(s)).length;
   if (done === 0) return null;
   return (
-    <span className="progress-hand margin-note" aria-label={`${done} of ${slugs.length} sections read`}>
-      {done === slugs.length ? "done!" : `${done}/${slugs.length}`}
+    <span className="progress-hand margin-note" aria-label={t(lang).progressLabel(done, slugs.length)}>
+      {done === slugs.length ? t(lang).progressDone : `${done}/${slugs.length}`}
     </span>
   );
 }
 
 /** Tick in the margin beside the section title, plus the button that toggles it. */
-export function MarkRead({ topic, slug }: { topic: string; slug: string }) {
+export function MarkRead({ topic, slug, lang }: { topic: string; slug: string; lang: Lang }) {
   const read = useReadSections(topic);
   const done = read.includes(slug);
   return (
@@ -110,7 +111,7 @@ export function MarkRead({ topic, slug }: { topic: string; slug: string }) {
       aria-pressed={done}
       onClick={() => setRead(topic, slug, !done)}
     >
-      {done ? "Read ✓ (undo)" : "Mark as read"}
+      {done ? t(lang).readUndo : t(lang).markRead}
     </button>
   );
 }

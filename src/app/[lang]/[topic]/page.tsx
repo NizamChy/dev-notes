@@ -1,35 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSections, getTopic, getTopics } from "@/lib/content";
+import { getSections, getTopic, getTopicSlugs } from "@/lib/content";
+import { LANGS, LANG_LABEL, isLang, t } from "@/lib/i18n";
 import { SectionTick } from "@/components/progress";
 
-type Props = { params: Promise<{ topic: string }> };
+type Props = { params: Promise<{ lang: string; topic: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getTopics().map((t) => ({ topic: t.slug }));
+  return LANGS.flatMap((lang) => getTopicSlugs().map((topic) => ({ lang, topic })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const topic = getTopic((await params).topic);
+  const { lang, topic: slug } = await params;
+  const topic = isLang(lang) ? getTopic(slug, lang) : null;
   return topic ? { title: topic.title, description: topic.summary } : {};
 }
 
 export default async function TopicPage({ params }: Props) {
-  const slug = (await params).topic;
-  const topic = getTopic(slug);
+  const { lang, topic: slug } = await params;
+  if (!isLang(lang)) notFound();
+  const topic = getTopic(slug, lang);
   if (!topic) notFound();
-  const sections = getSections(slug);
+  const d = t(lang);
+  const sections = getSections(slug, lang);
 
   return (
     <>
       <p className="crumbs">
-        <Link href="/">All topics</Link>
+        <Link href={`/${lang}`}>{d.allTopics}</Link>
       </p>
       <h1>{topic.title}</h1>
       <p className="lede">{topic.summary}</p>
+      {topic.lang !== lang && <p className="fallback">{d.fallback(LANG_LABEL[topic.lang])}</p>}
 
       {topic.links.length > 0 && (
         <p className="links">
@@ -43,24 +48,24 @@ export default async function TopicPage({ params }: Props) {
 
       <div className="practice">
         {topic.quizCount > 0 && (
-          <Link className="button" href={`/${slug}/quiz`}>
-            Take the quiz ({topic.quizCount})
+          <Link className="button" href={`/${lang}/${slug}/quiz`}>
+            {d.takeQuiz} ({topic.quizCount})
           </Link>
         )}
         {topic.flashcardCount > 0 && (
-          <Link className="button" href={`/${slug}/flashcards`}>
-            Viva flashcards ({topic.flashcardCount})
+          <Link className="button" href={`/${lang}/${slug}/flashcards`}>
+            {d.flashcards} ({topic.flashcardCount})
           </Link>
         )}
       </div>
 
-      <h2>Guide</h2>
+      <h2>{d.guide}</h2>
       <ol className="sections">
         {sections.map((s) => (
           <li key={s.slug}>
-            <SectionTick topic={slug} slug={s.slug} />
+            <SectionTick topic={slug} slug={s.slug} lang={lang} />
             <span className="num">{s.number}.</span>
-            <Link href={`/${slug}/${s.slug}`}>{s.title}</Link>
+            <Link href={`/${lang}/${slug}/${s.slug}`}>{s.title}</Link>
             {s.summary && <span className="sum">{s.summary}</span>}
           </li>
         ))}

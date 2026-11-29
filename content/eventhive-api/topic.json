@@ -1,9 +1,13 @@
 {
   "title": "EventHive API",
-  "summary": "An event and ticket booking REST API in Express 5, TypeScript and raw PostgreSQL. Covers layered modules, JWT auth, role checks, parameterized SQL, transactions with row locks and deployment on Vercel with Neon.",
+  "summary": {
+    "en": "An event and ticket booking REST API in Express 5, TypeScript and raw PostgreSQL. Covers layered modules, JWT auth, role checks, parameterized SQL, transactions with row locks and deployment on Vercel with Neon.",
+    "banglish": "Express 5, TypeScript ar raw PostgreSQL diye banano event ar ticket booking REST API. Layered module, JWT auth, role check, parameterized SQL, row lock shoho transaction ar Vercel + Neon e deploy, shob ache.",
+    "bn": "Express 5, TypeScript আর raw PostgreSQL দিয়ে বানানো event ও ticket booking REST API। Layered module, JWT auth, role check, parameterized SQL, row lock সহ transaction আর Vercel + Neon-এ deploy, সবই আছে।"
+  },
   "tags": ["Express 5", "TypeScript", "PostgreSQL", "JWT", "Zod"],
   "links": [
-    { "label": "Source code", "url": "https://github.com/NizamChy/eventhive-api" },
+    { "label": "GitHub", "url": "https://github.com/NizamChy/eventhive-api" },
     { "label": "Live API", "url": "https://eventhive-api-nizamchy.vercel.app" }
   ],
   "updated": "2026-11-29"
