@@ -1,0 +1,136 @@
+[
+  {
+    "q": "Which layer contains the SQL queries?",
+    "options": ["route", "controller", "service", "repository"],
+    "answer": 3,
+    "explain": "The repository only runs parameterized SQL and returns rows. The service checks business rules, and the controller handles HTTP."
+  },
+  {
+    "q": "On login, why do a wrong email and a wrong password get the same message ('Invalid email or password')?",
+    "options": [
+      "To keep the code short",
+      "So an attacker can't tell which emails are registered (user enumeration)",
+      "The spec allows only one message for 401",
+      "bcrypt can't return different messages"
+    ],
+    "answer": 1,
+    "explain": "With different messages, an attacker could try a list of emails and find the registered users. The same message stops that."
+  },
+  {
+    "q": "You have a valid token, but your role is attendee and you call POST /events. Which status do you get?",
+    "options": ["400", "401", "403", "404"],
+    "answer": 2,
+    "explain": "401 means 'I don't know who you are'. Here the server knows who you are, but you're not an organizer, so it's 403 Forbidden."
+  },
+  {
+    "q": "What is the main benefit of a pg Pool?",
+    "options": [
+      "It caches queries automatically",
+      "It keeps connections open and reuses them, saving the TCP + SSL + auth cost each time",
+      "It stops SQL injection",
+      "It runs transactions automatically"
+    ],
+    "answer": 1,
+    "explain": "Opening a new connection is expensive. The pool keeps a few connections open, and max also protects the DB's connection limit."
+  },
+  {
+    "q": "In the withTransaction helper, why is client.release() in the finally block?",
+    "options": [
+      "COMMIT needs it",
+      "So the connection goes back to the pool whether or not there was an error, and doesn't leak",
+      "It has to run before ROLLBACK",
+      "Otherwise TypeScript gives an error"
+    ],
+    "answer": 1,
+    "explain": "Without release, the connection never goes back to the pool. After a few requests the pool runs dry and new requests hang."
+  },
+  {
+    "q": "When two people try to book the last 1 seat at the same time, how is overselling prevented?",
+    "options": [
+      "With Zod validation",
+      "With a global variable lock in JS",
+      "By locking the event row with SELECT ... FOR UPDATE inside a transaction",
+      "Nothing is needed besides the CHECK constraint"
+    ],
+    "answer": 2,
+    "explain": "FOR UPDATE locks the row. The second transaction waits until the first one COMMITs, then sees 0 seats and gets 400. The CHECK constraint is the last line of protection, but it would give a 500 error."
+  },
+  {
+    "q": "Booking, update, delete and cancel all lock the event first, then the booking. Why?",
+    "options": [
+      "The event table is bigger, so it goes first",
+      "Keeping the same lock order everywhere prevents deadlocks",
+      "It's a PostgreSQL rule",
+      "To improve performance"
+    ],
+    "answer": 1,
+    "explain": "If one transaction locks in A→B order and another in B→A order, both can wait forever. Using the same order prevents that."
+  },
+  {
+    "q": "Which query is safe from SQL injection? A: putting the email into the string (WHERE email = '${email}'). B: WHERE email = $1, with the value [email] sent separately.",
+    "options": ["A", "B", "Both", "Neither"],
+    "answer": 1,
+    "explain": "With the $1 placeholder, the query text and the value travel separately, so the value is never read as SQL code."
+  },
+  {
+    "q": "In the dynamic PATCH, column names are put into the SQL text. Why is that safe?",
+    "options": [
+      "Zod escapes the column names",
+      "The column names come from a fixed whitelist, not from user input",
+      "pg escapes column names automatically",
+      "It's not safe, it's a bug"
+    ],
+    "answer": 1,
+    "explain": "The UPDATABLE_COLUMNS list is fixed in our code. The user only sends values, and values always go through $n."
+  },
+  {
+    "q": "An event has 50 seats and 10 tickets are sold. If you set total_seats to 60, what is available_seats?",
+    "options": ["60", "50", "40", "10"],
+    "answer": 1,
+    "explain": "available = new total − already sold = 60 − 10 = 50."
+  },
+  {
+    "q": "Why is total_price calculated in SQL ($4::numeric * $3::int) instead of in JS?",
+    "options": [
+      "SQL is faster",
+      "JS floats have rounding errors (1500.10 * 3 = 4500.2999...), NUMERIC is exact",
+      "pg can't return numbers",
+      "The spec says to use SQL"
+    ],
+    "answer": 1,
+    "explain": "NUMERIC is an exact decimal. So money math is done in PostgreSQL, and the result comes back as the string '4500.30'."
+  },
+  {
+    "q": "Why don't controllers need try/catch in Express 5?",
+    "options": [
+      "Express 5 ignores errors",
+      "Express 5 sends the rejected promise of an async handler to next(err) by itself",
+      "Zod catches all errors",
+      "AppError sends the response by itself"
+    ],
+    "answer": 1,
+    "explain": "Express 4 needed a catchAsync wrapper. Express 5 forwards async errors to the error middleware automatically."
+  },
+  {
+    "q": "How does Express recognize error handler middleware?",
+    "options": [
+      "If it's named errorHandler",
+      "If it's registered with app.useError()",
+      "If it has 4 parameters (err, req, res, next)",
+      "If it's placed before all routes"
+    ],
+    "answer": 2,
+    "explain": "Express looks at the function's parameter count. With 4 it's an error handler, and it must be registered after all routes."
+  },
+  {
+    "q": "Which statement about the JWT payload is correct?",
+    "options": [
+      "The payload is encrypted, so you can store a password in it",
+      "The payload is only signed; anyone can decode and read it, but if it's changed the signature won't match",
+      "The server stores the payload in a session",
+      "Changing the payload makes the token more valid"
+    ],
+    "answer": 1,
+    "explain": "A JWT is signed, not encrypted. So only the id and role go in it. If it's changed, the HMAC signature won't match and verify fails."
+  }
+]

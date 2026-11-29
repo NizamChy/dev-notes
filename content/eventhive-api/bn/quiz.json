@@ -1,0 +1,136 @@
+[
+  {
+    "q": "কোন layer এ SQL query লেখা হয়?",
+    "options": ["route", "controller", "service", "repository"],
+    "answer": 3,
+    "explain": "Repository শুধু parameterized SQL চালায় আর row return করে। Service business rule check করে, controller HTTP এর কাজ করে।"
+  },
+  {
+    "q": "Login এ email ভুল আর password ভুল, দুইটা case এ একই message ('Invalid email or password') কেন?",
+    "options": [
+      "Code ছোট রাখার জন্য",
+      "Attacker যেন বুঝতে না পারে কোন email registered (user enumeration)",
+      "Spec এ 401 এর জন্য একটাই message allowed",
+      "bcrypt আলাদা message দিতে পারে না"
+    ],
+    "answer": 1,
+    "explain": "আলাদা message দিলে attacker email এর list try করে registered user খুঁজে বের করতে পারত। একই message দিলে সেটা বন্ধ হয়।"
+  },
+  {
+    "q": "Token আছে, valid, কিন্তু attendee role দিয়ে POST /events করলে কোন status আসে?",
+    "options": ["400", "401", "403", "404"],
+    "answer": 2,
+    "explain": "401 মানে 'তুমি কে জানি না'। এখানে server জানে তুমি কে, কিন্তু তুমি organizer না, তাই 403 Forbidden।"
+  },
+  {
+    "q": "pg Pool এর মূল সুবিধা কী?",
+    "options": [
+      "Query automatic cache করে",
+      "Connection খোলা রেখে reuse করে, প্রতিবার TCP + SSL + auth এর খরচ বাঁচায়",
+      "SQL injection আটকায়",
+      "Transaction automatic চালায়"
+    ],
+    "answer": 1,
+    "explain": "নতুন connection খুলতে অনেক খরচ। Pool কিছু connection খোলা রাখে, আর max দিয়ে DB এর connection limit ও রক্ষা করে।"
+  },
+  {
+    "q": "withTransaction helper এ client.release() কেন finally block এ?",
+    "options": [
+      "COMMIT এর জন্য লাগে",
+      "Error হোক বা না হোক, connection যেন pool এ ফেরত যায় আর leak না হয়",
+      "ROLLBACK এর আগে চালাতে হয়",
+      "না হলে TypeScript error দেয়"
+    ],
+    "answer": 1,
+    "explain": "Release না করলে connection pool এ ফেরত যায় না। কিছু request এর পর pool খালি হয়ে যায় আর নতুন request আটকে থাকে।"
+  },
+  {
+    "q": "দুইজন একই সময়ে শেষ 1 টা seat book করতে গেলে oversell কীভাবে আটকানো হয়?",
+    "options": [
+      "Zod validation দিয়ে",
+      "JS এ একটা global variable lock দিয়ে",
+      "Transaction এর মধ্যে SELECT ... FOR UPDATE দিয়ে event row lock করে",
+      "CHECK constraint ছাড়া আর কিছু লাগে না"
+    ],
+    "answer": 2,
+    "explain": "FOR UPDATE row টা lock করে। দ্বিতীয় transaction প্রথমটার COMMIT পর্যন্ত অপেক্ষা করে, তারপর 0 seat দেখে 400 পায়। CHECK constraint শেষ সুরক্ষা, কিন্তু তাতে 500 error আসত।"
+  },
+  {
+    "q": "Booking, update, delete, cancel সব জায়গায় আগে event, তারপর booking lock করা হয়। কেন?",
+    "options": [
+      "Event table বড়, তাই আগে",
+      "সব জায়গায় একই lock order রাখলে deadlock হয় না",
+      "PostgreSQL এর নিয়ম",
+      "Performance বাড়ানো"
+    ],
+    "answer": 1,
+    "explain": "এক transaction A→B আর আরেকটা B→A order এ lock নিলে দুইজনই চিরকাল অপেক্ষা করতে পারে। একই order এ নিলে সেটা হয় না।"
+  },
+  {
+    "q": "কোন query টা SQL injection থেকে safe? A: string এ email বসানো (WHERE email = '${email}')। B: WHERE email = $1, আর value [email] আলাদা পাঠানো।",
+    "options": ["A", "B", "দুইটাই", "কোনোটাই না"],
+    "answer": 1,
+    "explain": "$1 placeholder এ query text আর value আলাদা যায়, তাই value কখনো SQL code হিসেবে পড়া হয় না।"
+  },
+  {
+    "q": "Dynamic PATCH এ column এর নাম SQL text এ বসানো হয়। এটা safe কেন?",
+    "options": [
+      "Zod column এর নাম escape করে",
+      "Column এর নাম fixed whitelist থেকে আসে, user input থেকে না",
+      "pg column এর নাম নিজে থেকে escape করে",
+      "Safe না, এটা bug"
+    ],
+    "answer": 1,
+    "explain": "UPDATABLE_COLUMNS list আমাদের code এ fixed। User শুধু value পাঠায়, আর value সবসময় $n দিয়ে যায়।"
+  },
+  {
+    "q": "50 seat এর event এ 10 টা ticket বিক্রি হয়েছে। total_seats 60 করলে available_seats কত হবে?",
+    "options": ["60", "50", "40", "10"],
+    "answer": 1,
+    "explain": "available = নতুন total − বিক্রি হয়ে যাওয়া = 60 − 10 = 50।"
+  },
+  {
+    "q": "total_price JS এ না করে SQL এ ($4::numeric * $3::int) হিসাব করা হয় কেন?",
+    "options": [
+      "SQL দ্রুত",
+      "JS float এ rounding error হয় (1500.10 * 3 = 4500.2999...), NUMERIC exact",
+      "pg number return করতে পারে না",
+      "Spec এ SQL বলা আছে"
+    ],
+    "answer": 1,
+    "explain": "NUMERIC হলো exact decimal। তাই টাকা-পয়সার হিসাব PostgreSQL এ করা হয়, আর result string '4500.30' হয়ে আসে।"
+  },
+  {
+    "q": "Express 5 এ controller এ try/catch লাগে না কেন?",
+    "options": [
+      "Express 5 error ignore করে",
+      "Async handler এর rejected promise Express 5 নিজেই next(err) এ পাঠায়",
+      "Zod সব error ধরে",
+      "AppError নিজেই response পাঠায়"
+    ],
+    "answer": 1,
+    "explain": "Express 4 এ catchAsync wrapper লাগত। Express 5 async error নিজে থেকেই error middleware এ forward করে।"
+  },
+  {
+    "q": "Error handler middleware কে Express কীভাবে চেনে?",
+    "options": [
+      "নাম errorHandler দিলে",
+      "app.useError() দিয়ে register করলে",
+      "4 টা parameter (err, req, res, next) থাকলে",
+      "সব route এর আগে দিলে"
+    ],
+    "answer": 2,
+    "explain": "Express function এর parameter এর সংখ্যা দেখে। 4 টা হলে সেটা error handler, আর এটা সব route এর শেষে register করতে হয়।"
+  },
+  {
+    "q": "JWT payload নিয়ে কোন কথাটা ঠিক?",
+    "options": [
+      "Payload encrypted, তাই password রাখা যায়",
+      "Payload শুধু signed; যে কেউ decode করে পড়তে পারে, কিন্তু বদলালে signature মেলে না",
+      "Server session এ payload store করে",
+      "Payload বদলালে token আরও valid হয়"
+    ],
+    "answer": 1,
+    "explain": "JWT signed, encrypted না। তাই শুধু id আর role রাখা হয়। বদলালে HMAC signature মেলে না, verify fail করে।"
+  }
+]

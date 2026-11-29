@@ -1,0 +1,17 @@
+[
+  { "q": "Price string কেন, number না?", "a": "NUMERIC(10,2) হলো exact decimal। Precision হারানো ঠেকাতে pg এটা string হিসেবে দেয়, আর spec ও \"1500.00\" চায়।" },
+  { "q": "organizer_id body থেকে না নিয়ে token থেকে কেন?", "a": "Body client বদলাতে পারে। Token signed, তাই বিশ্বাসযোগ্য। Zod অজানা key (organizer_id) strip করে দেয়।" },
+  { "q": "দুইজন একই সময়ে শেষ seat book করলে কী হয়?", "a": "Transaction + SELECT ... FOR UPDATE। দ্বিতীয়জন প্রথমজনের COMMIT পর্যন্ত অপেক্ষা করে, তারপর 0 seat দেখে 400 পায়।" },
+  { "q": "updated_at কীভাবে update হয়?", "a": "BEFORE UPDATE trigger set_updated_at() প্রতিটা UPDATE এর আগে NEW.updated_at = NOW() করে দেয়।" },
+  { "q": "Confirmed booking থাকলে event delete হয় না কেন?", "a": "Booking history রাখতে। Service আগে EXISTS দিয়ে confirmed booking check করে, থাকলে 400।" },
+  { "q": "Event delete হলে cancelled booking এর কী হয়?", "a": "Foreign key ON DELETE CASCADE এর কারণে সেগুলোও মুছে যায়।" },
+  { "q": "Validation আর DB constraint দুইটাই কেন?", "a": "Validation client কে ভালো error message দেয়। Constraint হলো শেষ সুরক্ষা: app এ bug থাকলেও ভুল data DB তে ঢুকবে না (defense in depth)।" },
+  { "q": "একই email এ একসাথে দুইটা signup এলে?", "a": "UNIQUE constraint 23505 error দেয়, errorHandler সেটাকে 409 বানায়। Race condition ও handle হয়।" },
+  { "q": "Login এ email ভুল আর password ভুল, দুইটাতেই একই message কেন?", "a": "User enumeration ঠেকাতে: attacker যেন বুঝতে না পারে কোন email registered।" },
+  { "q": "Express 5 এ async error কীভাবে handle হয়?", "a": "Rejected promise Express 5 নিজেই next(err) এ পাঠায়, তাই controller এ try/catch বা catchAsync লাগে না।" },
+  { "q": "ভুল :id (যেমন abc) দিলে কী হয়?", "a": "idParamSchema validation এ 400 দেয়। DB তে কোনো query যায় না।" },
+  { "q": "Token expire হলে কী হয়?", "a": "jwt.verify TokenExpiredError throw করে, auth middleware সেটা ধরে 401 দেয়।" },
+  { "q": "Repository layer কেন রাখা হলো?", "a": "SQL এক জায়গায় থাকে, service DB-agnostic হয়, আর change বা test করা সহজ হয়।" },
+  { "q": "Price এর গুণ JS এ না করে SQL এ কেন?", "a": "JS float এ rounding error হয় (0.1 + 0.2 সমস্যা)। PostgreSQL NUMERIC exact হিসাব করে।" },
+  { "q": "Pool এ max 10 কেন?", "a": "Serverless এ অনেক instance চালু হতে পারে। max দিয়ে DB এর connection limit বাঁচানো হয়।" }
+]

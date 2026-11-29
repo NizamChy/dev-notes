@@ -1,0 +1,17 @@
+[
+  { "q": "Why is price a string, not a number?", "a": "NUMERIC(10,2) is an exact decimal. pg returns it as a string to avoid losing precision, and the spec also wants \"1500.00\"." },
+  { "q": "Why take organizer_id from the token instead of the body?", "a": "The client can change the body. The token is signed, so it can be trusted. Zod strips unknown keys (organizer_id)." },
+  { "q": "What happens if two people book the last seat at the same time?", "a": "Transaction + SELECT ... FOR UPDATE. The second person waits until the first one's COMMIT, then sees 0 seats and gets 400." },
+  { "q": "How does updated_at get updated?", "a": "The BEFORE UPDATE trigger set_updated_at() sets NEW.updated_at = NOW() before every UPDATE." },
+  { "q": "Why can't you delete an event that has confirmed bookings?", "a": "To keep booking history. The service first checks for confirmed bookings with EXISTS, and returns 400 if there are any." },
+  { "q": "What happens to cancelled bookings when an event is deleted?", "a": "Because of the foreign key ON DELETE CASCADE, they are removed too." },
+  { "q": "Why both validation and DB constraints?", "a": "Validation gives the client good error messages. Constraints are the last line of protection: even if the app has a bug, bad data won't get into the DB (defense in depth)." },
+  { "q": "What if two signups with the same email arrive at once?", "a": "The UNIQUE constraint raises a 23505 error, and errorHandler turns it into 409. The race condition is handled too." },
+  { "q": "On login, why do a wrong email and a wrong password get the same message?", "a": "To prevent user enumeration: so an attacker can't tell which emails are registered." },
+  { "q": "How are async errors handled in Express 5?", "a": "Express 5 sends a rejected promise to next(err) by itself, so controllers don't need try/catch or catchAsync." },
+  { "q": "What happens if you send a bad :id (like abc)?", "a": "idParamSchema validation returns 400. No query reaches the DB." },
+  { "q": "What happens when a token expires?", "a": "jwt.verify throws TokenExpiredError, and the auth middleware catches it and returns 401." },
+  { "q": "Why have a repository layer?", "a": "SQL stays in one place, the service is DB-agnostic, and changes and tests get easier." },
+  { "q": "Why multiply the price in SQL instead of JS?", "a": "JS floats have rounding errors (the 0.1 + 0.2 problem). PostgreSQL NUMERIC does exact math." },
+  { "q": "Why max 10 in the pool?", "a": "Serverless can run many instances at once. max protects the DB's connection limit." }
+]
