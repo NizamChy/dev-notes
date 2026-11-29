@@ -1,0 +1,136 @@
+[
+  {
+    "q": "Kon layer e SQL query likha hoy?",
+    "options": ["route", "controller", "service", "repository"],
+    "answer": 3,
+    "explain": "Repository shudhu parameterized SQL chalay ar row return kore. Service business rule check kore, controller HTTP er kaj kore."
+  },
+  {
+    "q": "Login e email bhul ar password bhul, duita case e eki message ('Invalid email or password') keno?",
+    "options": [
+      "Code chhoto rakhar jonno",
+      "Attacker jeno bujhte na pare kon email registered (user enumeration)",
+      "Spec e 401 er jonno ekta message e allowed",
+      "bcrypt alada message dite pare na"
+    ],
+    "answer": 1,
+    "explain": "Alada message dile attacker email list try kore registered user khuje ber korte parto. Eki message dile seta bondho hoy."
+  },
+  {
+    "q": "Token ache, valid, kintu attendee role diye POST /events korle ki status ashe?",
+    "options": ["400", "401", "403", "404"],
+    "answer": 2,
+    "explain": "401 mane 'tumi ke jani na'. Ekhane server jane tumi ke, kintu organizer na, tai 403 Forbidden."
+  },
+  {
+    "q": "pg Pool er main subidha ki?",
+    "options": [
+      "Query automatic cache kore",
+      "Connection khola rekhe reuse kore, protibar TCP + SSL + auth er khoroch bachay",
+      "SQL injection atkay",
+      "Transaction automatic chalay"
+    ],
+    "answer": 1,
+    "explain": "Notun connection kholte khoroch onek. Pool kichu connection khola rakhe, ar max diye DB er connection limit o protect kore."
+  },
+  {
+    "q": "withTransaction helper e client.release() finally block e keno?",
+    "options": [
+      "COMMIT er jonno lage",
+      "Error hok ba na hok, connection pool e ferot jate leak na hoy",
+      "ROLLBACK er age chalate hoy",
+      "TypeScript na hole error dey"
+    ],
+    "answer": 1,
+    "explain": "Release na korle connection pool e ferot jay na. Kichu request er por pool khali hoye jay ar notun request atke thake."
+  },
+  {
+    "q": "Dui jon eki shomoy shesh 1 ta seat book korte gele oversell kivabe atkano hoy?",
+    "options": [
+      "Zod validation diye",
+      "JS e ekta global variable lock diye",
+      "Transaction er moddhe SELECT ... FOR UPDATE diye event row lock kore",
+      "CHECK constraint chara ar kichu lage na"
+    ],
+    "answer": 2,
+    "explain": "FOR UPDATE row ta lock kore. Dwitiyo transaction prothom tar COMMIT porjonto opekkha kore, tarpor 0 seat dekhe 400 pay. CHECK constraint shesh surokkha, kintu tate 500 error ashto."
+  },
+  {
+    "q": "Booking, update, delete, cancel shob jaygay age event, tarpor booking lock kora hoy. Keno?",
+    "options": [
+      "Event table boro, tai age",
+      "Shob jaygay eki lock order rakhle deadlock hoy na",
+      "PostgreSQL er niyom",
+      "Performance barano"
+    ],
+    "answer": 1,
+    "explain": "Ek transaction A→B ar arekta B→A order e lock nile duijon chirokal opekkha korte pare. Eki order e nile seta hoy na."
+  },
+  {
+    "q": "Kon query ta SQL injection theke safe? A: string e email boshano (WHERE email = '${email}'). B: WHERE email = $1, ar value [email] alada pathano.",
+    "options": ["A", "B", "Duitai", "Kono tai na"],
+    "answer": 1,
+    "explain": "$1 placeholder e query text ar value alada jay, tai value kokhono SQL code hishebe pora hoy na."
+  },
+  {
+    "q": "Dynamic PATCH e column er naam SQL text e boshano hoy. Eta safe keno?",
+    "options": [
+      "Zod column naam escape kore",
+      "Column naam fixed whitelist theke ashe, user input theke na",
+      "pg column naam auto escape kore",
+      "Safe na, eta bug"
+    ],
+    "answer": 1,
+    "explain": "UPDATABLE_COLUMNS list amader code e fixed. User shudhu value pathay, ar value shob shomoy $n diye jay."
+  },
+  {
+    "q": "50 seat er event e 10 ta ticket bikri hoyeche. total_seats 60 korle available_seats koto hobe?",
+    "options": ["60", "50", "40", "10"],
+    "answer": 1,
+    "explain": "available = notun total − bikri hoye jaowa = 60 − 10 = 50."
+  },
+  {
+    "q": "total_price JS e na kore SQL e ($4::numeric * $3::int) hishab kora hoy keno?",
+    "options": [
+      "SQL fast",
+      "JS float e rounding error hoy (1500.10 * 3 = 4500.2999...), NUMERIC exact",
+      "pg number return korte pare na",
+      "Spec e SQL bola ache"
+    ],
+    "answer": 1,
+    "explain": "NUMERIC exact decimal. Tai taka-poisar hishab PostgreSQL e kora hoy, ar result string '4500.30' hoye ashe."
+  },
+  {
+    "q": "Express 5 e controller e try/catch lage na keno?",
+    "options": [
+      "Express 5 error ignore kore",
+      "Async handler er rejected promise Express 5 nije next(err) e pathay",
+      "Zod shob error dhore",
+      "AppError nije response pathay"
+    ],
+    "answer": 1,
+    "explain": "Express 4 e catchAsync wrapper lagto. Express 5 async error automatic error middleware e forward kore."
+  },
+  {
+    "q": "Error handler middleware ke Express kivabe chene?",
+    "options": [
+      "Naam errorHandler dile",
+      "app.useError() diye register korle",
+      "4 ta parameter (err, req, res, next) thakle",
+      "Shob route er age dile"
+    ],
+    "answer": 2,
+    "explain": "Express function er parameter count dekhe. 4 ta hole error handler, ar eta shob route er sheshe register korte hoy."
+  },
+  {
+    "q": "JWT payload niye kon kotha ta thik?",
+    "options": [
+      "Payload encrypted, tai password rakha jay",
+      "Payload shudhu signed; je keu decode kore porte pare, kintu bodlale signature mele na",
+      "Server session e payload store kore",
+      "Payload bodlale token aro valid hoy"
+    ],
+    "answer": 1,
+    "explain": "JWT signed, encrypted na. Tai shudhu id ar role rakha hoy. Bodlale HMAC signature mele na, verify fail kore."
+  }
+]

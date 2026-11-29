@@ -1,0 +1,17 @@
+[
+  { "q": "Price string keno, number na?", "a": "NUMERIC(10,2) exact decimal. Precision harano thekate pg eta string hishebe dey, ar spec o \"1500.00\" chay." },
+  { "q": "organizer_id body theke na niye token theke keno?", "a": "Body client bodlate pare. Token signed, tai bishshasjoggo. Zod ojana key (organizer_id) strip kore dey." },
+  { "q": "Duijon eki shomoy shesh seat book korle ki hoy?", "a": "Transaction + SELECT ... FOR UPDATE. Dwitiyo jon prothom jon er COMMIT porjonto opekkha kore, tarpor 0 seat dekhe 400 pay." },
+  { "q": "updated_at kivabe update hoy?", "a": "BEFORE UPDATE trigger set_updated_at() prottek UPDATE er age NEW.updated_at = NOW() kore dey." },
+  { "q": "Confirmed booking thakle event delete hoy na keno?", "a": "Booking history rakhte. Service age EXISTS diye confirmed booking check kore, thakle 400." },
+  { "q": "Event delete hole cancelled booking er ki hoy?", "a": "Foreign key ON DELETE CASCADE er karone shegulo o mucche jay." },
+  { "q": "Validation ar DB constraint duitai keno?", "a": "Validation client ke bhalo error message dey. Constraint shesh surokkha: app e bug thakleo bhul data DB te dhukbe na (defense in depth)." },
+  { "q": "Eki email e eksathe duita signup ashle?", "a": "UNIQUE constraint 23505 error dey, errorHandler seta 409 banay. Race condition o handle hoy." },
+  { "q": "Login e email bhul ar password bhul, duitai eki message keno?", "a": "User enumeration thekate: attacker jeno bujhte na pare kon email registered." },
+  { "q": "Express 5 e async error kivabe handle hoy?", "a": "Rejected promise Express 5 nije next(err) e pathay, tai controller e try/catch ba catchAsync lage na." },
+  { "q": "Bhul :id (jemon abc) dile ki hoy?", "a": "idParamSchema validation e 400 dey. DB te kono query jay na." },
+  { "q": "Token expire hole ki hoy?", "a": "jwt.verify TokenExpiredError throw kore, auth middleware seta dhore 401 dey." },
+  { "q": "Repository layer keno rakha holo?", "a": "SQL ek jaygay thake, service DB-agnostic hoy, ar change ba test kora sohoj hoy." },
+  { "q": "Price er gun JS e na kore SQL e keno?", "a": "JS float e rounding error hoy (0.1 + 0.2 shomossha). PostgreSQL NUMERIC exact hishab kore." },
+  { "q": "Pool e max 10 keno?", "a": "Serverless e onek instance chalu hote pare. max diye DB er connection limit bachano hoy." }
+]
