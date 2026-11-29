@@ -1,23 +1,28 @@
 /* dev-notes: a ruled exercise notebook (khata).
    Blue rules, a red margin line, ink-blue text, red pen ticks for progress. */
 
+/* light: an old yellowed khata. Faded blue rules, blue-black ink, red margin. */
 :root {
-  --paper: #f6f8fb;
-  --paper-raised: #ffffff;
-  --rule: #d6e2f0;
-  --ink: #1b2a4a;
-  --ink-soft: #4a5a78;
-  --pen: #2346a0;
-  --margin: #c23b3b;
-  --margin-soft: rgba(194, 59, 59, 0.35);
-  --code-bg: #eef3f9;
+  --paper: #f1e4bc;
+  --paper-raised: #f7edcd;
+  --rule: rgba(55, 95, 175, 0.3);
+  --ink: #1e2a44;
+  --ink-soft: #55607a;
+  --pen: #2a4aa0;
+  --margin: #b8312f;
+  --margin-soft: rgba(184, 49, 47, 0.45);
+  --code-bg: #eadbaa;
+  --code-edge: rgba(120, 95, 40, 0.28);
+  /* age spots and a darker edge, like paper that sat in a drawer for years */
+  --age: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(150, 110, 30, 0.16) 100%);
   --line: 2rem; /* one ruled line */
   --gutter: 4.5rem; /* space left of the margin line */
   color-scheme: light;
 }
 
+/* dark: the night khata (unchanged from v1) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #0e1524;
     --paper-raised: #141d31;
     --rule: #1e2a42;
@@ -27,8 +32,24 @@
     --margin: #ff7a7a;
     --margin-soft: rgba(255, 122, 122, 0.35);
     --code-bg: #121b2e;
+    --code-edge: #1e2a42;
+    --age: none;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1524;
+  --paper-raised: #141d31;
+  --rule: #1e2a42;
+  --ink: #dbe4f3;
+  --ink-soft: #9aabc8;
+  --pen: #8fb0ff;
+  --margin: #ff7a7a;
+  --margin-soft: rgba(255, 122, 122, 0.35);
+  --code-bg: #121b2e;
+  --code-edge: #1e2a42;
+  --age: none;
+  color-scheme: dark;
 }
 
 *,
@@ -45,16 +66,17 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(
+  background-image: var(--age), repeating-linear-gradient(
     to bottom,
     transparent 0,
     transparent calc(var(--line) - 1px),
     var(--rule) calc(var(--line) - 1px),
     var(--rule) var(--line)
   );
-  background-position: 0 0.4rem;
+  background-position: 0 0, 0 0.4rem;
+  background-attachment: fixed, scroll;
   color: var(--ink);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), var(--font-body-bn), Georgia, serif;
   font-size: 1.0625rem;
   line-height: var(--line);
   font-optical-sizing: auto;
@@ -117,6 +139,13 @@ a:hover {
   min-height: calc(var(--line) * 3);
 }
 
+.brand-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
 .brand {
   font-weight: 700;
   font-size: 1.35rem;
@@ -126,11 +155,75 @@ a:hover {
 }
 
 .brand-note {
-  font-family: var(--font-hand), cursive;
+  font-family: var(--font-hand), var(--font-hand-bn), cursive;
   color: var(--margin);
   font-size: 1.05rem;
   transform: rotate(-2deg);
   display: inline-block;
+}
+
+/* language + theme controls, written like a note at the top right of the page */
+.controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.switch {
+  display: flex;
+  gap: 0.2rem;
+  font-size: 0.92rem;
+}
+.switch a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  line-height: 1.7rem;
+}
+.switch a:hover {
+  color: var(--ink);
+}
+/* the current language is circled in red pen */
+.switch a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--margin);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--ink-soft);
+}
+.theme-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.fallback {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--margin-soft);
+  padding-left: 0.75rem;
+}
+
+/* Bengali script sits taller; give it the same rules but a touch smaller body size */
+html[data-lang="bn"] body {
+  font-size: 1.02rem;
+}
+html[data-lang="bn"] .brand-note {
+  font-size: 1.15rem;
 }
 
 .page {
@@ -187,7 +280,7 @@ blockquote {
 
 /* handwritten margin note: sits in the gutter on wide screens */
 .margin-note {
-  font-family: var(--font-hand), cursive;
+  font-family: var(--font-hand), var(--font-hand-bn), cursive;
   color: var(--margin);
   font-size: 1rem;
   line-height: 1.3;
@@ -413,7 +506,7 @@ blockquote {
   font-size: 0.86em;
   padding: 0.1em 0.35em;
   background: var(--code-bg);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--code-edge);
   border-radius: 3px;
 }
 
@@ -424,7 +517,7 @@ blockquote {
   padding: 1rem 1.1rem;
   margin: 0 0 var(--line);
   overflow-x: auto;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--code-edge);
   border-radius: 4px;
   background: var(--code-bg) !important;
 }
@@ -445,9 +538,12 @@ blockquote {
   color: var(--shiki-light);
 }
 @media (prefers-color-scheme: dark) {
-  .shiki span {
+  :root:not([data-theme="light"]) .shiki span {
     color: var(--shiki-dark);
   }
+}
+:root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
 }
 
 .prose table {
@@ -682,6 +778,12 @@ blockquote {
 
   .flashcard {
     min-height: 20rem;
+  }
+
+  .controls {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
