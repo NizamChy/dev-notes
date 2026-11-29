@@ -1,5 +1,7 @@
 # dev-notes
 
+**Live:** https://dev-notes-nizamchy.vercel.app
+
 Web development notes in Banglish, built around real projects. Each topic has:
 
 - **Guide**: the project explained section by section, with highlighted code
