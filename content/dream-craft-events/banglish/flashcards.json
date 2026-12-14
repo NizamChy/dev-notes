@@ -1,0 +1,18 @@
+[
+  { "q": "Browser keno shudhu Next.js er shathe kotha bole?", "a": "next.config.ts rewrite /api/* ar /uploads/* ke Express e pathay. Same origin hole cookie first-party, CORS preflight nai, ar proxy.ts cookie porte pare." },
+  { "q": "Access ar refresh token er parthokko?", "a": "Access: JWT, 15 min, stateless, protita request e. Refresh: random 48 byte, 7 din, DB te HMAC hash, revoke kora jay, notun access neyar jonno." },
+  { "q": "httpOnly cookie keno?", "a": "JavaScript porte pare na, tai XSS hoyeo token churi hoy na. SameSite=Lax CSRF komay, secure shudhu HTTPS e pathay." },
+  { "q": "Refresh token rotation ki?", "a": "Protita refresh e purono token revoke, notun issue. Revoked token abar ashle churi dhora pore, ar user er shob token revoke hoy." },
+  { "q": "Duita tab eksathe eki refresh token pathale?", "a": "updateMany where revokedAt null. Ekta count 1 pay, arekta 0 → null. Ekta token ekbar e kaje lage." },
+  { "q": "JWT valid, tobu DB query keno?", "a": "Current role ar isActive pora. Role change ba deactivate shathe shathe kaje lage. Role na mille notun access cookie set hoy." },
+  { "q": "authorize() ar ownership check er parthokko?", "a": "authorize(...roles) middleware e role dekhe (403). Ownership data load korar por handler e (onner hole 404)." },
+  { "q": "Oversell kivabe atkano hoy?", "a": "Payment e transaction er bhitore updateMany where seatsSold <= total - qty, increment qty. count 0 hole 409 ar rollback." },
+  { "q": "FOR UPDATE (EventHive) bonam conditional update (Dream Craft)?", "a": "FOR UPDATE: lock, JS e check, update (3 query, lock lomba). Conditional update: ekta statement, lock chhoto. Shohoj shorto hole conditional update bhalo." },
+  { "q": "Double payment kivabe atke?", "a": "Booking update where status in [PENDING, FAILED]. Dwitiyo request count 0 pay → 409, puro transaction rollback, seat duibar kome na." },
+  { "q": "Order er price kothay theke?", "a": "Shob shomoy DB er product.priceCents. Client shudhu productId ar quantity pathay. OrderItem e name/image/price snapshot." },
+  { "q": "Order status bhul bhabe bodlano kivabe atkay?", "a": "transitions map: PENDING → PROCESSING/CANCELLED, PROCESSING → SHIPPED/CANCELLED, SHIPPED → DELIVERED. Allowed na hole 400. Paid order cancel e stock ferot." },
+  { "q": "Image DB te keno?", "a": "Vercel filesystem ephemeral. multer memory → sharp (rotate, 1600px, WebP) → Postgres Bytes. URL unique tai immutable cache." },
+  { "q": "proxy.ts ki kore?", "a": "Page render er age: jose diye JWT verify. Session nai → login; access expire, refresh ache → /api/auth/refresh?redirect; bhul role → /dashboard?denied=1." },
+  { "q": "Open redirect kivabe atkano?", "a": "redirect shudhu / diye shuru, kintu // ba /\\ na. Noyto //evil.com e login er por pathano jeto." },
+  { "q": "Hydration mismatch (cart) er shomadhan?", "a": "useSyncExternalStore: server snapshot false, client true. Prothom render server er shathe mile, tarpor localStorage er count dekhay." }
+]

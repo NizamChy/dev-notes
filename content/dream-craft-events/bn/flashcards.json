@@ -1,0 +1,18 @@
+[
+  { "q": "Browser কেন শুধু Next.js এর সাথে কথা বলে?", "a": "next.config.ts rewrite /api/* আর /uploads/* কে Express এ পাঠায়। Same origin হলে cookie first-party, CORS preflight নেই, আর proxy.ts cookie পড়তে পারে।" },
+  { "q": "Access আর refresh token এর পার্থক্য?", "a": "Access: JWT, 15 min, stateless, প্রতিটা request এ। Refresh: random 48 byte, 7 দিন, DB তে HMAC hash, revoke করা যায়, নতুন access নেওয়ার জন্য।" },
+  { "q": "httpOnly cookie কেন?", "a": "JavaScript পড়তে পারে না, তাই XSS হলেও token চুরি হয় না। SameSite=Lax CSRF কমায়, secure শুধু HTTPS এ পাঠায়।" },
+  { "q": "Refresh token rotation কী?", "a": "প্রতিটা refresh এ পুরনো token revoke, নতুন issue। Revoked token আবার আসলে চুরি ধরা পড়ে, আর user এর সব token revoke হয়।" },
+  { "q": "দুইটা tab একসাথে একই refresh token পাঠালে?", "a": "updateMany where revokedAt null। একটা count 1 পায়, আরেকটা 0 → null। একটা token একবারই কাজে লাগে।" },
+  { "q": "JWT valid, তবু DB query কেন?", "a": "Current role আর isActive পড়া। Role change বা deactivate সাথে সাথে কাজে লাগে। Role না মিললে নতুন access cookie set হয়।" },
+  { "q": "authorize() আর ownership check এর পার্থক্য?", "a": "authorize(...roles) middleware এ role দেখে (403)। Ownership data load করার পর handler এ (অন্যের হলে 404)।" },
+  { "q": "Oversell কীভাবে আটকানো হয়?", "a": "Payment এ transaction এর ভিতরে updateMany where seatsSold <= total - qty, increment qty। count 0 হলে 409 আর rollback।" },
+  { "q": "FOR UPDATE (EventHive) বনাম conditional update (Dream Craft)?", "a": "FOR UPDATE: lock, JS এ check, update (3 query, lock লম্বা)। Conditional update: একটা statement, lock ছোট। সহজ শর্ত হলে conditional update ভালো।" },
+  { "q": "Double payment কীভাবে আটকে?", "a": "Booking update where status in [PENDING, FAILED]। দ্বিতীয় request count 0 পায় → 409, পুরো transaction rollback, seat দুইবার কমে না।" },
+  { "q": "Order এর price কোথা থেকে?", "a": "সব সময় DB এর product.priceCents। Client শুধু productId আর quantity পাঠায়। OrderItem এ name/image/price snapshot।" },
+  { "q": "Order status ভুল ভাবে বদলানো কীভাবে আটকায়?", "a": "transitions map: PENDING → PROCESSING/CANCELLED, PROCESSING → SHIPPED/CANCELLED, SHIPPED → DELIVERED। Allowed না হলে 400। Paid order cancel এ stock ফেরত।" },
+  { "q": "Image DB তে কেন?", "a": "Vercel filesystem ephemeral। multer memory → sharp (rotate, 1600px, WebP) → Postgres Bytes। URL unique তাই immutable cache।" },
+  { "q": "proxy.ts কী করে?", "a": "Page render এর আগে: jose দিয়ে JWT verify। Session নেই → login; access expire, refresh আছে → /api/auth/refresh?redirect; ভুল role → /dashboard?denied=1।" },
+  { "q": "Open redirect কীভাবে আটকানো?", "a": "redirect শুধু / দিয়ে শুরু, কিন্তু // বা /\\ না। নয়তো //evil.com এ login এর পর পাঠানো যেত।" },
+  { "q": "Hydration mismatch (cart) এর সমাধান?", "a": "useSyncExternalStore: server snapshot false, client true। প্রথম render server এর সাথে মেলে, তারপর localStorage এর count দেখায়।" }
+]

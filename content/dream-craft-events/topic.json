@@ -1,0 +1,14 @@
+{
+  "title": "Dream Craft Events",
+  "summary": {
+    "en": "A full-stack event ticketing, shop and event planning app: Next.js 16 frontend and an Express 5 API on Prisma 7 and PostgreSQL. Covers Prisma vs raw SQL, refresh token rotation, httpOnly cookies through a same-origin proxy, oversell-proof payments, a Next.js route guard, TanStack Query, Zustand and deployment on Vercel.",
+    "banglish": "Next.js 16 frontend ar Express 5 + Prisma 7 + PostgreSQL backend diye full-stack event ticketing, shop ar event planning app. Prisma bonam raw SQL, refresh token rotation, same-origin proxy diye httpOnly cookie, oversell hoy na emon payment, Next.js route guard, TanStack Query, Zustand ar Vercel e deploy, shob ache.",
+    "bn": "Next.js 16 frontend আর Express 5 + Prisma 7 + PostgreSQL backend দিয়ে full-stack event ticketing, shop আর event planning app। Prisma বনাম raw SQL, refresh token rotation, same-origin proxy দিয়ে httpOnly cookie, oversell হয় না এমন payment, Next.js route guard, TanStack Query, Zustand আর Vercel-এ deploy, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Express 5", "Prisma 7", "PostgreSQL", "TanStack Query", "Zustand"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/dream-craft-events-v2" },
+    { "label": "Live demo", "url": "https://dream-craft-events-beta.vercel.app" }
+  ],
+  "updated": "2026-12-14"
+}

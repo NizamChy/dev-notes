@@ -1,0 +1,162 @@
+[
+  {
+    "q": "Frontend keno /api/* ke Express e rewrite kore, browser ke shorashori API domain e call korte na diye?",
+    "options": [
+      "Rewrite e request druto hoy",
+      "Cookie first-party hoy, CORS preflight lage na, ar proxy.ts cookie porte pare",
+      "Express HTTPS support kore na",
+      "Vercel duita domain allow kore na"
+    ],
+    "answer": 1,
+    "explain": "Same origin hole auth cookie third-party hoy na, SameSite=Lax e kaj kore, ar Next.js server o cookie dekhte pay."
+  },
+  {
+    "q": "Prisma te `onDelete: SetNull` OrderItem.product e keno?",
+    "options": [
+      "Product delete holeo purono order item thakbe, shudhu productId null hobe",
+      "Product delete hole order o mucbe",
+      "Order thakle product delete kora jabe na",
+      "Performance er jonno"
+    ],
+    "answer": 0,
+    "explain": "Order item e name, image ar price snapshot copy ache, tai product chara o invoice thik dekhay."
+  },
+  {
+    "q": "`prisma.$transaction([findMany, count])` keno?",
+    "options": [
+      "Duita query ke ekta SQL e jog kore",
+      "Duita query eki snapshot e chale, tai list ar total e gormil hoy na",
+      "Lock ney jate keu likhte na pare",
+      "Pagination er jonno Prisma eta badhyotamulok kore"
+    ],
+    "answer": 1,
+    "explain": "Majhkhane keu notun row dhukale o list ar total eki obostha theke ashe."
+  },
+  {
+    "q": "validate() parsed data `req.query` e na rekhe `res.locals.query` te rakhe keno?",
+    "options": [
+      "res.locals druto",
+      "Express 5 e req.query read-only getter",
+      "Zod req e likhte pare na",
+      "Security er jonno"
+    ],
+    "answer": 1,
+    "explain": "Express 5 e req.query getter, tai coerce kora value (page: 2) okhane boshano jay na."
+  },
+  {
+    "q": "Prisma error P2002 errorHandler kon status e bodlay?",
+    "options": ["400", "404", "409", "500"],
+    "answer": 2,
+    "explain": "P2002 unique constraint vanga (jemon eki email). Data er shathe conflict, tai 409."
+  },
+  {
+    "q": "Access token keno 15 minute er?",
+    "options": [
+      "JWT 15 minute er beshi hote pare na",
+      "JWT ekbar dile batil kora kothin, tai churi hole khoti kom rakhte meyad chhoto",
+      "Browser 15 minute por cookie mucche dey",
+      "Database e jayga bachate"
+    ],
+    "answer": 1,
+    "explain": "Stateless JWT revoke kora jay na. Lomba session er jonno DB te thaka refresh token, ja revoke kora jay."
+  },
+  {
+    "q": "Ekta refresh token je already revoked, abar pathano hole ki hoy?",
+    "options": [
+      "Notun token dey",
+      "Shudhu 401 dey",
+      "Ei user er shob active refresh token revoke kore, karon token churi hoyeche",
+      "Token er meyad bariye dey"
+    ],
+    "answer": 2,
+    "explain": "Rotation e protita token ekbar e cholbe. Batil token abar ashle bujha jay duijon eki token use korche, tai shob session bondho."
+  },
+  {
+    "q": "JWT valid holeo authenticate middleware DB theke user pore keno?",
+    "options": [
+      "JWT e user er nam thake na",
+      "Role change ba account deactivate shathe shathe kaje lagate",
+      "Prisma eta chara kaj kore na",
+      "Password check korte"
+    ],
+    "answer": 1,
+    "explain": "Token e purono role thakte pare. DB theke current role ar isActive pora hoy, ar role milche na dekhle notun access cookie dey."
+  },
+  {
+    "q": "Booking create korar shomoy seatsSold kome na keno?",
+    "options": [
+      "Prisma ek request e duita table update korte pare na",
+      "Onek booking pay hoy na; tokhon seat komale event mithya sold out dekhato",
+      "Organizer approve kora porjonto",
+      "Booking er id tokhono banena"
+    ],
+    "answer": 1,
+    "explain": "Seat dhora hoy shudhu payment success hole, transaction er bhitore."
+  },
+  {
+    "q": "`updateMany({ where: { id, seatsSold: { lte: total - qty } }, data: { seatsSold: { increment: qty } } })` er count 0 mane?",
+    "options": [
+      "Event pawa jay nai, 404",
+      "Jothesto seat nai (ba onno request age niye geche), tai 409 ar rollback",
+      "Update hoyeche kintu Prisma count dey na",
+      "Event already paid"
+    ],
+    "answer": 1,
+    "explain": "Check ar update ekta statement e, tai race e o shorto mille tobei likhe. Na mille 0 row."
+  },
+  {
+    "q": "Order total kar dewa price diye hishab hoy?",
+    "options": [
+      "Cart er priceCents (client)",
+      "Database er product.priceCents",
+      "Admin manually dey",
+      "Jeta kom"
+    ],
+    "answer": 1,
+    "explain": "Client shudhu productId ar quantity pathay. Price client theke nile DevTools diye bodlano jeto."
+  },
+  {
+    "q": "proxy.ts e JWT verify korte jsonwebtoken na, jose keno?",
+    "options": [
+      "jose druto",
+      "jose Web Crypto use kore, Next.js proxy er runtime e chole",
+      "jsonwebtoken HS256 support kore na",
+      "jose token o banay"
+    ],
+    "answer": 1,
+    "explain": "jsonwebtoken Node er crypto module chay. jose standard Web Crypto API diye chole."
+  },
+  {
+    "q": "Dashboard khulte 5 ta request eksathe 401 pelo. api() ki kore?",
+    "options": [
+      "Protita alada refresh call kore",
+      "Shobai ekta shared refresh promise er jonno opekkha kore, tarpor retry",
+      "Shobai login page e pathay",
+      "Kichui kore na"
+    ],
+    "answer": 1,
+    "explain": "5 ta alada refresh hole prothom ta token rotate korto, baki gulo batil token pathato, ar reuse detection shob session bondho kore dito."
+  },
+  {
+    "q": "Cart badge e useHydrated() keno lage?",
+    "options": [
+      "Zustand server e chole na",
+      "Server HTML e cart khali, browser e localStorage theke item ashe; prothom render mile na hole hydration error",
+      "localStorage async",
+      "Badge animation er jonno"
+    ],
+    "answer": 1,
+    "explain": "useSyncExternalStore er server snapshot false, tai prothom render server er shathe mile, tarpor asol count dekhay."
+  },
+  {
+    "q": "Uploaded image keno 1 bochor `immutable` cache kora nirapod?",
+    "options": [
+      "Image kokhono delete hoy na",
+      "Protita upload notun id/URL pay, tai ekta URL er content kokhono bodlay na",
+      "Vercel cache automatic clear kore",
+      "WebP cache hoy na"
+    ],
+    "answer": 1,
+    "explain": "Chhobi bodlale notun URL hoy, tai purono URL er cache kokhono bhul hoy na."
+  }
+]

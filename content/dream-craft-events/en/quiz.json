@@ -1,0 +1,162 @@
+[
+  {
+    "q": "Why does the frontend rewrite /api/* to Express instead of letting the browser call the API domain directly?",
+    "options": [
+      "Requests are faster with a rewrite",
+      "The cookie is first-party, no CORS preflight is needed, and proxy.ts can read the cookie",
+      "Express doesn't support HTTPS",
+      "Vercel doesn't allow two domains"
+    ],
+    "answer": 1,
+    "explain": "With the same origin, the auth cookie isn't third-party, it works with SameSite=Lax, and the Next.js server can see the cookie too."
+  },
+  {
+    "q": "Why `onDelete: SetNull` on OrderItem.product in Prisma?",
+    "options": [
+      "Even if the product is deleted, old order items stay, only productId becomes null",
+      "If the product is deleted, the order is deleted too",
+      "A product can't be deleted while it has orders",
+      "For performance"
+    ],
+    "answer": 0,
+    "explain": "The order item has a snapshot copy of the name, image and price, so the invoice shows correctly even without the product."
+  },
+  {
+    "q": "Why `prisma.$transaction([findMany, count])`?",
+    "options": [
+      "It joins the two queries into one SQL statement",
+      "Both queries run on the same snapshot, so the list and the total never disagree",
+      "It takes a lock so nobody can write",
+      "Prisma requires it for pagination"
+    ],
+    "answer": 1,
+    "explain": "Even if someone inserts a new row in between, the list and the total come from the same state."
+  },
+  {
+    "q": "Why does validate() store parsed data in `res.locals.query` and not `req.query`?",
+    "options": [
+      "res.locals is faster",
+      "In Express 5, req.query is a read-only getter",
+      "Zod can't write to req",
+      "For security"
+    ],
+    "answer": 1,
+    "explain": "In Express 5, req.query is a getter, so coerced values (page: 2) can't be put there."
+  },
+  {
+    "q": "Which status does errorHandler turn Prisma error P2002 into?",
+    "options": ["400", "404", "409", "500"],
+    "answer": 2,
+    "explain": "P2002 is a unique constraint violation (like the same email). It's a conflict with existing data, so 409."
+  },
+  {
+    "q": "Why does the access token last 15 minutes?",
+    "options": [
+      "A JWT can't last longer than 15 minutes",
+      "Once a JWT is issued it's hard to cancel, so a short lifetime keeps the damage small if it's stolen",
+      "The browser deletes the cookie after 15 minutes",
+      "To save space in the database"
+    ],
+    "answer": 1,
+    "explain": "A stateless JWT can't be revoked. For long sessions there is a refresh token stored in the DB, which can be revoked."
+  },
+  {
+    "q": "What happens if a refresh token that is already revoked is sent again?",
+    "options": [
+      "It gives a new token",
+      "It only returns 401",
+      "It revokes all of this user's active refresh tokens, because the token was stolen",
+      "It extends the token's lifetime"
+    ],
+    "answer": 2,
+    "explain": "With rotation, each token works only once. If a revoked token comes back, it means two parties are using the same token, so all sessions are closed."
+  },
+  {
+    "q": "Why does the authenticate middleware read the user from the DB even when the JWT is valid?",
+    "options": [
+      "The JWT doesn't contain the user's name",
+      "So that a role change or account deactivation takes effect right away",
+      "Prisma doesn't work without it",
+      "To check the password"
+    ],
+    "answer": 1,
+    "explain": "The token may hold an old role. The current role and isActive are read from the DB, and if the role doesn't match, a new access cookie is set."
+  },
+  {
+    "q": "Why isn't seatsSold reduced when a booking is created?",
+    "options": [
+      "Prisma can't update two tables in one request",
+      "Many bookings are never paid; reducing seats then would make the event falsely show sold out",
+      "It waits until the organizer approves",
+      "The booking's id hasn't been created yet"
+    ],
+    "answer": 1,
+    "explain": "Seats are taken only when payment succeeds, inside a transaction."
+  },
+  {
+    "q": "What does a count of 0 from `updateMany({ where: { id, seatsSold: { lte: total - qty } }, data: { seatsSold: { increment: qty } } })` mean?",
+    "options": [
+      "The event wasn't found, 404",
+      "There aren't enough seats (or another request took them first), so 409 and rollback",
+      "It updated, but Prisma doesn't return a count",
+      "The event is already paid"
+    ],
+    "answer": 1,
+    "explain": "The check and the update are in one statement, so even in a race it only writes if the condition matches. If not, 0 rows."
+  },
+  {
+    "q": "Whose price is used to calculate the order total?",
+    "options": [
+      "The cart's priceCents (client)",
+      "The database's product.priceCents",
+      "The admin enters it manually",
+      "Whichever is lower"
+    ],
+    "answer": 1,
+    "explain": "The client only sends productId and quantity. If the price were taken from the client, it could be changed with DevTools."
+  },
+  {
+    "q": "Why use jose and not jsonwebtoken to verify the JWT in proxy.ts?",
+    "options": [
+      "jose is faster",
+      "jose uses Web Crypto, so it runs in the Next.js proxy runtime",
+      "jsonwebtoken doesn't support HS256",
+      "jose also creates tokens"
+    ],
+    "answer": 1,
+    "explain": "jsonwebtoken needs Node's crypto module. jose runs on the standard Web Crypto API."
+  },
+  {
+    "q": "Opening the dashboard, 5 requests got a 401 at the same time. What does api() do?",
+    "options": [
+      "Each one makes its own refresh call",
+      "They all wait for one shared refresh promise, then retry",
+      "They all send the user to the login page",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explain": "With 5 separate refreshes, the first would rotate the token, the rest would send the revoked token, and reuse detection would close all sessions."
+  },
+  {
+    "q": "Why does the cart badge need useHydrated()?",
+    "options": [
+      "Zustand doesn't run on the server",
+      "In the server HTML the cart is empty, in the browser items come from localStorage; if the first render doesn't match, there's a hydration error",
+      "localStorage is async",
+      "For the badge animation"
+    ],
+    "answer": 1,
+    "explain": "useSyncExternalStore's server snapshot is false, so the first render matches the server, and then the real count shows."
+  },
+  {
+    "q": "Why is it safe to cache uploaded images as `immutable` for 1 year?",
+    "options": [
+      "Images are never deleted",
+      "Every upload gets a new id/URL, so the content behind a URL never changes",
+      "Vercel clears the cache automatically",
+      "WebP isn't cached"
+    ],
+    "answer": 1,
+    "explain": "Changing an image gives a new URL, so the cache for an old URL is never wrong."
+  }
+]

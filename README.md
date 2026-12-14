@@ -18,6 +18,7 @@ Built with Next.js (App Router, fully static), TypeScript and Shiki.
 | Topic | Project |
 | --- | --- |
 | EventHive API | [NizamChy/eventhive-api](https://github.com/NizamChy/eventhive-api): Express 5, TypeScript, PostgreSQL, JWT |
+| Dream Craft Events | [NizamChy/dream-craft-events-v2](https://github.com/NizamChy/dream-craft-events-v2): Next.js 16, Express 5, Prisma 7, PostgreSQL, TanStack Query, Zustand |
 
 ## Run locally
 

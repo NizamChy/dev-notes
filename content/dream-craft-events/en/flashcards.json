@@ -1,0 +1,18 @@
+[
+  { "q": "Why does the browser only talk to Next.js?", "a": "The next.config.ts rewrite sends /api/* and /uploads/* to Express. With the same origin the cookie is first-party, there's no CORS preflight, and proxy.ts can read the cookie." },
+  { "q": "What's the difference between the access and refresh tokens?", "a": "Access: JWT, 15 min, stateless, sent on every request. Refresh: 48 random bytes, 7 days, stored in the DB as an HMAC hash, can be revoked, used to get a new access token." },
+  { "q": "Why an httpOnly cookie?", "a": "JavaScript can't read it, so even with XSS the token can't be stolen. SameSite=Lax reduces CSRF, secure sends it only over HTTPS." },
+  { "q": "What is refresh token rotation?", "a": "On every refresh the old token is revoked and a new one is issued. If a revoked token comes back, theft is detected and all of the user's tokens are revoked." },
+  { "q": "What if two tabs send the same refresh token at once?", "a": "updateMany where revokedAt null. One gets count 1, the other 0 → null. A token can be used only once." },
+  { "q": "The JWT is valid, so why query the DB?", "a": "To read the current role and isActive. A role change or deactivation takes effect right away. If the role doesn't match, a new access cookie is set." },
+  { "q": "What's the difference between authorize() and the ownership check?", "a": "authorize(...roles) checks the role in middleware (403). Ownership is checked in the handler after the data is loaded (404 if it's someone else's)." },
+  { "q": "How is overselling prevented?", "a": "At payment, inside a transaction: updateMany where seatsSold <= total - qty, increment qty. If count is 0, 409 and rollback." },
+  { "q": "FOR UPDATE (EventHive) vs conditional update (Dream Craft)?", "a": "FOR UPDATE: lock, check in JS, update (3 queries, long lock). Conditional update: one statement, short lock. With a simple condition, the conditional update is better." },
+  { "q": "How is double payment prevented?", "a": "Booking update where status in [PENDING, FAILED]. The second request gets count 0 → 409, the whole transaction rolls back, seats aren't reduced twice." },
+  { "q": "Where does the order price come from?", "a": "Always from the DB's product.priceCents. The client only sends productId and quantity. OrderItem keeps a name/image/price snapshot." },
+  { "q": "How is a wrong order status change prevented?", "a": "transitions map: PENDING → PROCESSING/CANCELLED, PROCESSING → SHIPPED/CANCELLED, SHIPPED → DELIVERED. 400 if not allowed. Cancelling a paid order returns the stock." },
+  { "q": "Why are images in the DB?", "a": "Vercel's filesystem is ephemeral. multer memory → sharp (rotate, 1600px, WebP) → Postgres Bytes. The URL is unique, so it gets an immutable cache." },
+  { "q": "What does proxy.ts do?", "a": "Before the page renders: verifies the JWT with jose. No session → login; access expired, refresh present → /api/auth/refresh?redirect; wrong role → /dashboard?denied=1." },
+  { "q": "How is an open redirect prevented?", "a": "redirect must start with /, but not // or /\\. Otherwise the user could be sent to //evil.com after login." },
+  { "q": "How is the cart hydration mismatch solved?", "a": "useSyncExternalStore: server snapshot false, client true. The first render matches the server, then the count from localStorage shows." }
+]

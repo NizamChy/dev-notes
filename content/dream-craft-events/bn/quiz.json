@@ -1,0 +1,162 @@
+[
+  {
+    "q": "Frontend কেন /api/* কে Express এ rewrite করে, browser কে সরাসরি API domain এ call করতে না দিয়ে?",
+    "options": [
+      "Rewrite এ request দ্রুত হয়",
+      "Cookie first-party হয়, CORS preflight লাগে না, আর proxy.ts cookie পড়তে পারে",
+      "Express HTTPS support করে না",
+      "Vercel দুইটা domain allow করে না"
+    ],
+    "answer": 1,
+    "explain": "Same origin হলে auth cookie third-party হয় না, SameSite=Lax এ কাজ করে, আর Next.js server ও cookie দেখতে পায়।"
+  },
+  {
+    "q": "Prisma তে `onDelete: SetNull` OrderItem.product এ কেন?",
+    "options": [
+      "Product delete হলেও পুরনো order item থাকবে, শুধু productId null হবে",
+      "Product delete হলে order ও মুছবে",
+      "Order থাকলে product delete করা যাবে না",
+      "Performance এর জন্য"
+    ],
+    "answer": 0,
+    "explain": "Order item এ name, image আর price snapshot copy আছে, তাই product ছাড়াও invoice ঠিক দেখায়।"
+  },
+  {
+    "q": "`prisma.$transaction([findMany, count])` কেন?",
+    "options": [
+      "দুইটা query কে একটা SQL এ যোগ করে",
+      "দুইটা query একই snapshot এ চলে, তাই list আর total এ গরমিল হয় না",
+      "Lock নেয় যাতে কেউ লিখতে না পারে",
+      "Pagination এর জন্য Prisma এটা বাধ্যতামূলক করে"
+    ],
+    "answer": 1,
+    "explain": "মাঝখানে কেউ নতুন row ঢোকালেও list আর total একই অবস্থা থেকে আসে।"
+  },
+  {
+    "q": "validate() parsed data `req.query` এ না রেখে `res.locals.query` তে রাখে কেন?",
+    "options": [
+      "res.locals দ্রুত",
+      "Express 5 এ req.query read-only getter",
+      "Zod req এ লিখতে পারে না",
+      "Security এর জন্য"
+    ],
+    "answer": 1,
+    "explain": "Express 5 এ req.query getter, তাই coerce করা value (page: 2) ওখানে বসানো যায় না।"
+  },
+  {
+    "q": "Prisma error P2002 errorHandler কোন status এ বদলায়?",
+    "options": ["400", "404", "409", "500"],
+    "answer": 2,
+    "explain": "P2002 unique constraint ভাঙা (যেমন একই email)। Data এর সাথে conflict, তাই 409।"
+  },
+  {
+    "q": "Access token কেন 15 minute এর?",
+    "options": [
+      "JWT 15 minute এর বেশি হতে পারে না",
+      "JWT একবার দিলে বাতিল করা কঠিন, তাই চুরি হলে ক্ষতি কম রাখতে মেয়াদ ছোট",
+      "Browser 15 minute পর cookie মুছে দেয়",
+      "Database এ জায়গা বাঁচাতে"
+    ],
+    "answer": 1,
+    "explain": "Stateless JWT revoke করা যায় না। লম্বা session এর জন্য DB তে থাকা refresh token, যা revoke করা যায়।"
+  },
+  {
+    "q": "একটা refresh token যে already revoked, আবার পাঠানো হলে কী হয়?",
+    "options": [
+      "নতুন token দেয়",
+      "শুধু 401 দেয়",
+      "এই user এর সব active refresh token revoke করে, কারণ token চুরি হয়েছে",
+      "Token এর মেয়াদ বাড়িয়ে দেয়"
+    ],
+    "answer": 2,
+    "explain": "Rotation এ প্রতিটা token একবারই চলবে। বাতিল token আবার আসলে বোঝা যায় দুইজন একই token use করছে, তাই সব session বন্ধ।"
+  },
+  {
+    "q": "JWT valid হলেও authenticate middleware DB থেকে user পড়ে কেন?",
+    "options": [
+      "JWT এ user এর নাম থাকে না",
+      "Role change বা account deactivate সাথে সাথে কাজে লাগাতে",
+      "Prisma এটা ছাড়া কাজ করে না",
+      "Password check করতে"
+    ],
+    "answer": 1,
+    "explain": "Token এ পুরনো role থাকতে পারে। DB থেকে current role আর isActive পড়া হয়, আর role মিলছে না দেখলে নতুন access cookie দেয়।"
+  },
+  {
+    "q": "Booking create করার সময় seatsSold কমে না কেন?",
+    "options": [
+      "Prisma এক request এ দুইটা table update করতে পারে না",
+      "অনেক booking pay হয় না; তখন seat কমালে event মিথ্যা sold out দেখাত",
+      "Organizer approve করা পর্যন্ত",
+      "Booking এর id তখনো বানেনি"
+    ],
+    "answer": 1,
+    "explain": "Seat ধরা হয় শুধু payment success হলে, transaction এর ভিতরে।"
+  },
+  {
+    "q": "`updateMany({ where: { id, seatsSold: { lte: total - qty } }, data: { seatsSold: { increment: qty } } })` এর count 0 মানে?",
+    "options": [
+      "Event পাওয়া যায়নি, 404",
+      "যথেষ্ট seat নেই (বা অন্য request আগে নিয়ে গেছে), তাই 409 আর rollback",
+      "Update হয়েছে কিন্তু Prisma count দেয় না",
+      "Event already paid"
+    ],
+    "answer": 1,
+    "explain": "Check আর update একটা statement এ, তাই race এও শর্ত মিললে তবেই লেখে। না মিললে 0 row।"
+  },
+  {
+    "q": "Order total কার দেওয়া price দিয়ে হিসাব হয়?",
+    "options": [
+      "Cart এর priceCents (client)",
+      "Database এর product.priceCents",
+      "Admin manually দেয়",
+      "যেটা কম"
+    ],
+    "answer": 1,
+    "explain": "Client শুধু productId আর quantity পাঠায়। Price client থেকে নিলে DevTools দিয়ে বদলানো যেত।"
+  },
+  {
+    "q": "proxy.ts এ JWT verify করতে jsonwebtoken না, jose কেন?",
+    "options": [
+      "jose দ্রুত",
+      "jose Web Crypto use করে, Next.js proxy এর runtime এ চলে",
+      "jsonwebtoken HS256 support করে না",
+      "jose token ও বানায়"
+    ],
+    "answer": 1,
+    "explain": "jsonwebtoken Node এর crypto module চায়। jose standard Web Crypto API দিয়ে চলে।"
+  },
+  {
+    "q": "Dashboard খুলতে 5 টা request একসাথে 401 পেল। api() কী করে?",
+    "options": [
+      "প্রতিটা আলাদা refresh call করে",
+      "সবাই একটা shared refresh promise এর জন্য অপেক্ষা করে, তারপর retry",
+      "সবাই login page এ পাঠায়",
+      "কিছুই করে না"
+    ],
+    "answer": 1,
+    "explain": "5 টা আলাদা refresh হলে প্রথমটা token rotate করত, বাকিগুলো বাতিল token পাঠাত, আর reuse detection সব session বন্ধ করে দিত।"
+  },
+  {
+    "q": "Cart badge এ useHydrated() কেন লাগে?",
+    "options": [
+      "Zustand server এ চলে না",
+      "Server HTML এ cart খালি, browser এ localStorage থেকে item আসে; প্রথম render না মিললে hydration error",
+      "localStorage async",
+      "Badge animation এর জন্য"
+    ],
+    "answer": 1,
+    "explain": "useSyncExternalStore এর server snapshot false, তাই প্রথম render server এর সাথে মেলে, তারপর আসল count দেখায়।"
+  },
+  {
+    "q": "Uploaded image কেন 1 বছর `immutable` cache করা নিরাপদ?",
+    "options": [
+      "Image কখনো delete হয় না",
+      "প্রতিটা upload নতুন id/URL পায়, তাই একটা URL এর content কখনো বদলায় না",
+      "Vercel cache automatic clear করে",
+      "WebP cache হয় না"
+    ],
+    "answer": 1,
+    "explain": "ছবি বদলালে নতুন URL হয়, তাই পুরনো URL এর cache কখনো ভুল হয় না।"
+  }
+]
