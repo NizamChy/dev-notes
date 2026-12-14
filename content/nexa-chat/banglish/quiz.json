@@ -107,7 +107,7 @@
       "Kichui na, key exact hote hobe"
     ],
     "answer": 1,
-    "explain": "Eta prefix filter. Tai B er message A er cache e o boshe, eta ei app er bug. Fix: messagesKey(message.conversationId)."
+    "explain": "Eta prefix filter. Tai B er message A er cache e o boshto, eta ei app er bug chilo. PR #1 e fix: setQueryData(messagesKey(message.conversationId), ...)."
   },
   {
     "q": "addMessageToCache e message already thakle `old` return keno?",
@@ -163,5 +163,16 @@
     ],
     "answer": 1,
     "explain": "enabled (>= 2 char) ar key-bhittik cache ache, kintu debounce nai. useDebounced(search, 300) diye thik kora jay."
+  },
+  {
+    "q": "API page e { messages, hasMore } dey, kono cursor dey na. before param message id chay. getNextPageParam ki return korbe?",
+    "options": [
+      "undefined, karon cursor nai",
+      "Page number + 1",
+      "Ei page er shob cheye purono message er id",
+      "Shob cheye notun message er createdAt"
+    ],
+    "answer": 2,
+    "explain": "before = \"ei message er ager gulo\". Tai porer page er jonno ei page er oldest message er id. Nexa te nextCursor null thakay purono message kokhono load hoto na; PR #1 e eta fix."
   }
 ]

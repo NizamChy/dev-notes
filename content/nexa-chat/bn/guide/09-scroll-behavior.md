@@ -83,6 +83,8 @@ useEffect(() => {
 
 `distanceFromBottom` = scroll করা যায় এমন বাকি অংশ। 150px এর কম মানে user "প্রায় নিচে", তাই smooth scroll। বেশি হলে button।
 
+> **PR #1 এ বদলেছে:** `MessageList` এখন `key={conversation.id}` দিয়ে render হয়, তাই chat বদলালে component নতুন করে mount হয় আর ref নিজেই reset। নিচের reset effect আর লাগে না (section 14)।
+
 ## Chat বদলালে reset
 
 ```ts

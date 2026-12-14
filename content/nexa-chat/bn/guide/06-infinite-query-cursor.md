@@ -33,6 +33,8 @@ const query = useInfiniteQuery({
 - Key তে `conversationId`, তাই প্রতিটা chat এর আলাদা cache। Chat বদলালে আর ফিরলে data সাথে সাথে আসে।
 - `enabled`: কোনো chat select না থাকলে request যায় না।
 
+> **PR #1 এ fix:** API আসলে cursor পাঠায় না, তাই `nextCursor` সব সময় `null` ছিল আর পুরনো message load হতো না। এখন page এর সবচেয়ে পুরনো message এর id-ই cursor। `staleTime` ও এখন `Infinity`, কারণ নতুন message socket দিয়ে আসে। Section 14 দেখো।
+
 ## Pages থেকে একটা list
 
 ```ts

@@ -33,6 +33,8 @@ const query = useInfiniteQuery({
 - Key te `conversationId`, tai protita chat er alada cache. Chat bodlale ar firle data shathe shathe ashe.
 - `enabled`: kono chat select na thakle request jay na.
 
+> **PR #1 e fix:** API asole cursor pathay na, tai `nextCursor` shob shomoy `null` chilo ar purono message load hoto na. Ekhon page er shob cheye purono message er id-i cursor. `staleTime` o ekhon `Infinity`, karon notun message socket diye ashe. Dekho section 14.
+
 ## Pages theke ekta list
 
 ```ts

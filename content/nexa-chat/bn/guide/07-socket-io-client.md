@@ -79,4 +79,4 @@ io.to(`user:${participantId}`).emit("message:new", message);
 
 ## Reconnect
 
-Network গেলে Socket.IO নিজেই আবার connect করে (exponential backoff)। কিন্তু disconnect থাকা সময় যে message এসেছে, সেগুলো socket আবার পাঠায় না। এই app এ এটা handle করা নেই (section 11 এ improvement)।
+Network গেলে Socket.IO নিজেই আবার connect করে (exponential backoff)। কিন্তু disconnect থাকা সময় যে message এসেছে, সেগুলো socket আবার পাঠায় না। Original code এ এটা handle করা ছিল না। PR #1 এ `socket.io.on("reconnect")` এ messages আর conversations invalidate করা হয়, আর offline থাকলে "Reconnecting…" banner দেখায় (section 14)।

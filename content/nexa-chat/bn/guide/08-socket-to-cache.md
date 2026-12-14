@@ -1,6 +1,6 @@
 ---
 title: "Socket event থেকে TanStack Query cache"
-summary: "setQueriesData দিয়ে নতুন message বসানো, duplicate আটকানো, আর একটা bug: ভুল conversation এ message।"
+summary: "setQueriesData দিয়ে নতুন message বসানো, duplicate আটকানো, আর একটা bug (এখন fix): ভুল conversation এ message।"
 ---
 
 ## দুইটা রাস্তায় নতুন message আসে
@@ -55,7 +55,7 @@ socket.on("message:new", (payload) => {
 
 `setQueryData` একটা exact key update করে। `setQueriesData` একটা **filter** নেয়: `["messages"]` দিয়ে শুরু হয় এমন **সব** query (`["messages", "a"]`, `["messages", "b"]` ...) update করে।
 
-## Bug: message ভুল chat এ
+## Bug: message ভুল chat এ (PR #1 এ fix)
 
 এখানে একটা সমস্যা আছে। তুমি chat A আর chat B দুইটাই খুলেছ, দুইটারই cache আছে। B তে নতুন message এলো। Handler `["messages"]` এর সব cache এ message টা বসায়, তাই **A এর list এও B এর message** দেখাবে। Page reload বা refetch না হওয়া পর্যন্ত এটা থাকে।
 
@@ -72,6 +72,8 @@ socket.on("message:new", (payload) => {
 ```
 
 এখন `addMessageToCache` দুই জায়গায় share হয়, duplicate logic এক জায়গায়। Cache এ ওই chat না থাকলে (কখনো খোলা হয়নি) `old` undefined, কিছু হয় না। পরে খুললে REST থেকে নতুন data আসবে।
+
+> Fix টা এখন merge হয়েছে। তবে এখানে আরেকটা লুকানো bug ছিল: `normalizeMessage` `conversation` field পড়ত না, তাই `message.conversationId` খালি ছিল। শুধু key বদলালেও কাজ করত না। দুইটাই section 14 এ।
 
 > Interview এ এটা বলতে পারো: "Prefix filter সুবিধার, কিন্তু data যে resource এর, শুধু তার key update করতে হয়। Key তে id রাখার কারণই এটা।"
 

@@ -79,4 +79,4 @@ A **room** is a name whose sockets can all be sent a message at once. If the use
 
 ## Reconnect
 
-If the network drops, Socket.IO reconnects by itself (exponential backoff). But messages that arrived while disconnected are not sent again by the socket. This app doesn't handle that (an improvement in section 11).
+If the network drops, Socket.IO reconnects by itself (exponential backoff). But messages that arrived while disconnected are not sent again by the socket. The original code didn't handle that. In PR #1, `socket.io.on("reconnect")` invalidates messages and conversations, and a "Reconnecting…" banner shows while offline (section 14).

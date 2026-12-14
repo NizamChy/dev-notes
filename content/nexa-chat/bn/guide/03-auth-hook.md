@@ -48,6 +48,8 @@ Server এ `hasToken` সব সময় `false` (localStorage নেই)। Br
 
 Dream Craft Events এ একই সমস্যা `useSyncExternalStore` দিয়ে সমাধান করা হয়েছিল। দুইটাই ঠিক। `useSyncExternalStore` এ extra state আর render লাগে না।
 
+> **PR #1 এ বদলেছে:** `ready` state আর effect এর বদলে `useSyncExternalStore(subscribe, () => true, () => false)`। কাজ একই (server এ false, browser এ true), কিন্তু effect এ setState লাগে না, তাই lint error নেই। Section 14 দেখো।
+
 ## Login: phone + name
 
 API তে password নেই। Phone number দিয়ে login, নতুন number হলে API নিজেই account বানায়। তাই login form আর register form এক।

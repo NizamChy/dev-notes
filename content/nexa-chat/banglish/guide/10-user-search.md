@@ -42,6 +42,8 @@ Input `search` diye shathe shathe update hoy (typing smooth), query `debouncedSe
 
 > Out-of-order response: `niz` er response `nizam` er pore ashleo TanStack Query e bhul result dekhay na, karon protita response nijer key te jay ar UI current key er data dekhay. Nijer `fetch` + `useState` e eta ekta classic bug.
 
+> **PR #1 e kora hoyeche:** `useUsers` er bhitore 300ms debounce, ar search result e nijeke dekhay na.
+
 ## Conversation filter: client e
 
 Sidebar er search API call kore na. Already load kora conversation `useMemo` diye nam/phone e filter hoy. Data hate ache, tai server e jawar dorkar nai.

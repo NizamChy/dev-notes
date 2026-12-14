@@ -1,6 +1,6 @@
 ---
 title: "Viva te ki jiggesh korte pare"
-summary: "14 ta shombhabbo proshno ar uttor er mul kotha. Flashcard e practice korte paro."
+summary: "16 ta shombhabbo proshno ar uttor er mul kotha. Flashcard e practice korte paro."
 ---
 
 | Proshno | Uttor er mul kotha |
@@ -15,7 +15,9 @@ summary: "14 ta shombhabbo proshno ar uttor er mul kotha. Flashcard e practice k
 | Pages ulto na kore sort keno? | Page er bhitorer order nishchit na; createdAt sort shob shomoy thik |
 | Duplicate message kothay theke? | Mutation response + socket echo + refetch; id diye dedupe |
 | setQueryData bonam setQueriesData? | Ekta exact key bonam filter mile emon shob key |
-| Socket handler e bug ki? | `["messages"]` filter shob chat e boshay; fix `messagesKey(conversationId)` |
+| Socket handler e bug ki chilo? | `["messages"]` filter shob chat e boshay; fix `messagesKey(conversationId)` (merge hoyeche) |
 | useLayoutEffect keno scroll e? | Paint er age chole, tai position laph dey na |
 | localStorage token er jhuki? | XSS e churi; httpOnly cookie nirapod, kintu cross-domain API te kothin |
-| `ready` flag useAuth e keno? | Server e localStorage nai; prothom render mile na → hydration mismatch |
+| `ready` flag useAuth e keno? | Server e localStorage nai; prothom render mile na → hydration mismatch. Ekhon `useSyncExternalStore` diye, effect chara |
+| API cursor na dile pagination? | Page er shob cheye purono message er id ke `before` cursor banao |
+| Optimistic send e `cancelQueries` er jhuki? | Prothom history fetch cancel hoye chat faka thakte pare; socket thakle dorkar-o nai |

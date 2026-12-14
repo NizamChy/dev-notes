@@ -11,8 +11,9 @@
   { "q": "useInfiniteQuery er mul option?", "a": "initialPageParam (undefined = notun 30), queryFn({ pageParam }), getNextPageParam (undefined = shesh). data.pages array, fetchNextPage() page jog kore." },
   { "q": "Pages theke display list kivabe?", "a": "flatMap → id diye dedupe → createdAt diye sort. Page order e bhorsha kora hoy na." },
   { "q": "Pathano message cache e kivabe?", "a": "onSuccess: setQueryData diye shathe shathe boshano, tarpor invalidateQueries diye server theke mile neya." },
-  { "q": "Socket handler er bug ki?", "a": "setQueriesData({ queryKey: ['messages'] }) shob chat er cache e message boshay. Fix: setQueryData(messagesKey(message.conversationId), ...)." },
+  { "q": "Socket handler e ki bug chilo?", "a": "setQueriesData({ queryKey: ['messages'] }) shob chat er cache e message boshato. Fix (PR #1): setQueryData(messagesKey(message.conversationId), ...). Shathe normalize e conversation field porte hoyeche." },
   { "q": "Purono message load e scroll position?", "a": "fetchNextPage er age scrollHeight mone rakho. Load er por useLayoutEffect e scrollTop += notun height - purono height." },
   { "q": "Notun message e auto scroll er niyom?", "a": "distanceFromBottom < 150 hole smooth scroll, noyto jump-to-latest button. User purono porle jor kore niche na." },
-  { "q": "Reconnect e harano message kivabe fix?", "a": "socket.io.on('reconnect') e messages ar conversations invalidate. Disconnect er shomoyer message REST theke chole ashe." }
+  { "q": "Reconnect e harano message kivabe fix?", "a": "socket.io.on('reconnect') e messages ar conversations invalidate. Disconnect er shomoyer message REST theke chole ashe." },
+  { "q": "Optimistic send e onMutate e cancelQueries keno bipodjonok holo?", "a": "Chat khulei send korle prothom history fetch cancel hoye jeto, cache undefined thakto, staleTime Infinity tai ar load hoto na. Socket thakay refetch prai hoy na, tai cancel bad deya holo." }
 ]

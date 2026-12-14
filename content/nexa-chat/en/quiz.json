@@ -107,7 +107,7 @@
       "Nothing, the key has to be exact"
     ],
     "answer": 1,
-    "explain": "It's a prefix filter. So B's message also lands in A's cache, which is this app's bug. Fix: messagesKey(message.conversationId)."
+    "explain": "It's a prefix filter. So B's message also landed in A's cache, which was this app's bug. Fixed in PR #1: setQueryData(messagesKey(message.conversationId), ...)."
   },
   {
     "q": "Why does addMessageToCache return `old` if the message already exists?",
@@ -163,5 +163,16 @@
     ],
     "answer": 1,
     "explain": "enabled (>= 2 chars) and key-based caching exist, but there's no debounce. It can be fixed with useDebounced(search, 300)."
+  },
+  {
+    "q": "The API page gives { messages, hasMore } and no cursor. The before param expects a message id. What should getNextPageParam return?",
+    "options": [
+      "undefined, because there's no cursor",
+      "Page number + 1",
+      "The id of the oldest message in this page",
+      "The createdAt of the newest message"
+    ],
+    "answer": 2,
+    "explain": "before = \"the messages before this one\". So for the next page, use the id of this page's oldest message. In Nexa, nextCursor was null so older messages never loaded; fixed in PR #1."
   }
 ]

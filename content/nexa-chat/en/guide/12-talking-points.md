@@ -31,7 +31,8 @@ summary: "Points for explaining five concepts, not a script."
 - Sent message: `setQueryData` (instant) + `invalidateQueries` (server authoritative)
 - Duplicates: comes from both the mutation response and the socket → id check, return the same object
 - Immutable update: copy pages, page, messages
-- The bug I caught: `setQueriesData(["messages"])` puts it into every chat; fix: `messagesKey(message.conversationId)`
+- The bug I caught and fixed: `setQueriesData(["messages"])` puts it into every chat → `messagesKey(message.conversationId)`
+- Found more by looking at the real API: `conversation`/`sender` fields missed, no cursor → oldest id as cursor, `cancelQueries` in optimistic send killed the first fetch (section 14)
 
 ## Q5. Chat scroll
 

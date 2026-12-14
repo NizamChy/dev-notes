@@ -33,6 +33,8 @@ const query = useInfiniteQuery({
 - `conversationId` is in the key, so each chat has its own cache. Switch chats and come back, and the data is there right away.
 - `enabled`: no request if no chat is selected.
 
+> **Fixed in PR #1:** the API actually sends no cursor, so `nextCursor` was always `null` and older messages never loaded. Now the id of the oldest message in the page is the cursor. `staleTime` is also `Infinity` now, because new messages come over the socket. See section 14.
+
 ## One list from the pages
 
 ```ts

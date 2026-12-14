@@ -31,7 +31,8 @@ summary: "পাঁচটা concept explain করার জন্য point, sc
 - পাঠানো message: `setQueryData` (সাথে সাথে) + `invalidateQueries` (server authoritative)
 - Duplicate: mutation response আর socket দুইটা থেকেই আসে → id check, একই object return
 - Immutable update: pages, page, messages copy
-- Bug যে ধরেছি: `setQueriesData(["messages"])` সব chat এ বসায়; fix: `messagesKey(message.conversationId)`
+- Bug যে ধরেছি আর fix করেছি: `setQueriesData(["messages"])` সব chat এ বসায় → `messagesKey(message.conversationId)`
+- Real API দেখে আরও পাওয়া: `conversation`/`sender` field miss, cursor নেই → oldest id cursor, optimistic send এ `cancelQueries` প্রথম fetch মেরে দিত (section 14)
 
 ## Q5. Chat এর scroll
 

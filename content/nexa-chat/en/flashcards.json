@@ -11,8 +11,9 @@
   { "q": "Main options of useInfiniteQuery?", "a": "initialPageParam (undefined = newest 30), queryFn({ pageParam }), getNextPageParam (undefined = the end). data.pages is an array, fetchNextPage() adds a page." },
   { "q": "How is the display list built from pages?", "a": "flatMap → dedupe by id → sort by createdAt. Page order is not trusted." },
   { "q": "How does a sent message get into the cache?", "a": "onSuccess: put it in right away with setQueryData, then sync with the server through invalidateQueries." },
-  { "q": "What's the bug in the socket handler?", "a": "setQueriesData({ queryKey: ['messages'] }) puts the message into every chat's cache. Fix: setQueryData(messagesKey(message.conversationId), ...)." },
+  { "q": "What was the bug in the socket handler?", "a": "setQueriesData({ queryKey: ['messages'] }) put the message into every chat's cache. Fix (PR #1): setQueryData(messagesKey(message.conversationId), ...). normalize also had to read the conversation field." },
   { "q": "Scroll position when loading old messages?", "a": "Remember scrollHeight before fetchNextPage. After the load, in useLayoutEffect, scrollTop += new height - old height." },
   { "q": "Rule for auto scroll on a new message?", "a": "If distanceFromBottom < 150, smooth scroll, otherwise a jump-to-latest button. Don't force the user down while they read old messages." },
-  { "q": "How to fix messages lost on reconnect?", "a": "In socket.io.on('reconnect'), invalidate messages and conversations. Messages from the disconnect period come in from REST." }
+  { "q": "How to fix messages lost on reconnect?", "a": "In socket.io.on('reconnect'), invalidate messages and conversations. Messages from the disconnect period come in from REST." },
+  { "q": "Why did cancelQueries in onMutate turn out dangerous for optimistic send?", "a": "Sending right after opening a chat cancelled the first history fetch, the cache stayed undefined, and with staleTime Infinity it never loaded again. With the socket, refetches rarely happen, so the cancel was removed." }
 ]

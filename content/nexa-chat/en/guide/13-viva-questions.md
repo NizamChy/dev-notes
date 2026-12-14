@@ -1,6 +1,6 @@
 ---
 title: "What a viva might ask"
-summary: "14 likely questions and the key points of the answers. You can practice them in the flashcards."
+summary: "16 likely questions and the key points of the answers. You can practice them in the flashcards."
 ---
 
 | Question | Key points of the answer |
@@ -15,7 +15,9 @@ summary: "14 likely questions and the key points of the answers. You can practic
 | Why sort instead of reversing pages? | Order inside a page isn't certain; sorting by createdAt is always right |
 | Where do duplicate messages come from? | Mutation response + socket echo + refetch; dedupe by id |
 | setQueryData vs setQueriesData? | One exact key vs every key that matches a filter |
-| What's the bug in the socket handler? | The `["messages"]` filter puts it into every chat; fix `messagesKey(conversationId)` |
+| What was the bug in the socket handler? | The `["messages"]` filter puts it into every chat; fix `messagesKey(conversationId)` (merged) |
 | Why useLayoutEffect for scroll? | Runs before paint, so the position doesn't jump |
 | Risk of a token in localStorage? | Stolen via XSS; httpOnly cookie is safer, but hard with a cross-domain API |
-| Why the `ready` flag in useAuth? | No localStorage on the server; first renders don't match → hydration mismatch |
+| Why the `ready` flag in useAuth? | No localStorage on the server; first renders don't match → hydration mismatch. Now done with `useSyncExternalStore`, no effect |
+| Pagination when the API gives no cursor? | Use the id of the oldest message in the page as the `before` cursor |
+| Risk of `cancelQueries` in optimistic send? | It can cancel the first history fetch and leave the chat empty; with a socket it isn't even needed |

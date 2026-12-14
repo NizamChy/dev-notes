@@ -48,6 +48,8 @@ On the server `hasToken` is always `false` (no localStorage). In the browser it 
 
 In Dream Craft Events the same problem was solved with `useSyncExternalStore`. Both are correct. `useSyncExternalStore` needs no extra state or render.
 
+> **Changed in PR #1:** instead of the `ready` state and effect, `useSyncExternalStore(subscribe, () => true, () => false)`. Same result (`false` on the server, `true` in the browser), but no setState in an effect, so no lint error. See section 14.
+
 ## Login: phone + name
 
 The API has no password. You log in with a phone number, and for a new number the API creates the account itself. So the login form and the register form are the same.

@@ -107,7 +107,7 @@
       "কিছুই না, key exact হতে হবে"
     ],
     "answer": 1,
-    "explain": "এটা prefix filter। তাই B এর message A এর cache এও বসে, এটা এই app এর bug। Fix: messagesKey(message.conversationId)।"
+    "explain": "এটা prefix filter। তাই B এর message A এর cache এও বসত, এটা এই app এর bug ছিল। PR #1 এ fix: setQueryData(messagesKey(message.conversationId), ...)।"
   },
   {
     "q": "addMessageToCache এ message already থাকলে `old` return কেন?",
@@ -163,5 +163,16 @@
     ],
     "answer": 1,
     "explain": "enabled (>= 2 char) আর key-ভিত্তিক cache আছে, কিন্তু debounce নেই। useDebounced(search, 300) দিয়ে ঠিক করা যায়।"
+  },
+  {
+    "q": "API page এ { messages, hasMore } দেয়, কোনো cursor দেয় না। before param message id চায়। getNextPageParam কী return করবে?",
+    "options": [
+      "undefined, কারণ cursor নেই",
+      "Page number + 1",
+      "এই page এর সবচেয়ে পুরনো message এর id",
+      "সবচেয়ে নতুন message এর createdAt"
+    ],
+    "answer": 2,
+    "explain": "before = \"এই message এর আগেরগুলো\"। তাই পরের page এর জন্য এই page এর oldest message এর id। Nexa তে nextCursor null থাকায় পুরনো message কখনো load হতো না; PR #1 এ এটা fix।"
   }
 ]

@@ -83,6 +83,8 @@ useEffect(() => {
 
 `distanceFromBottom` = scroll kora jay emon baki ongsho. 150px er kom mane user "praay niche", tai smooth scroll. Beshi hole button.
 
+> **PR #1 e bodleche:** `MessageList` ekhon `key={conversation.id}` diye render hoy, tai chat bodlale component notun kore mount hoy ar ref nijei reset. Niche er reset effect ar lage na (section 14).
+
 ## Chat bodlale reset
 
 ```ts

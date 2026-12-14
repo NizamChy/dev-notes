@@ -1,6 +1,6 @@
 ---
 title: "Viva তে কী জিজ্ঞেস করতে পারে"
-summary: "14 টা সম্ভাব্য প্রশ্ন আর উত্তরের মূল কথা। Flashcard এ practice করতে পারো।"
+summary: "16 টা সম্ভাব্য প্রশ্ন আর উত্তরের মূল কথা। Flashcard এ practice করতে পারো।"
 ---
 
 | প্রশ্ন | উত্তরের মূল কথা |
@@ -15,7 +15,9 @@ summary: "14 টা সম্ভাব্য প্রশ্ন আর উত্
 | Pages উল্টো না করে sort কেন? | Page এর ভিতরের order নিশ্চিত না; createdAt sort সব সময় ঠিক |
 | Duplicate message কোথা থেকে? | Mutation response + socket echo + refetch; id দিয়ে dedupe |
 | setQueryData বনাম setQueriesData? | একটা exact key বনাম filter মেলে এমন সব key |
-| Socket handler এ bug কী? | `["messages"]` filter সব chat এ বসায়; fix `messagesKey(conversationId)` |
+| Socket handler এ bug কী ছিল? | `["messages"]` filter সব chat এ বসায়; fix `messagesKey(conversationId)` (merge হয়েছে) |
 | useLayoutEffect কেন scroll এ? | Paint এর আগে চলে, তাই position লাফ দেয় না |
 | localStorage token এর ঝুঁকি? | XSS এ চুরি; httpOnly cookie নিরাপদ, কিন্তু cross-domain API তে কঠিন |
-| `ready` flag useAuth এ কেন? | Server এ localStorage নেই; প্রথম render মেলে না → hydration mismatch |
+| `ready` flag useAuth এ কেন? | Server এ localStorage নেই; প্রথম render মেলে না → hydration mismatch। এখন `useSyncExternalStore` দিয়ে, effect ছাড়া |
+| API cursor না দিলে pagination? | Page এর সবচেয়ে পুরনো message এর id কে `before` cursor বানাও |
+| Optimistic send এ `cancelQueries` এর ঝুঁকি? | প্রথম history fetch cancel হয়ে chat ফাঁকা থাকতে পারে; socket থাকলে দরকারও নেই |

@@ -83,6 +83,8 @@ useEffect(() => {
 
 `distanceFromBottom` = the remaining part you can still scroll. Under 150px means the user is "almost at the bottom", so smooth scroll. More than that, show the button.
 
+> **Changed in PR #1:** `MessageList` now renders with `key={conversation.id}`, so switching chats mounts the component fresh and the refs reset by themselves. The reset effect below isn't needed anymore (section 14).
+
 ## Reset on chat switch
 
 ```ts

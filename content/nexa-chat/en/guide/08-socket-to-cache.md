@@ -1,6 +1,6 @@
 ---
 title: "From socket event to TanStack Query cache"
-summary: "Inserting a new message with setQueriesData, stopping duplicates, and a bug: messages in the wrong conversation."
+summary: "Inserting a new message with setQueriesData, stopping duplicates, and a bug (now fixed): messages in the wrong conversation."
 ---
 
 ## A new message comes in two ways
@@ -55,7 +55,7 @@ socket.on("message:new", (payload) => {
 
 `setQueryData` updates one exact key. `setQueriesData` takes a **filter**: it updates **all** queries that start with `["messages"]` (`["messages", "a"]`, `["messages", "b"]` ...).
 
-## Bug: message in the wrong chat
+## Bug: message in the wrong chat (fixed in PR #1)
 
 There's a problem here. You opened both chat A and chat B, and both have a cache. A new message arrives in B. The handler puts it into every `["messages"]` cache, so **B's message also shows in A's list**. It stays until a page reload or refetch.
 
@@ -72,6 +72,8 @@ socket.on("message:new", (payload) => {
 ```
 
 Now `addMessageToCache` is shared in both places, and the duplicate logic is in one place. If that chat isn't in the cache (never opened), `old` is undefined and nothing happens. When it's opened later, fresh data comes from REST.
+
+> The fix is now merged. But there was another hidden bug here: `normalizeMessage` didn't read the `conversation` field, so `message.conversationId` was empty. Changing only the key wouldn't have worked either. Both are in section 14.
 
 > You can say this in an interview: "A prefix filter is convenient, but you should only update the key of the resource the data belongs to. That's why the id is in the key."
 

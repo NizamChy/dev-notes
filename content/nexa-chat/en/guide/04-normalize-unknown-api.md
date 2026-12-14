@@ -53,6 +53,8 @@ export function normalizeMessagePage(value: unknown) {
 }
 ```
 
+> **Caught in PR #1:** the live API sends `conversation` and `sender` (an id string), and sends no cursor at all. None of the keys above matched, so `conversationId`, `senderId` and `nextCursor` were always empty. See section 14.
+
 ## Pros and cons
 
 **Pros:** If the API changes or something was misunderstood, fixing `normalize.ts` is enough. Things like `message.sender?.user?._id` aren't scattered across components.

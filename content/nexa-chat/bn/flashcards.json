@@ -11,8 +11,9 @@
   { "q": "useInfiniteQuery এর মূল option?", "a": "initialPageParam (undefined = নতুন 30), queryFn({ pageParam }), getNextPageParam (undefined = শেষ)। data.pages array, fetchNextPage() page যোগ করে।" },
   { "q": "Pages থেকে display list কীভাবে?", "a": "flatMap → id দিয়ে dedupe → createdAt দিয়ে sort। Page order এ ভরসা করা হয় না।" },
   { "q": "পাঠানো message cache এ কীভাবে?", "a": "onSuccess: setQueryData দিয়ে সাথে সাথে বসানো, তারপর invalidateQueries দিয়ে server থেকে মিলিয়ে নেওয়া।" },
-  { "q": "Socket handler এর bug কী?", "a": "setQueriesData({ queryKey: ['messages'] }) সব chat এর cache এ message বসায়। Fix: setQueryData(messagesKey(message.conversationId), ...)।" },
+  { "q": "Socket handler এ কী bug ছিল?", "a": "setQueriesData({ queryKey: ['messages'] }) সব chat এর cache এ message বসাত। Fix (PR #1): setQueryData(messagesKey(message.conversationId), ...)। সাথে normalize এ conversation field পড়তে হয়েছে।" },
   { "q": "পুরনো message load এ scroll position?", "a": "fetchNextPage এর আগে scrollHeight মনে রাখো। Load এর পর useLayoutEffect এ scrollTop += নতুন height - পুরনো height।" },
   { "q": "নতুন message এ auto scroll এর নিয়ম?", "a": "distanceFromBottom < 150 হলে smooth scroll, নয়তো jump-to-latest button। User পুরনো পড়লে জোর করে নিচে না।" },
-  { "q": "Reconnect এ হারানো message কীভাবে fix?", "a": "socket.io.on('reconnect') এ messages আর conversations invalidate। Disconnect এর সময়ের message REST থেকে চলে আসে।" }
+  { "q": "Reconnect এ হারানো message কীভাবে fix?", "a": "socket.io.on('reconnect') এ messages আর conversations invalidate। Disconnect এর সময়ের message REST থেকে চলে আসে।" },
+  { "q": "Optimistic send এ onMutate এ cancelQueries কেন বিপজ্জনক হলো?", "a": "Chat খুলেই send করলে প্রথম history fetch cancel হয়ে যেত, cache undefined থাকত, staleTime Infinity তাই আর load হতো না। Socket থাকায় refetch প্রায় হয় না, তাই cancel বাদ দেওয়া হলো।" }
 ]

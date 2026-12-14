@@ -48,6 +48,8 @@ Server e `hasToken` shob shomoy `false` (localStorage nai). Browser e `true` hot
 
 Dream Craft Events e eki shomossha `useSyncExternalStore` diye shomadhan kora hoyechilo. Duitai thik. `useSyncExternalStore` e extra state ar render lage na.
 
+> **PR #1 e bodleche:** `ready` state ar effect er bodole `useSyncExternalStore(subscribe, () => true, () => false)`. Kaj eki (server e false, browser e true), kintu effect e setState lage na, tai lint error nai. Dekho section 14.
+
 ## Login: phone + name
 
 API te password nai. Phone number diye login, notun number hole API nijei account banay. Tai login form ar register form ek.

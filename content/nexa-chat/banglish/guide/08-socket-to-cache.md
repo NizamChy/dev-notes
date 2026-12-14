@@ -1,6 +1,6 @@
 ---
 title: "Socket event theke TanStack Query cache"
-summary: "setQueriesData diye notun message boshano, duplicate atkano, ar ekta bug: bhul conversation e message."
+summary: "setQueriesData diye notun message boshano, duplicate atkano, ar ekta bug (ekhon fix): bhul conversation e message."
 ---
 
 ## Duita rasta e notun message ashe
@@ -55,7 +55,7 @@ socket.on("message:new", (payload) => {
 
 `setQueryData` ekta exact key update kore. `setQueriesData` ekta **filter** ney: `["messages"]` diye shuru hoy emon **shob** query (`["messages", "a"]`, `["messages", "b"]` ...) update kore.
 
-## Bug: message bhul chat e
+## Bug: message bhul chat e (PR #1 e fix)
 
 Ekhane ekta shomossha ache. Tumi chat A ar chat B duitai khulecho, duitar e cache ache. B te notun message elo. Handler `["messages"]` er shob cache e message ta boshay, tai **A er list e o B er message** dekhabe. Page reload ba refetch na hoya porjonto eta thake.
 
@@ -72,6 +72,8 @@ socket.on("message:new", (payload) => {
 ```
 
 Ekhon `addMessageToCache` duijaygay share hoy, duplicate logic ek jaygay. Cache e oi chat na thakle (kokhono khola hoyni) `old` undefined, kichu hoy na. Pore khulle REST theke notun data ashbe.
+
+> Fix ta ekhon merge hoyeche. Tobe ekhane arekta lukano bug chilo: `normalizeMessage` `conversation` field porto na, tai `message.conversationId` khali chilo. Shudhu key bodlale-o kaj korto na. Duita-i section 14 e.
 
 > Interview e eta bolte paro: "Prefix filter shubidhar, kintu data je resource er, shudhu tar key update korte hoy. Key te id rakhar karon e eta."
 

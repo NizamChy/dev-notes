@@ -31,7 +31,8 @@ summary: "Panch ta concept explain korar jonno point, script na."
 - Pathano message: `setQueryData` (shathe shathe) + `invalidateQueries` (server authoritative)
 - Duplicate: mutation response ar socket duita thekei ashe → id check, eki object return
 - Immutable update: pages, page, messages copy
-- Bug je dhorechi: `setQueriesData(["messages"])` shob chat e boshay; fix: `messagesKey(message.conversationId)`
+- Bug je dhorechi ar fix korechi: `setQueriesData(["messages"])` shob chat e boshay → `messagesKey(message.conversationId)`
+- Real API dekhe aro paoa: `conversation`/`sender` field miss, cursor nai → oldest id cursor, optimistic send e `cancelQueries` prothom fetch mere dito (section 14)
 
 ## Q5. Chat er scroll
 

@@ -53,6 +53,8 @@ export function normalizeMessagePage(value: unknown) {
 }
 ```
 
+> **PR #1 e dhora porlo:** live API `conversation` ar `sender` (id string) pathay, ar kono cursor pathay na. Upore er kono key ta mile na, tai `conversationId`, `senderId` ar `nextCursor` shob shomoy khali chilo. Dekho section 14.
+
 ## Labh ar khoti
 
 **Labh:** API bodlale ba bhul jana thakle shudhu `normalize.ts` thik korlei hoy. Component e `message.sender?.user?._id` er moto jinish chhoriye thake na.

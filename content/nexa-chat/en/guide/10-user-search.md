@@ -42,6 +42,8 @@ The input updates right away from `search` (smooth typing), the query uses `debo
 
 > Out-of-order responses: even if the response for `niz` arrives after `nizam`, TanStack Query doesn't show the wrong result, because each response goes to its own key and the UI shows the current key's data. With your own `fetch` + `useState`, this is a classic bug.
 
+> **Done in PR #1:** a 300ms debounce inside `useUsers`, and you don't show up in your own search results.
+
 ## Conversation filter: on the client
 
 The sidebar search doesn't call the API. Already loaded conversations are filtered by name/phone with `useMemo`. The data is already here, so there's no need to go to the server.

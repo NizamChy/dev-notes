@@ -1,15 +1,17 @@
 ---
 title: "কী আরও ভালো করা যায়"
-summary: "Code review এর মতো: bug, missing feature আর type safety। Interview এ 'কী বদলাবেন' প্রশ্নের উত্তর।"
+summary: "Code review এর মতো: bug, missing feature আর type safety। বেশির ভাগ PR #1 এ করা হয়েছে; কী বাকি আছে তাও এখানে।"
 ---
 
 > Interview এ প্রায়ই জিজ্ঞেস করে: "আবার বানালে কী আলাদা করতেন?" নিজের project এর দুর্বলতা জানা থাকা ভালো লক্ষণ।
 
-## 1. ভুল chat এ message (bug)
+> **অবস্থা:** 1 থেকে 6 PR #1 এ করা হয়েছে, 7 এর 401 অংশও। বাকি: httpOnly cookie আর virtualization। কীভাবে করা হলো, section 14 এ। নিচের list টা original code এর review, interview এ "কী বদলাবেন" উত্তর হিসেবে কাজে লাগে।
+
+## 1. ভুল chat এ message (bug) ✅
 
 Section 8: `setQueriesData({ queryKey: ["messages"] })` সব chat এর cache এ message বসায়। Fix: `setQueryData(messagesKey(message.conversationId), ...)`।
 
-## 2. Reconnect এর পর হারানো message
+## 2. Reconnect এর পর হারানো message ✅
 
 Network 30 second ছিল না। এই সময়ের message socket আবার পাঠায় না। Fix:
 
@@ -22,7 +24,7 @@ socket.io.on("reconnect", () => {          // socket.io = Manager; "reconnect" �
 
 Reconnect হলে messages আর conversations invalidate, REST থেকে miss করা message চলে আসে।
 
-## 3. Optimistic send
+## 3. Optimistic send ✅
 
 এখন message দেখায় **response এর পর**। ধীর network এ 1 থেকে 2 second কিছু দেখা যায় না।
 
@@ -36,7 +38,7 @@ onError: (_e, _v, ctx) => { /* temp message কে "failed, retry" দেখা�
 onSuccess: (saved, _v, ctx) => { /* temp id কে saved message দিয়ে replace */ },
 ```
 
-## 4. `any` type
+## 4. `any` type ✅
 
 ```ts
 queryClient.setQueriesData({ queryKey: ["messages"] }, (old: any) => { ... });
@@ -50,15 +52,15 @@ type MessagePage = { messages: Message[]; nextCursor: string | null; hasMore: bo
 queryClient.setQueryData<InfiniteData<MessagePage>>(key, (old) => ...);
 ```
 
-## 5. Error user কে দেখানো
+## 5. Error user কে দেখানো ✅
 
 Send fail, socket connect fail, দুইটাই শুধু `console.error`। User ভাবে message গেছে। Toast আর message এর পাশে "failed, retry" লাগে।
 
-## 6. Search debounce
+## 6. Search debounce ✅
 
 Section 10: প্রতিটা key press এ request। `useDebounced(search, 300)`।
 
-## 7. Token
+## 7. Token (401 ✅, cookie বাকি)
 
 localStorage এ token, তাই XSS হলে চুরি। Backend নিজের হলে httpOnly cookie। Token এর মেয়াদ শেষ হলে (401) এখন কিছু হয় না: interceptor এ 401 ধরে logout করানো দরকার:
 
@@ -69,6 +71,6 @@ apiClient.interceptors.response.use(undefined, (error) => {
 });
 ```
 
-## 8. লম্বা list
+## 8. লম্বা list (বাকি)
 
 হাজার message এ সব DOM এ থাকলে scroll ধীর হয়। `@tanstack/react-virtual` দিয়ে শুধু screen এর message render করা যায়। কিন্তু উপরে load আর scroll position ঠিক রাখা virtualization এ আরও কঠিন, তাই দরকার না হলে না।

@@ -42,6 +42,8 @@ Input `search` দিয়ে সাথে সাথে update হয় (typin
 
 > Out-of-order response: `niz` এর response `nizam` এর পরে আসলেও TanStack Query তে ভুল result দেখায় না, কারণ প্রতিটা response নিজের key তে যায় আর UI current key এর data দেখায়। নিজের `fetch` + `useState` এ এটা একটা classic bug।
 
+> **PR #1 এ করা হয়েছে:** `useUsers` এর ভিতরে 300ms debounce, আর search result এ নিজেকে দেখায় না।
+
 ## Conversation filter: client এ
 
 Sidebar এর search API call করে না। Already load করা conversation `useMemo` দিয়ে নাম/phone এ filter হয়। Data হাতে আছে, তাই server এ যাওয়ার দরকার নেই।

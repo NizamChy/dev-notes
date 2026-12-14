@@ -79,4 +79,4 @@ io.to(`user:${participantId}`).emit("message:new", message);
 
 ## Reconnect
 
-Network gele Socket.IO nijei abar connect kore (exponential backoff). Kintu disconnect thaka shomoy je message eseche, segulo socket abar pathay na. Ei app e eta handle kora nai (section 11 e improvement).
+Network gele Socket.IO nijei abar connect kore (exponential backoff). Kintu disconnect thaka shomoy je message eseche, segulo socket abar pathay na. Original code e eta handle kora chilo na. PR #1 e `socket.io.on("reconnect")` e messages ar conversations invalidate kora hoy, ar offline thakle "Reconnecting…" banner dekhay (section 14).
