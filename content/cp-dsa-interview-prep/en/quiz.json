@@ -1,0 +1,74 @@
+[
+  {
+    "q": "Where are the LeetCode (interview-style) solutions kept?",
+    "options": ["dsa/NN-topic/problems/", "competitive-programming/", "cp-templates/", "00-start-here/code/"],
+    "answer": 0,
+    "explain": "Each pattern folder in dsa/ has a problems/ folder with one .cpp per LeetCode problem. competitive-programming/ holds Codeforces, AtCoder, beecrowd and Assiut sheet solutions."
+  },
+  {
+    "q": "Where do you find CSES practice problems for a topic?",
+    "options": ["In a cses/ folder at the repo root", "In cp-templates/README.md", "In the Practice ladder at the end of each dsa topic README", "In interview/05-cs-fundamentals-qa.md"],
+    "answer": 2,
+    "explain": "Each topic README ends with a practice ladder of LeetCode, Codeforces, CSES and AtCoder links for extra reps."
+  },
+  {
+    "q": "The constraint says n ≤ 2·10⁵. Which complexity should you aim for?",
+    "options": ["O(n!)", "O(2ⁿ)", "O(n²)", "O(n log n) or O(n)"],
+    "answer": 3,
+    "explain": "At about 10⁸ operations per second, n² = 4·10¹⁰ is far too slow. Up to ~10⁶, O(n log n) or O(n) is the target."
+  },
+  {
+    "q": "In the study loop, when do you re-solve a problem you missed?",
+    "options": ["The same evening", "On day +3 and again on day +7", "Only before the interview", "Never, read the solution once"],
+    "answer": 1,
+    "explain": "Spaced repetition: rewriting from memory after 3 days shows whether you really understood it, and the day +7 re-solve makes it stick."
+  },
+  {
+    "q": "How long does the roadmap say to try a dsa problem before peeking at the Idea line?",
+    "options": ["5 minutes", "25 minutes", "2 hours", "Until it is solved, however long"],
+    "answer": 1,
+    "explain": "A 25-minute timer. Stuck? Read only the Idea line and try 10 more minutes. Still stuck? Read the solution, close it, rewrite from memory."
+  },
+  {
+    "q": "Why does a sliding window fail for 'count subarrays with sum k' when values can be negative?",
+    "options": ["The window becomes too large", "Sliding windows only work on strings", "Hash maps can't hold negative keys", "The sum is no longer monotonic in the window size, so there is no rule for when to shrink"],
+    "answer": 3,
+    "explain": "With negatives, shrinking can raise the sum. Prefix sums + a hash map (LC 560) don't need monotonicity."
+  },
+  {
+    "q": "In Two Sum, why look up target - x BEFORE inserting x into the map?",
+    "options": ["So x cannot pair with itself when target = 2x", "It is faster", "unordered_map requires it", "To keep the map sorted"],
+    "answer": 0,
+    "explain": "If x were inserted first, target - x could find x itself and return the same index twice."
+  },
+  {
+    "q": "The statement says 'smallest ship capacity such that all packages arrive within D days'. Which pattern fits best?",
+    "options": ["Backtracking", "Monotonic stack", "Binary search on the answer with a greedy feasibility check", "Trie"],
+    "answer": 2,
+    "explain": "'Smallest X such that' with a monotonic check (if capacity c works, any bigger c works) is binary search on the answer (LC 1011)."
+  },
+  {
+    "q": "In BFS, when should you mark a node as visited?",
+    "options": ["When you pop it", "When you push it", "After the loop ends", "Never; use a set of edges"],
+    "answer": 1,
+    "explain": "Marking on push stops the same node from being queued many times."
+  },
+  {
+    "q": "What does the 'State' question of DP ask?",
+    "options": ["Which language to use", "Whether to use recursion", "How much memory the judge gives", "The smallest description of a subproblem, written in English first"],
+    "answer": 3,
+    "explain": "e.g. 'dp[i] = number of ways to decode the first i characters'. Then come transition, base case, and order + answer."
+  },
+  {
+    "q": "In the STAR answer format, which part should take about 60% of the time?",
+    "options": ["Situation", "Task", "Action", "Result"],
+    "answer": 2,
+    "explain": "Action: what YOU did and why, step by step. Situation and Task ~10% each, Result ~20%."
+  },
+  {
+    "q": "What does scripts/check.sh do with files in competitive-programming/?",
+    "options": ["Only syntax-checks them (-fsyntax-only), because they read stdin", "Compiles and runs them with asserts", "Skips them", "Submits them to Codeforces"],
+    "answer": 0,
+    "explain": "00-start-here/, dsa/ and cp-templates/ are compiled and run (must exit 0). Contest solutions read input, so they are only checked to compile."
+  }
+]

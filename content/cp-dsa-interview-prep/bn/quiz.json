@@ -1,0 +1,74 @@
+[
+  {
+    "q": "LeetCode (interview style) solution গুলো কোথায় রাখা?",
+    "options": ["dsa/NN-topic/problems/", "competitive-programming/", "cp-templates/", "00-start-here/code/"],
+    "answer": 0,
+    "explain": "dsa/ এর প্রতিটা pattern folder এ একটা problems/ folder আছে, প্রতিটা LeetCode problem এর জন্য একটা .cpp। competitive-programming/ এ Codeforces, AtCoder, beecrowd আর Assiut sheet এর solution।"
+  },
+  {
+    "q": "একটা topic এর CSES practice problem কোথায় পাবে?",
+    "options": ["Repo root এ একটা cses/ folder এ", "cp-templates/README.md এ", "প্রতিটা dsa topic README র শেষে Practice ladder এ", "interview/05-cs-fundamentals-qa.md এ"],
+    "answer": 2,
+    "explain": "প্রতিটা topic README শেষ হয় LeetCode, Codeforces, CSES আর AtCoder link এর practice ladder দিয়ে, extra rep এর জন্য।"
+  },
+  {
+    "q": "Constraint বলে n ≤ 2·10⁵। কোন complexity target করবে?",
+    "options": ["O(n!)", "O(2ⁿ)", "O(n²)", "O(n log n) বা O(n)"],
+    "answer": 3,
+    "explain": "সেকেন্ডে ~10⁸ operation হলে n² = 4·10¹⁰ অনেক slow। ~10⁶ পর্যন্ত target O(n log n) বা O(n)।"
+  },
+  {
+    "q": "Study loop এ miss করা problem কখন আবার solve করবে?",
+    "options": ["সেদিন সন্ধ্যায়", "Day +3 এ আর আবার day +7 এ", "শুধু interview এর আগে", "কখনো না, solution একবার পড়লেই হবে"],
+    "answer": 1,
+    "explain": "Spaced repetition: 3 দিন পর memory থেকে লিখলে বোঝা যায় আসলে বুঝেছ কিনা, আর day +7 এর re-solve সেটা মাথায় বসায়।"
+  },
+  {
+    "q": "Roadmap অনুযায়ী Idea line দেখার আগে একটা dsa problem কতক্ষণ try করবে?",
+    "options": ["5 মিনিট", "25 মিনিট", "2 ঘণ্টা", "Solve না হওয়া পর্যন্ত, যতক্ষণ লাগে"],
+    "answer": 1,
+    "explain": "25 মিনিটের timer। আটকে গেলে শুধু Idea line পড়ো, আরও 10 মিনিট try করো। তাও না হলে solution পড়ো, বন্ধ করো, memory থেকে আবার লেখো।"
+  },
+  {
+    "q": "Value negative হতে পারলে 'sum k এর subarray count' এ sliding window fail করে কেন?",
+    "options": ["Window অনেক বড় হয়ে যায়", "Sliding window শুধু string এ কাজ করে", "Hash map negative key রাখতে পারে না", "Window size এর সাথে sum আর monotonic না, তাই কখন ছোট করবে তার কোনো নিয়ম নেই"],
+    "answer": 3,
+    "explain": "Negative থাকলে ছোট করলে sum বেড়ে যেতে পারে। Prefix sum + hash map (LC 560) এ monotonicity লাগে না।"
+  },
+  {
+    "q": "Two Sum এ x কে map এ insert করার আগে target - x কেন lookup করি?",
+    "options": ["যাতে target = 2x হলে x নিজের সাথে pair না হয়", "এটা fast", "unordered_map এর এটা লাগে", "Map sorted রাখার জন্য"],
+    "answer": 0,
+    "explain": "আগে insert করলে target - x নিজেই x কে খুঁজে পেতে পারে আর একই index দুবার return করবে।"
+  },
+  {
+    "q": "Statement বলে 'smallest ship capacity such that all packages arrive within D days'। কোন pattern সবচেয়ে ভালো?",
+    "options": ["Backtracking", "Monotonic stack", "Greedy feasibility check সহ answer এর উপর binary search", "Trie"],
+    "answer": 2,
+    "explain": "'Smallest X such that' আর monotonic check (capacity c কাজ করলে তার চেয়ে বড় সব c কাজ করে) মানে answer এর উপর binary search (LC 1011)।"
+  },
+  {
+    "q": "BFS এ node কে কখন visited mark করবে?",
+    "options": ["Pop করার সময়", "Push করার সময়", "Loop শেষ হলে", "কখনো না; edge এর set use করো"],
+    "answer": 1,
+    "explain": "Push এর সময় mark করলে একই node queue তে বারবার ঢোকে না।"
+  },
+  {
+    "q": "DP এর 'State' প্রশ্ন কী জিজ্ঞেস করে?",
+    "options": ["কোন language use করবে", "Recursion use করবে কিনা", "Judge কত memory দেয়", "Subproblem এর সবচেয়ে ছোট বর্ণনা, আগে ভাষায় লিখে"],
+    "answer": 3,
+    "explain": "যেমন 'dp[i] = প্রথম i টা character decode করার উপায়'। তারপর transition, base case, আর order + answer।"
+  },
+  {
+    "q": "STAR format এ কোন অংশে প্রায় 60% সময় দেওয়া উচিত?",
+    "options": ["Situation", "Task", "Action", "Result"],
+    "answer": 2,
+    "explain": "Action: তুমি কী করেছ আর কেন, step by step। Situation আর Task ~10% করে, Result ~20%।"
+  },
+  {
+    "q": "scripts/check.sh competitive-programming/ এর file গুলো নিয়ে কী করে?",
+    "options": ["শুধু syntax check করে (-fsyntax-only), কারণ এগুলো stdin থেকে পড়ে", "Compile করে আর assert দিয়ে run করে", "Skip করে", "Codeforces এ submit করে"],
+    "answer": 0,
+    "explain": "00-start-here/, dsa/ আর cp-templates/ compile আর run হয় (exit 0 লাগবে)। Contest solution input পড়ে, তাই শুধু compile হয় কিনা check হয়।"
+  }
+]

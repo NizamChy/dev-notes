@@ -1,0 +1,14 @@
+{
+  "title": "CP · DSA · Interview Prep",
+  "summary": {
+    "en": "How to use a C++ repo that goes from \"I just learned loops\" to a Google SWE interview: where LeetCode, Codeforces and CSES practice live, the 16-week roadmap and re-solve loop, 22 DSA patterns recognised from signals, the cp-templates contest library, the 45-minute interview script, and the CI that compiles and tests every solution.",
+    "banglish": "\"Ekhon loop shikhlam\" theke Google SWE interview porjonto ekta C++ repo kivabe use korbe: LeetCode, Codeforces ar CSES practice kothay, 16 shoptaher roadmap ar re-solve loop, signal dekhe chena 22 ta DSA pattern, cp-templates contest library, 45 minute er interview script, ar je CI protita solution compile ar test kore.",
+    "bn": "\"সবে loop শিখলাম\" থেকে Google SWE interview পর্যন্ত একটা C++ repo কীভাবে use করবে: LeetCode, Codeforces আর CSES practice কোথায়, 16 সপ্তাহের roadmap আর re-solve loop, signal দেখে চেনা 22 টা DSA pattern, cp-templates contest library, 45 মিনিটের interview script, আর যে CI প্রতিটা solution compile আর test করে।"
+  },
+  "tags": ["C++17", "DSA", "LeetCode", "Codeforces", "Google interview", "GitHub Actions"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/cp-dsa-interview-prep" },
+    { "label": "Problems index", "url": "https://github.com/NizamChy/cp-dsa-interview-prep/blob/main/PROBLEMS-INDEX.md" }
+  ],
+  "updated": "2026-12-14"
+}

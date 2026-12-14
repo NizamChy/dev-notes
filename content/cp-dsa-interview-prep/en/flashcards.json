@@ -1,0 +1,22 @@
+[
+  { "q": "What is in dsa/ vs competitive-programming/?", "a": "dsa/: 22 interview patterns, each with a README and LeetCode solutions in problems/. competitive-programming/: Codeforces, AtCoder, beecrowd, Assiut sheet and bootcamp contest solutions." },
+  { "q": "What is PROBLEMS-INDEX.md?", "a": "An index at the repo root listing every problem in the repo, so you can find a solution without browsing each folder." },
+  { "q": "How are LeetCode files named?", "a": "Problem number padded to 4 digits + kebab-case title, e.g. 0001-two-sum.cpp. Non-LeetCode problems get a source tag, e.g. cses-1671-shortest-routes-i.cpp." },
+  { "q": "What are the lines of a dsa solution header?", "a": "Problem, Link, Pattern, Level, Task, Idea, Time/Space, Pitfalls. You read only the Task first, then the Idea if stuck." },
+  { "q": "DSA vs CP vs the interview?", "a": "DSA is the knowledge both need. CP trains speed and accuracy under a timer. The interview adds communication: a human watches you think, so you explain and write clean code." },
+  { "q": "Name the 7 steps for an unseen problem.", "a": "Read twice, restate in one sentence, work samples by hand, read constraints and set a budget, brute force then improve, test the idea on edge cases, code cleanly and submit." },
+  { "q": "TLE vs WA?", "a": "TLE: too slow (algorithm too slow for the constraints, infinite loop, slow I/O). WA: wrong output on some test (wrong idea, edge case, overflow, state not reset)." },
+  { "q": "What are the 5 roadmap phases?", "a": "0 Foundations (wk 1–2), 1 Core patterns 02–12 (wk 3–8), 2 Advanced 13–22 (wk 9–12), 3 Interview mode (wk 13–16), 4 Apply & maintain (17+)." },
+  { "q": "Describe the study loop for one problem.", "a": "Read only the Task, 25-min timer. Stuck: read the Idea, 10 more minutes. Still stuck: read the solution, close it, rewrite from memory. Log the miss, re-solve on day +3 and +7." },
+  { "q": "How many operations per second does a judge do, roughly?", "a": "About 10⁸ simple operations. So n ≤ 10⁶ needs O(n log n) or O(n), n ≤ 5000 allows O(n²), n ≤ 20 allows O(2ⁿ)." },
+  { "q": "What does amortized O(1) push_back mean?", "a": "A single push can cost O(n) when the vector doubles, but total copies over n pushes are under 2n, so the average per push is constant." },
+  { "q": "Signal → pattern: 'longest substring with at most k distinct characters'?", "a": "Sliding window: grow right, shrink left while invalid. O(n) because each element enters and leaves once." },
+  { "q": "Signal → pattern: 'next greater element'?", "a": "Monotonic stack of indices with decreasing values. A bigger value pops the smaller ones and is their answer." },
+  { "q": "What is binary search on the answer?", "a": "Guess an answer x and check feasible(x). If feasible is monotonic (x works ⇒ larger works), binary search the smallest x that works." },
+  { "q": "Return one, record another: example?", "a": "Diameter of a tree (LC 543): the recursion returns the longest single downward arm to the parent and records the best path that bends at this node." },
+  { "q": "Backtracking vs DP?", "a": "Backtracking lists ALL solutions (choose, explore, undo). If only the count or best value is asked, check DP first." },
+  { "q": "The 4 DP questions?", "a": "State (in English first), transition (think about the last decision), base case, and fill order + which cell is the answer." },
+  { "q": "When is greedy safe?", "a": "When you can prove it, usually with an exchange argument. If a small counterexample exists, use DP instead." },
+  { "q": "What is in cp-templates/ and how do you use it?", "a": "23 self-tested C++17 files (DSU, Fenwick, lazy segment tree, Dijkstra, LCA, modint, Dinic...). Start from 00-contest-template.cpp and copy only the function you need, not the self-test." },
+  { "q": "How does CI check every solution?", "a": "GitHub Actions runs scripts/check.sh on every push and PR: dsa/, cp-templates/ and 00-start-here/ are compiled and run (asserts must pass, exit 0); competitive-programming/ is syntax-checked only." }
+]

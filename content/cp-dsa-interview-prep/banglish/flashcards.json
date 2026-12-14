@@ -1,0 +1,22 @@
+[
+  { "q": "dsa/ ar competitive-programming/ e ki ache?", "a": "dsa/: 22 ta interview pattern, protitay README ar problems/ e LeetCode solution. competitive-programming/: Codeforces, AtCoder, beecrowd, Assiut sheet ar bootcamp contest er solution." },
+  { "q": "PROBLEMS-INDEX.md ki?", "a": "Repo root e ekta index ja repo r shob problem list kore, jate protita folder ghata chhara solution khuje pao." },
+  { "q": "LeetCode file er naam kivabe?", "a": "4 digit e pad kora problem number + kebab-case title, jemon 0001-two-sum.cpp. LeetCode na hole source tag, jemon cses-1671-shortest-routes-i.cpp." },
+  { "q": "dsa solution header e kon kon line?", "a": "Problem, Link, Pattern, Level, Task, Idea, Time/Space, Pitfalls. Age shudhu Task poro, atke gele Idea." },
+  { "q": "DSA vs CP vs interview?", "a": "DSA holo knowledge, duitar i lage. CP timer er moddhe speed ar accuracy shekhay. Interview e communication jog hoy: manush tomar chinta dekhe, tai bujhiye bolo ar clean code lekho." },
+  { "q": "Notun problem er 7 ta step bolo.", "a": "Duibar poro, ek line e nijer bhashay, sample hate solve, constraint pore budget, age brute force tarpor improve, edge case e idea test, clean code kore submit." },
+  { "q": "TLE vs WA?", "a": "TLE: onek slow (constraint er tulonay algorithm slow, infinite loop, slow I/O). WA: kono test e output bhul (bhul idea, edge case, overflow, state reset na kora)." },
+  { "q": "Roadmap er 5 ta phase?", "a": "0 Foundations (shoptah 1–2), 1 Core pattern 02–12 (3–8), 2 Advanced 13–22 (9–12), 3 Interview mode (13–16), 4 Apply & maintain (17+)." },
+  { "q": "Ekta problem er study loop bolo.", "a": "Shudhu Task poro, 25 min timer. Atke gele Idea poro, aro 10 min. Tao na hole solution poro, bondho koro, memory theke lekho. Miss log koro, day +3 ar +7 e re-solve." },
+  { "q": "Judge second e mota muti koto operation kore?", "a": "Pray 10⁸ ta simple operation. Tai n ≤ 10⁶ e O(n log n) ba O(n), n ≤ 5000 e O(n²) chole, n ≤ 20 e O(2ⁿ)." },
+  { "q": "Amortized O(1) push_back mane ki?", "a": "Vector dwigun hole ekta push O(n) hote pare, kintu n ta push e mot copy 2n er kom, tai push prti gor constant." },
+  { "q": "Signal → pattern: 'longest substring with at most k distinct characters'?", "a": "Sliding window: dane barao, invalid hole bame chhoto koro. O(n), karon protita element ekbar dhoke ar ekbar ber hoy." },
+  { "q": "Signal → pattern: 'next greater element'?", "a": "Kome jaowa value er index er monotonic stack. Boro value ashle chhoto gula pop hoy, ar sheta i tader answer." },
+  { "q": "Answer er upor binary search ki?", "a": "Ekta answer x anuman koro ar feasible(x) check koro. feasible monotonic hole (x kaj kore ⇒ boro gula o kore) kaj kore emon shobcheye chhoto x binary search koro." },
+  { "q": "Ekta return, arekta record: example?", "a": "Tree er diameter (LC 543): recursion parent ke shobcheye lomba ekta niche namar arm return kore, ar ei node e beke jaowa best path record kore." },
+  { "q": "Backtracking vs DP?", "a": "Backtracking SHOB solution list kore (choose, explore, undo). Shudhu count ba best value chaile age DP dekho." },
+  { "q": "DP er 4 ta proshno?", "a": "State (age bhashay), transition (shesh decision er kotha bhabo), base case, ar fill order + kon cell answer." },
+  { "q": "Greedy kokhon safe?", "a": "Jokhon prove korte paro, shadharonoto exchange argument diye. Chhoto counterexample thakle DP use koro." },
+  { "q": "cp-templates/ e ki ache, kivabe use korbe?", "a": "23 ta self-tested C++17 file (DSU, Fenwick, lazy segment tree, Dijkstra, LCA, modint, Dinic...). 00-contest-template.cpp theke shuru koro, shudhu dorkari function copy koro, self-test na." },
+  { "q": "CI kivabe protita solution check kore?", "a": "GitHub Actions protita push ar PR e scripts/check.sh chalay: dsa/, cp-templates/ ar 00-start-here/ compile ar run hoy (assert pass, exit 0); competitive-programming/ shudhu syntax check." }
+]

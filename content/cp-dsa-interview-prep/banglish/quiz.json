@@ -1,0 +1,74 @@
+[
+  {
+    "q": "LeetCode (interview style) solution gula kothay rakha?",
+    "options": ["dsa/NN-topic/problems/", "competitive-programming/", "cp-templates/", "00-start-here/code/"],
+    "answer": 0,
+    "explain": "dsa/ er protita pattern folder e ekta problems/ folder ache, protita LeetCode problem er jonno ekta .cpp. competitive-programming/ e Codeforces, AtCoder, beecrowd ar Assiut sheet er solution."
+  },
+  {
+    "q": "Ekta topic er CSES practice problem kothay paba?",
+    "options": ["Repo root e ekta cses/ folder e", "cp-templates/README.md e", "Protita dsa topic README r sheshe Practice ladder e", "interview/05-cs-fundamentals-qa.md e"],
+    "answer": 2,
+    "explain": "Protita topic README shesh hoy LeetCode, Codeforces, CSES ar AtCoder link er practice ladder diye, extra rep er jonno."
+  },
+  {
+    "q": "Constraint bole n ≤ 2·10⁵. Kon complexity target korbe?",
+    "options": ["O(n!)", "O(2ⁿ)", "O(n²)", "O(n log n) ba O(n)"],
+    "answer": 3,
+    "explain": "Second e ~10⁸ operation hole n² = 4·10¹⁰ onek slow. ~10⁶ porjonto target O(n log n) ba O(n)."
+  },
+  {
+    "q": "Study loop e miss kora problem kokhon abar solve korbe?",
+    "options": ["Shedin shondhay", "Day +3 e ar abar day +7 e", "Shudhu interview er age", "Kokhono na, solution ekbar porlei hobe"],
+    "answer": 1,
+    "explain": "Spaced repetition: 3 din por memory theke likhle bujha jay ashole bujhecho kina, ar day +7 er re-solve seta mathay boshay."
+  },
+  {
+    "q": "Roadmap onujayi Idea line dekhar age ekta dsa problem koto khon try korbe?",
+    "options": ["5 minute", "25 minute", "2 ghonta", "Solve na hoya porjonto, joto khon lage"],
+    "answer": 1,
+    "explain": "25 minute er timer. Atke gele shudhu Idea line poro, aro 10 minute try koro. Tao na hole solution poro, bondho koro, memory theke abar lekho."
+  },
+  {
+    "q": "Value negative hote parle 'sum k er subarray count' e sliding window fail kore keno?",
+    "options": ["Window onek boro hoye jay", "Sliding window shudhu string e kaj kore", "Hash map negative key rakhte pare na", "Window size er shathe sum ar monotonic na, tai kokhon chhoto korbe tar kono niyom nai"],
+    "answer": 3,
+    "explain": "Negative thakle chhoto korle sum bere jete pare. Prefix sum + hash map (LC 560) e monotonicity lage na."
+  },
+  {
+    "q": "Two Sum e x ke map e insert korar AGE target - x keno lookup kori?",
+    "options": ["Jate target = 2x hole x nijer shathe pair na hoy", "Eta fast", "unordered_map er eta lage", "Map sorted rakhar jonno"],
+    "answer": 0,
+    "explain": "Age insert korle target - x nijei x ke khuje pete pare ar eki index duibar return korbe."
+  },
+  {
+    "q": "Statement bole 'smallest ship capacity such that all packages arrive within D days'. Kon pattern shobcheye bhalo?",
+    "options": ["Backtracking", "Monotonic stack", "Greedy feasibility check shoho answer er upor binary search", "Trie"],
+    "answer": 2,
+    "explain": "'Smallest X such that' ar monotonic check (capacity c kaj korle tar cheye boro shob c kaj kore) mane answer er upor binary search (LC 1011)."
+  },
+  {
+    "q": "BFS e node ke kokhon visited mark korbe?",
+    "options": ["Pop korar shomoy", "Push korar shomoy", "Loop shesh hole", "Kokhono na; edge er set use koro"],
+    "answer": 1,
+    "explain": "Push er shomoy mark korle eki node queue te bar bar dhoke na."
+  },
+  {
+    "q": "DP er 'State' proshno ki jiggesh kore?",
+    "options": ["Kon language use korbe", "Recursion use korbe kina", "Judge koto memory dey", "Subproblem er shobcheye chhoto bornona, age bhashay likhe"],
+    "answer": 3,
+    "explain": "Jemon 'dp[i] = prothom i ta character decode korar upay'. Tarpor transition, base case, ar order + answer."
+  },
+  {
+    "q": "STAR format e kon ongshe pray 60% shomoy deya uchit?",
+    "options": ["Situation", "Task", "Action", "Result"],
+    "answer": 2,
+    "explain": "Action: TUMI ki korecho ar keno, step by step. Situation ar Task ~10% kore, Result ~20%."
+  },
+  {
+    "q": "scripts/check.sh competitive-programming/ er file gula niye ki kore?",
+    "options": ["Shudhu syntax check kore (-fsyntax-only), karon egula stdin theke pore", "Compile kore ar assert diye run kore", "Skip kore", "Codeforces e submit kore"],
+    "answer": 0,
+    "explain": "00-start-here/, dsa/ ar cp-templates/ compile ar run hoy (exit 0 lagbe). Contest solution input pore, tai shudhu compile hoy kina check hoy."
+  }
+]

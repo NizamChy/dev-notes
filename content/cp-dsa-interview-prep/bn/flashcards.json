@@ -1,0 +1,22 @@
+[
+  { "q": "dsa/ আর competitive-programming/ এ কী আছে?", "a": "dsa/: 22 টা interview pattern, প্রতিটায় README আর problems/ এ LeetCode solution। competitive-programming/: Codeforces, AtCoder, beecrowd, Assiut sheet আর bootcamp contest এর solution।" },
+  { "q": "PROBLEMS-INDEX.md কী?", "a": "Repo root এ একটা index যা repo র সব problem list করে, যাতে প্রতিটা folder ঘাঁটা ছাড়া solution খুঁজে পাও।" },
+  { "q": "LeetCode file এর নাম কীভাবে?", "a": "4 digit এ pad করা problem number + kebab-case title, যেমন 0001-two-sum.cpp। LeetCode না হলে source tag, যেমন cses-1671-shortest-routes-i.cpp।" },
+  { "q": "dsa solution header এ কোন কোন লাইন?", "a": "Problem, Link, Pattern, Level, Task, Idea, Time/Space, Pitfalls। আগে শুধু Task পড়ো, আটকে গেলে Idea।" },
+  { "q": "DSA vs CP vs interview?", "a": "DSA হলো knowledge, দুটোরই লাগে। CP timer এর মধ্যে speed আর accuracy শেখায়। Interview এ communication যোগ হয়: মানুষ তোমার চিন্তা দেখে, তাই বুঝিয়ে বলো আর clean code লেখো।" },
+  { "q": "নতুন problem এর 7 টা step বলো।", "a": "দুবার পড়ো, এক লাইনে নিজের ভাষায়, sample হাতে solve, constraint পড়ে budget, আগে brute force তারপর improve, edge case এ idea test, clean code করে submit।" },
+  { "q": "TLE vs WA?", "a": "TLE: অনেক slow (constraint এর তুলনায় algorithm slow, infinite loop, slow I/O)। WA: কোনো test এ output ভুল (ভুল idea, edge case, overflow, state reset না করা)।" },
+  { "q": "Roadmap এর 5 টা phase?", "a": "0 Foundations (সপ্তাহ 1–2), 1 Core pattern 02–12 (3–8), 2 Advanced 13–22 (9–12), 3 Interview mode (13–16), 4 Apply & maintain (17+)।" },
+  { "q": "একটা problem এর study loop বলো।", "a": "শুধু Task পড়ো, 25 মিনিট timer। আটকে গেলে Idea পড়ো, আরও 10 মিনিট। তাও না হলে solution পড়ো, বন্ধ করো, memory থেকে লেখো। Miss log করো, day +3 আর +7 এ re-solve।" },
+  { "q": "Judge সেকেন্ডে মোটামুটি কত operation করে?", "a": "প্রায় 10⁸ টা simple operation। তাই n ≤ 10⁶ এ O(n log n) বা O(n), n ≤ 5000 এ O(n²) চলে, n ≤ 20 এ O(2ⁿ)।" },
+  { "q": "Amortized O(1) push_back মানে কী?", "a": "Vector দ্বিগুণ হলে একটা push O(n) হতে পারে, কিন্তু n টা push এ মোট copy 2n এর কম, তাই push প্রতি গড় constant।" },
+  { "q": "Signal → pattern: 'longest substring with at most k distinct characters'?", "a": "Sliding window: ডানে বাড়াও, invalid হলে বামে ছোট করো। O(n), কারণ প্রতিটা element একবার ঢোকে আর একবার বের হয়।" },
+  { "q": "Signal → pattern: 'next greater element'?", "a": "কমে যাওয়া value এর index এর monotonic stack। বড় value এলে ছোটগুলো pop হয়, আর সেটাই তাদের answer।" },
+  { "q": "Answer এর উপর binary search কী?", "a": "একটা answer x অনুমান করো আর feasible(x) check করো। feasible monotonic হলে (x কাজ করে ⇒ বড়গুলোও করে) কাজ করে এমন সবচেয়ে ছোট x binary search করো।" },
+  { "q": "একটা return, আরেকটা record: example?", "a": "Tree এর diameter (LC 543): recursion parent কে সবচেয়ে লম্বা একটা নিচে নামার arm return করে, আর এই node এ বেঁকে যাওয়া best path record করে।" },
+  { "q": "Backtracking vs DP?", "a": "Backtracking সব solution list করে (choose, explore, undo)। শুধু count বা best value চাইলে আগে DP দেখো।" },
+  { "q": "DP এর 4 টা প্রশ্ন?", "a": "State (আগে ভাষায়), transition (শেষ decision এর কথা ভাবো), base case, আর fill order + কোন cell answer।" },
+  { "q": "Greedy কখন safe?", "a": "যখন prove করতে পারো, সাধারণত exchange argument দিয়ে। ছোট counterexample থাকলে DP use করো।" },
+  { "q": "cp-templates/ এ কী আছে, কীভাবে use করবে?", "a": "23 টা self-tested C++17 file (DSU, Fenwick, lazy segment tree, Dijkstra, LCA, modint, Dinic...)। 00-contest-template.cpp থেকে শুরু করো, শুধু দরকারি function copy করো, self-test না।" },
+  { "q": "CI কীভাবে প্রতিটা solution check করে?", "a": "GitHub Actions প্রতিটা push আর PR এ scripts/check.sh চালায়: dsa/, cp-templates/ আর 00-start-here/ compile আর run হয় (assert pass, exit 0); competitive-programming/ শুধু syntax check।" }
+]
