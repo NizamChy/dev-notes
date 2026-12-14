@@ -1,0 +1,18 @@
+[
+  { "q": "REST আর socket এর কাজ ভাগ?", "a": "REST: login, conversation list, history (page), message পাঠানো। Socket: message:new আর conversation:updated, live update। Socket বন্ধ হলেও app চলে।" },
+  { "q": "Polling বনাম WebSocket?", "a": "Polling: client বার বার জিজ্ঞেস করে, বেশিরভাগ উত্তর 'কিছু নেই'। WebSocket: একটা খোলা connection, server যে কোনো সময় push করে।" },
+  { "q": "Socket এ token কীভাবে যায়?", "a": "io(url, { auth: { token } })। Handshake এ যায়, server socket.handshake.auth.token verify করে। Query string এ দিলে log এ leak হতো।" },
+  { "q": "transports: ['websocket'] কেন?", "a": "Polling দিয়ে শুরু করে upgrade করার step skip, দ্রুত। Load balancer এ sticky session লাগে না। ক্ষতি: WebSocket block হলে fallback নেই।" },
+  { "q": "Socket effect এর cleanup কেন?", "a": "disconnect() না করলে connection leak, Strict Mode এ দুইটা socket, প্রতিটা message দুইবার, logout এর পরও message আসে।" },
+  { "q": "Server এ room কী?", "a": "একটা নাম, যার সব socket এ একসাথে emit করা যায়। Connect এ socket.join(`user:${id}`), message save হলে io.to(room).emit। Client নিজে room join করে না।" },
+  { "q": "localStorage token বনাম httpOnly cookie?", "a": "localStorage: XSS এ চুরি, CSRF নেই, cross-domain সহজ। httpOnly: JS পড়তে পারে না, SameSite লাগে। Backend নিজের না হলে localStorage ই একমাত্র উপায়।" },
+  { "q": "normalize.ts কেন?", "a": "API এর response shape document এ ছিল না। id ?? _id, sender ?? user এর মতো অনুমান এক file এ। বাকি app নিশ্চিত Message/User type পায়।" },
+  { "q": "Cursor pagination কেন?", "a": "নতুন message আসলে offset এর page boundary সরে যায় (duplicate/miss)। Cursor (before=<id>) নির্দিষ্ট message থেকে গোনে।" },
+  { "q": "useInfiniteQuery এর মূল option?", "a": "initialPageParam (undefined = নতুন 30), queryFn({ pageParam }), getNextPageParam (undefined = শেষ)। data.pages array, fetchNextPage() page যোগ করে।" },
+  { "q": "Pages থেকে display list কীভাবে?", "a": "flatMap → id দিয়ে dedupe → createdAt দিয়ে sort। Page order এ ভরসা করা হয় না।" },
+  { "q": "পাঠানো message cache এ কীভাবে?", "a": "onSuccess: setQueryData দিয়ে সাথে সাথে বসানো, তারপর invalidateQueries দিয়ে server থেকে মিলিয়ে নেওয়া।" },
+  { "q": "Socket handler এর bug কী?", "a": "setQueriesData({ queryKey: ['messages'] }) সব chat এর cache এ message বসায়। Fix: setQueryData(messagesKey(message.conversationId), ...)।" },
+  { "q": "পুরনো message load এ scroll position?", "a": "fetchNextPage এর আগে scrollHeight মনে রাখো। Load এর পর useLayoutEffect এ scrollTop += নতুন height - পুরনো height।" },
+  { "q": "নতুন message এ auto scroll এর নিয়ম?", "a": "distanceFromBottom < 150 হলে smooth scroll, নয়তো jump-to-latest button। User পুরনো পড়লে জোর করে নিচে না।" },
+  { "q": "Reconnect এ হারানো message কীভাবে fix?", "a": "socket.io.on('reconnect') এ messages আর conversations invalidate। Disconnect এর সময়ের message REST থেকে চলে আসে।" }
+]

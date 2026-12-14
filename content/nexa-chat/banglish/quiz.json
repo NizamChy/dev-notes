@@ -1,0 +1,167 @@
+[
+  {
+    "q": "Ei app e kon kaj socket diye hoy?",
+    "options": [
+      "Login",
+      "Message history ana",
+      "Onner pathano notun message live pawa",
+      "User search"
+    ],
+    "answer": 2,
+    "explain": "REST data ane (login, history, search). Socket shudhu server theke push kora live update er jonno."
+  },
+  {
+    "q": "NEXT_PUBLIC_SOCKET_URL e `/api` jog korle ki hoy?",
+    "options": [
+      "Kichui hoy na",
+      "Socket.IO `/api` ke namespace bhabe, tai connect hoy na",
+      "Druto connect hoy",
+      "REST call o socket e jay"
+    ],
+    "answer": 1,
+    "explain": "Socket.IO er nijer path `/socket.io/`. URL er path namespace hishebe dhora hoy."
+  },
+  {
+    "q": "Axios request interceptor ki kore ekhane?",
+    "options": [
+      "Response normalize kore",
+      "Protita request jawar age localStorage theke token pore Authorization header boshay",
+      "401 hole logout kore",
+      "Request cache kore"
+    ],
+    "answer": 1,
+    "explain": "Token protibar pora hoy, tai login/logout er por notun instance lage na."
+  },
+  {
+    "q": "useAuth e `ready` state keno?",
+    "options": [
+      "Login er speed barate",
+      "Server e localStorage nai; prothom render server ar browser e eki rakhte, noyto hydration mismatch",
+      "TanStack Query eta chay",
+      "Token encrypt korte"
+    ],
+    "answer": 1,
+    "explain": "ready prothome false, tai duijaygay spinner. useEffect browser e chole, tokhon asol obostha."
+  },
+  {
+    "q": "normalize.ts er main kaj?",
+    "options": [
+      "CSS normalize",
+      "API er ojana response shape ke app er nishchit type e bodlano, ek jaygay",
+      "Message encrypt kora",
+      "Date format kora"
+    ],
+    "answer": 1,
+    "explain": "Swagger e response shape chilo na. Tai `id ?? _id` er moto onuman ekta file e, baki app shudhu Message/User type jane."
+  },
+  {
+    "q": "Chat history te offset er bodole cursor (`before`) pagination keno?",
+    "options": [
+      "Cursor e kom data ashe",
+      "Notun message ashle offset er row shift hoy, duplicate ba miss hoy; cursor nirdishto message theke gone",
+      "Offset Postgres e kaj kore na",
+      "TanStack Query offset support kore na"
+    ],
+    "answer": 1,
+    "explain": "Chat e protinoto notun row jog hoy, tai offset er page boundary sore jay."
+  },
+  {
+    "q": "useInfiniteQuery te `getNextPageParam` undefined return korle?",
+    "options": [
+      "Error hoy",
+      "hasNextPage false hoy, aro page fetch hoy na",
+      "Prothom page abar ashe",
+      "Infinite loop"
+    ],
+    "answer": 1,
+    "explain": "undefined mane ar page nai."
+  },
+  {
+    "q": "Pages flatten korar por `createdAt` diye sort keno?",
+    "options": [
+      "Sort druto",
+      "Page er bhitore API kon order e dey nishchit chilo na; sort korle order shob shomoy thik",
+      "Duplicate bad dite",
+      "React key er jonno"
+    ],
+    "answer": 1,
+    "explain": "Shudhu pages ulto korle bhitorer order bhul hote parto."
+  },
+  {
+    "q": "useEffect er cleanup e `socket.disconnect()` na thakle dev mode e ki hoy?",
+    "options": [
+      "Kichui na",
+      "Strict Mode effect duibar chalay, duita socket hoy, protita message duibar ashe",
+      "Socket connect hoy na",
+      "Build fail"
+    ],
+    "answer": 1,
+    "explain": "Cleanup connection bondho kore. Na thakle leak ar duplicate listener."
+  },
+  {
+    "q": "`setQueriesData({ queryKey: [\"messages\"] }, ...)` ki update kore?",
+    "options": [
+      "Shudhu [\"messages\"] key",
+      "[\"messages\"] diye shuru hoy emon shob query, mane shob chat er cache",
+      "Shudhu active chat",
+      "Kichui na, key exact hote hobe"
+    ],
+    "answer": 1,
+    "explain": "Eta prefix filter. Tai B er message A er cache e o boshe, eta ei app er bug. Fix: messagesKey(message.conversationId)."
+  },
+  {
+    "q": "addMessageToCache e message already thakle `old` return keno?",
+    "options": [
+      "Error edate",
+      "Eki object return korle TanStack Query/React bujhe kichu bodlayni, re-render hoy na, duplicate o hoy na",
+      "Cache clear korte",
+      "Server e pathate"
+    ],
+    "answer": 1,
+    "explain": "Mutation response ar socket echo duita thekei eki message ashe. Id check duplicate atkay."
+  },
+  {
+    "q": "Purono message load er por scroll position thik rakhte ki kora hoy?",
+    "options": [
+      "scrollTop = 0",
+      "Load er age height mone rakhe, por e scrollTop += notun height - purono height",
+      "Page reload",
+      "scrollIntoView diye prothom message e"
+    ],
+    "answer": 1,
+    "explain": "Upore jotota content jog holo, scrollTop totota barale user eki message dekhe."
+  },
+  {
+    "q": "Scroll thik korar kaj useLayoutEffect e keno?",
+    "options": [
+      "Server e chole",
+      "DOM update er por kintu paint er age chole, tai ek frame er laph dekha jay na",
+      "useEffect ref porte pare na",
+      "Druto network"
+    ],
+    "answer": 1,
+    "explain": "useEffect paint er por chole, tai user ek frame bhul position dekhto."
+  },
+  {
+    "q": "Notun message ashle kokhon auto scroll hoy?",
+    "options": [
+      "Shob shomoy",
+      "Kokhono na",
+      "User niche theke 150px er moddhe thakle; noyto jump button",
+      "Shudhu nijer message hole"
+    ],
+    "answer": 2,
+    "explain": "Upore purono message porle jor kore niche nile bhalo lage na."
+  },
+  {
+    "q": "User search e ekhon ki missing?",
+    "options": [
+      "Cache",
+      "Debounce: protita key press e request jay",
+      "enabled check",
+      "Query key"
+    ],
+    "answer": 1,
+    "explain": "enabled (>= 2 char) ar key-bhittik cache ache, kintu debounce nai. useDebounced(search, 300) diye thik kora jay."
+  }
+]

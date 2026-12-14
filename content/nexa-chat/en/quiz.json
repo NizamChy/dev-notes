@@ -1,0 +1,167 @@
+[
+  {
+    "q": "Which job does the socket handle in this app?",
+    "options": [
+      "Login",
+      "Fetching message history",
+      "Receiving new messages from others live",
+      "User search"
+    ],
+    "answer": 2,
+    "explain": "REST fetches data (login, history, search). The socket is only for live updates pushed from the server."
+  },
+  {
+    "q": "What happens if you add `/api` to NEXT_PUBLIC_SOCKET_URL?",
+    "options": [
+      "Nothing",
+      "Socket.IO treats `/api` as a namespace, so it doesn't connect",
+      "It connects faster",
+      "REST calls also go over the socket"
+    ],
+    "answer": 1,
+    "explain": "Socket.IO has its own path, `/socket.io/`. The URL's path is taken as the namespace."
+  },
+  {
+    "q": "What does the Axios request interceptor do here?",
+    "options": [
+      "Normalizes the response",
+      "Before every request, reads the token from localStorage and sets the Authorization header",
+      "Logs out on 401",
+      "Caches requests"
+    ],
+    "answer": 1,
+    "explain": "The token is read every time, so no new instance is needed after login/logout."
+  },
+  {
+    "q": "Why the `ready` state in useAuth?",
+    "options": [
+      "To speed up login",
+      "There's no localStorage on the server; it keeps the first render the same on server and browser, otherwise hydration mismatch",
+      "TanStack Query requires it",
+      "To encrypt the token"
+    ],
+    "answer": 1,
+    "explain": "ready starts as false, so both sides show a spinner. useEffect runs in the browser, then the real state shows."
+  },
+  {
+    "q": "The main job of normalize.ts?",
+    "options": [
+      "CSS normalize",
+      "Converting the API's unknown response shape into the app's definite types, in one place",
+      "Encrypting messages",
+      "Formatting dates"
+    ],
+    "answer": 1,
+    "explain": "Swagger had no response shapes. So guesses like `id ?? _id` live in one file, and the rest of the app only knows the Message/User types."
+  },
+  {
+    "q": "Why cursor (`before`) pagination instead of offset for chat history?",
+    "options": [
+      "Cursor returns less data",
+      "When new messages arrive, offset rows shift, causing duplicates or misses; a cursor counts from a specific message",
+      "Offset doesn't work in Postgres",
+      "TanStack Query doesn't support offset"
+    ],
+    "answer": 1,
+    "explain": "In a chat new rows are added all the time, so offset page boundaries move."
+  },
+  {
+    "q": "What if `getNextPageParam` returns undefined in useInfiniteQuery?",
+    "options": [
+      "An error",
+      "hasNextPage becomes false, no more pages are fetched",
+      "The first page comes again",
+      "Infinite loop"
+    ],
+    "answer": 1,
+    "explain": "undefined means there are no more pages."
+  },
+  {
+    "q": "Why sort by `createdAt` after flattening the pages?",
+    "options": [
+      "Sorting is fast",
+      "It wasn't certain what order the API uses inside a page; sorting always gives the right order",
+      "To remove duplicates",
+      "For React keys"
+    ],
+    "answer": 1,
+    "explain": "Just reversing the pages could leave the order inside wrong."
+  },
+  {
+    "q": "What happens in dev mode if the useEffect cleanup has no `socket.disconnect()`?",
+    "options": [
+      "Nothing",
+      "Strict Mode runs the effect twice, there are two sockets, every message arrives twice",
+      "The socket doesn't connect",
+      "The build fails"
+    ],
+    "answer": 1,
+    "explain": "Cleanup closes the connection. Without it, a leak and duplicate listeners."
+  },
+  {
+    "q": "What does `setQueriesData({ queryKey: [\"messages\"] }, ...)` update?",
+    "options": [
+      "Only the [\"messages\"] key",
+      "Every query starting with [\"messages\"], meaning every chat's cache",
+      "Only the active chat",
+      "Nothing, the key has to be exact"
+    ],
+    "answer": 1,
+    "explain": "It's a prefix filter. So B's message also lands in A's cache, which is this app's bug. Fix: messagesKey(message.conversationId)."
+  },
+  {
+    "q": "Why does addMessageToCache return `old` if the message already exists?",
+    "options": [
+      "To avoid an error",
+      "Returning the same object tells TanStack Query/React nothing changed, so no re-render and no duplicate",
+      "To clear the cache",
+      "To send it to the server"
+    ],
+    "answer": 1,
+    "explain": "The same message comes from both the mutation response and the socket echo. The id check stops duplicates."
+  },
+  {
+    "q": "What is done to keep the scroll position after old messages load?",
+    "options": [
+      "scrollTop = 0",
+      "Remember the height before loading, then scrollTop += new height - old height",
+      "Reload the page",
+      "scrollIntoView to the first message"
+    ],
+    "answer": 1,
+    "explain": "Increase scrollTop by as much content as was added on top, and the user sees the same message."
+  },
+  {
+    "q": "Why is the scroll fix in useLayoutEffect?",
+    "options": [
+      "It runs on the server",
+      "It runs after the DOM update but before paint, so the one-frame jump isn't visible",
+      "useEffect can't read refs",
+      "Faster network"
+    ],
+    "answer": 1,
+    "explain": "useEffect runs after paint, so the user would see the wrong position for one frame."
+  },
+  {
+    "q": "When does it auto scroll on a new message?",
+    "options": [
+      "Always",
+      "Never",
+      "If the user is within 150px of the bottom; otherwise the jump button",
+      "Only for your own messages"
+    ],
+    "answer": 2,
+    "explain": "Forcing the user down while they read old messages is annoying."
+  },
+  {
+    "q": "What is missing from user search right now?",
+    "options": [
+      "Cache",
+      "Debounce: a request goes out on every key press",
+      "The enabled check",
+      "Query key"
+    ],
+    "answer": 1,
+    "explain": "enabled (>= 2 chars) and key-based caching exist, but there's no debounce. It can be fixed with useDebounced(search, 300)."
+  }
+]

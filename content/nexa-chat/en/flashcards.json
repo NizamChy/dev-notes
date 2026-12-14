@@ -1,0 +1,18 @@
+[
+  { "q": "How is work split between REST and socket?", "a": "REST: login, conversation list, history (paged), sending messages. Socket: message:new and conversation:updated, live updates. The app works even if the socket is down." },
+  { "q": "Polling vs WebSocket?", "a": "Polling: the client asks again and again, and most answers are 'nothing'. WebSocket: one open connection, the server pushes at any time." },
+  { "q": "How does the token reach the socket?", "a": "io(url, { auth: { token } }). It goes with the handshake, and the server verifies socket.handshake.auth.token. In the query string it would leak into logs." },
+  { "q": "Why transports: ['websocket']?", "a": "Skips the step of starting with polling and upgrading, so it's faster. No sticky session needed on a load balancer. Downside: no fallback if WebSocket is blocked." },
+  { "q": "Why the cleanup in the socket effect?", "a": "Without disconnect(): connection leak, two sockets in Strict Mode, every message twice, messages keep arriving after logout." },
+  { "q": "What is a room on the server?", "a": "A name whose sockets can all be emitted to at once. On connect socket.join(`user:${id}`), when a message is saved io.to(room).emit. The client doesn't join rooms itself." },
+  { "q": "localStorage token vs httpOnly cookie?", "a": "localStorage: stolen via XSS, no CSRF, cross-domain is easy. httpOnly: JS can't read it, needs SameSite. If the backend isn't yours, localStorage is the only option." },
+  { "q": "Why normalize.ts?", "a": "The API's response shape wasn't documented. Guesses like id ?? _id and sender ?? user live in one file. The rest of the app gets definite Message/User types." },
+  { "q": "Why cursor pagination?", "a": "When new messages arrive, offset page boundaries move (duplicates/misses). A cursor (before=<id>) counts from a specific message." },
+  { "q": "Main options of useInfiniteQuery?", "a": "initialPageParam (undefined = newest 30), queryFn({ pageParam }), getNextPageParam (undefined = the end). data.pages is an array, fetchNextPage() adds a page." },
+  { "q": "How is the display list built from pages?", "a": "flatMap → dedupe by id → sort by createdAt. Page order is not trusted." },
+  { "q": "How does a sent message get into the cache?", "a": "onSuccess: put it in right away with setQueryData, then sync with the server through invalidateQueries." },
+  { "q": "What's the bug in the socket handler?", "a": "setQueriesData({ queryKey: ['messages'] }) puts the message into every chat's cache. Fix: setQueryData(messagesKey(message.conversationId), ...)." },
+  { "q": "Scroll position when loading old messages?", "a": "Remember scrollHeight before fetchNextPage. After the load, in useLayoutEffect, scrollTop += new height - old height." },
+  { "q": "Rule for auto scroll on a new message?", "a": "If distanceFromBottom < 150, smooth scroll, otherwise a jump-to-latest button. Don't force the user down while they read old messages." },
+  { "q": "How to fix messages lost on reconnect?", "a": "In socket.io.on('reconnect'), invalidate messages and conversations. Messages from the disconnect period come in from REST." }
+]

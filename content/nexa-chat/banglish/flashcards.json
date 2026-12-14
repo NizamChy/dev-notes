@@ -1,0 +1,18 @@
+[
+  { "q": "REST ar socket er kaj bhag?", "a": "REST: login, conversation list, history (page), message pathano. Socket: message:new ar conversation:updated, live update. Socket bondho holeo app chole." },
+  { "q": "Polling bonam WebSocket?", "a": "Polling: client bar bar jiggesh kore, beshirbhag uttor 'kichu nai'. WebSocket: ekta khola connection, server je kono shomoy push kore." },
+  { "q": "Socket e token kivabe jay?", "a": "io(url, { auth: { token } }). Handshake e jay, server socket.handshake.auth.token verify kore. Query string e dile log e leak hoto." },
+  { "q": "transports: ['websocket'] keno?", "a": "Polling diye shuru kore upgrade korar step skip, druto. Load balancer e sticky session lage na. Khoti: WebSocket block hole fallback nai." },
+  { "q": "Socket effect er cleanup keno?", "a": "disconnect() na korle connection leak, Strict Mode e duita socket, protita message duibar, logout er por o message ashe." },
+  { "q": "Server e room ki?", "a": "Ekta nam, jar shob socket e ekshathe emit kora jay. Connect e socket.join(`user:${id}`), message save hole io.to(room).emit. Client nije room join kore na." },
+  { "q": "localStorage token bonam httpOnly cookie?", "a": "localStorage: XSS e churi, CSRF nai, cross-domain shohoj. httpOnly: JS porte pare na, SameSite lage. Backend nijer na hole localStorage ekmatro upay." },
+  { "q": "normalize.ts keno?", "a": "API er response shape document e chilo na. id ?? _id, sender ?? user er moto onuman ek file e. Baki app nishchit Message/User type pay." },
+  { "q": "Cursor pagination keno?", "a": "Notun message ashle offset er page boundary sore jay (duplicate/miss). Cursor (before=<id>) nirdishto message theke gone." },
+  { "q": "useInfiniteQuery er mul option?", "a": "initialPageParam (undefined = notun 30), queryFn({ pageParam }), getNextPageParam (undefined = shesh). data.pages array, fetchNextPage() page jog kore." },
+  { "q": "Pages theke display list kivabe?", "a": "flatMap → id diye dedupe → createdAt diye sort. Page order e bhorsha kora hoy na." },
+  { "q": "Pathano message cache e kivabe?", "a": "onSuccess: setQueryData diye shathe shathe boshano, tarpor invalidateQueries diye server theke mile neya." },
+  { "q": "Socket handler er bug ki?", "a": "setQueriesData({ queryKey: ['messages'] }) shob chat er cache e message boshay. Fix: setQueryData(messagesKey(message.conversationId), ...)." },
+  { "q": "Purono message load e scroll position?", "a": "fetchNextPage er age scrollHeight mone rakho. Load er por useLayoutEffect e scrollTop += notun height - purono height." },
+  { "q": "Notun message e auto scroll er niyom?", "a": "distanceFromBottom < 150 hole smooth scroll, noyto jump-to-latest button. User purono porle jor kore niche na." },
+  { "q": "Reconnect e harano message kivabe fix?", "a": "socket.io.on('reconnect') e messages ar conversations invalidate. Disconnect er shomoyer message REST theke chole ashe." }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "q": "এই app এ কোন কাজ socket দিয়ে হয়?",
+    "options": [
+      "Login",
+      "Message history আনা",
+      "অন্যের পাঠানো নতুন message live পাওয়া",
+      "User search"
+    ],
+    "answer": 2,
+    "explain": "REST data আনে (login, history, search)। Socket শুধু server থেকে push করা live update এর জন্য।"
+  },
+  {
+    "q": "NEXT_PUBLIC_SOCKET_URL এ `/api` যোগ করলে কী হয়?",
+    "options": [
+      "কিছুই হয় না",
+      "Socket.IO `/api` কে namespace ভাবে, তাই connect হয় না",
+      "দ্রুত connect হয়",
+      "REST call ও socket এ যায়"
+    ],
+    "answer": 1,
+    "explain": "Socket.IO এর নিজের path `/socket.io/`। URL এর path namespace হিসেবে ধরা হয়।"
+  },
+  {
+    "q": "Axios request interceptor কী করে এখানে?",
+    "options": [
+      "Response normalize করে",
+      "প্রতিটা request যাওয়ার আগে localStorage থেকে token পড়ে Authorization header বসায়",
+      "401 হলে logout করে",
+      "Request cache করে"
+    ],
+    "answer": 1,
+    "explain": "Token প্রতিবার পড়া হয়, তাই login/logout এর পর নতুন instance লাগে না।"
+  },
+  {
+    "q": "useAuth এ `ready` state কেন?",
+    "options": [
+      "Login এর speed বাড়াতে",
+      "Server এ localStorage নেই; প্রথম render server আর browser এ একই রাখতে, নয়তো hydration mismatch",
+      "TanStack Query এটা চায়",
+      "Token encrypt করতে"
+    ],
+    "answer": 1,
+    "explain": "ready প্রথমে false, তাই দুই জায়গায় spinner। useEffect browser এ চলে, তখন আসল অবস্থা।"
+  },
+  {
+    "q": "normalize.ts এর main কাজ?",
+    "options": [
+      "CSS normalize",
+      "API এর অজানা response shape কে app এর নিশ্চিত type এ বদলানো, এক জায়গায়",
+      "Message encrypt করা",
+      "Date format করা"
+    ],
+    "answer": 1,
+    "explain": "Swagger এ response shape ছিল না। তাই `id ?? _id` এর মতো অনুমান একটা file এ, বাকি app শুধু Message/User type জানে।"
+  },
+  {
+    "q": "Chat history তে offset এর বদলে cursor (`before`) pagination কেন?",
+    "options": [
+      "Cursor এ কম data আসে",
+      "নতুন message আসলে offset এর row shift হয়, duplicate বা miss হয়; cursor নির্দিষ্ট message থেকে গোনে",
+      "Offset Postgres এ কাজ করে না",
+      "TanStack Query offset support করে না"
+    ],
+    "answer": 1,
+    "explain": "Chat এ প্রতিনিয়ত নতুন row যোগ হয়, তাই offset এর page boundary সরে যায়।"
+  },
+  {
+    "q": "useInfiniteQuery তে `getNextPageParam` undefined return করলে?",
+    "options": [
+      "Error হয়",
+      "hasNextPage false হয়, আর page fetch হয় না",
+      "প্রথম page আবার আসে",
+      "Infinite loop"
+    ],
+    "answer": 1,
+    "explain": "undefined মানে আর page নেই।"
+  },
+  {
+    "q": "Pages flatten করার পর `createdAt` দিয়ে sort কেন?",
+    "options": [
+      "Sort দ্রুত",
+      "Page এর ভিতরে API কোন order এ দেয় নিশ্চিত ছিল না; sort করলে order সব সময় ঠিক",
+      "Duplicate বাদ দিতে",
+      "React key এর জন্য"
+    ],
+    "answer": 1,
+    "explain": "শুধু pages উল্টো করলে ভিতরের order ভুল হতে পারত।"
+  },
+  {
+    "q": "useEffect এর cleanup এ `socket.disconnect()` না থাকলে dev mode এ কী হয়?",
+    "options": [
+      "কিছুই না",
+      "Strict Mode effect দুইবার চালায়, দুইটা socket হয়, প্রতিটা message দুইবার আসে",
+      "Socket connect হয় না",
+      "Build fail"
+    ],
+    "answer": 1,
+    "explain": "Cleanup connection বন্ধ করে। না থাকলে leak আর duplicate listener।"
+  },
+  {
+    "q": "`setQueriesData({ queryKey: [\"messages\"] }, ...)` কী update করে?",
+    "options": [
+      "শুধু [\"messages\"] key",
+      "[\"messages\"] দিয়ে শুরু হয় এমন সব query, মানে সব chat এর cache",
+      "শুধু active chat",
+      "কিছুই না, key exact হতে হবে"
+    ],
+    "answer": 1,
+    "explain": "এটা prefix filter। তাই B এর message A এর cache এও বসে, এটা এই app এর bug। Fix: messagesKey(message.conversationId)।"
+  },
+  {
+    "q": "addMessageToCache এ message already থাকলে `old` return কেন?",
+    "options": [
+      "Error এড়াতে",
+      "একই object return করলে TanStack Query/React বোঝে কিছু বদলায়নি, re-render হয় না, duplicate ও হয় না",
+      "Cache clear করতে",
+      "Server এ পাঠাতে"
+    ],
+    "answer": 1,
+    "explain": "Mutation response আর socket echo দুইটা থেকেই একই message আসে। Id check duplicate আটকায়।"
+  },
+  {
+    "q": "পুরনো message load এর পর scroll position ঠিক রাখতে কী করা হয়?",
+    "options": [
+      "scrollTop = 0",
+      "Load এর আগে height মনে রাখে, পরে scrollTop += নতুন height - পুরনো height",
+      "Page reload",
+      "scrollIntoView দিয়ে প্রথম message এ"
+    ],
+    "answer": 1,
+    "explain": "উপরে যতটা content যোগ হলো, scrollTop ততটা বাড়ালে user একই message দেখে।"
+  },
+  {
+    "q": "Scroll ঠিক করার কাজ useLayoutEffect এ কেন?",
+    "options": [
+      "Server এ চলে",
+      "DOM update এর পর কিন্তু paint এর আগে চলে, তাই এক frame এর লাফ দেখা যায় না",
+      "useEffect ref পড়তে পারে না",
+      "দ্রুত network"
+    ],
+    "answer": 1,
+    "explain": "useEffect paint এর পর চলে, তাই user এক frame ভুল position দেখত।"
+  },
+  {
+    "q": "নতুন message আসলে কখন auto scroll হয়?",
+    "options": [
+      "সব সময়",
+      "কখনো না",
+      "User নিচ থেকে 150px এর মধ্যে থাকলে; নয়তো jump button",
+      "শুধু নিজের message হলে"
+    ],
+    "answer": 2,
+    "explain": "উপরে পুরনো message পড়লে জোর করে নিচে নিলে ভালো লাগে না।"
+  },
+  {
+    "q": "User search এ এখন কী missing?",
+    "options": [
+      "Cache",
+      "Debounce: প্রতিটা key press এ request যায়",
+      "enabled check",
+      "Query key"
+    ],
+    "answer": 1,
+    "explain": "enabled (>= 2 char) আর key-ভিত্তিক cache আছে, কিন্তু debounce নেই। useDebounced(search, 300) দিয়ে ঠিক করা যায়।"
+  }
+]

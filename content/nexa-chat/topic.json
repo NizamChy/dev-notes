@@ -1,0 +1,14 @@
+{
+  "title": "Nexa Chat",
+  "summary": {
+    "en": "A real-time 1-to-1 and group chat client in Next.js, built against a provided REST + Socket.IO API. Covers REST and sockets side by side, normalizing an undocumented API, cursor pagination with useInfiniteQuery, writing socket events into the TanStack Query cache, and chat scroll behaviour.",
+    "banglish": "Ekta deya REST + Socket.IO API er upor Next.js diye banano real-time 1-to-1 ar group chat client. REST ar socket pashapashi, document chara API normalize kora, useInfiniteQuery diye cursor pagination, socket event TanStack Query cache e boshano, ar chat er scroll, shob ache.",
+    "bn": "একটা দেওয়া REST + Socket.IO API-এর উপর Next.js দিয়ে বানানো real-time 1-to-1 আর group chat client। REST আর socket পাশাপাশি, document ছাড়া API normalize করা, useInfiniteQuery দিয়ে cursor pagination, socket event TanStack Query cache-এ বসানো, আর chat-এর scroll, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Socket.IO", "TanStack Query", "Axios", "TypeScript"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/nexa-chat" },
+    { "label": "Live demo", "url": "https://nexa-chat-murex.vercel.app/chat" }
+  ],
+  "updated": "2026-12-14"
+}
