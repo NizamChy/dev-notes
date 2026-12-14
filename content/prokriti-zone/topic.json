@@ -1,0 +1,14 @@
+{
+  "title": "Prokriti Zone",
+  "summary": {
+    "en": "A Bangla-first organic food shop with Cash on Delivery, built on Next.js 16 and Supabase. Covers server-only database access with RLS and no policies, server-side re-pricing, an atomic place_order function with per-weight stock in JSONB, Cache Components with updateTag, order tracking without accounts, and an admin panel with an email allowlist and a SQL-computed dashboard.",
+    "banglish": "Next.js 16 ar Supabase diye banano Cash on Delivery shoho Bangla-first organic food shop. Policy chara RLS diye shudhu server theke database, server e abar dam hishab, JSONB te weight onujayi stock shoho atomic place_order function, updateTag shoho Cache Components, account chara order tracking, ar email allowlist ar SQL e hishab kora dashboard shoho admin panel, shob ache.",
+    "bn": "Next.js 16 আর Supabase দিয়ে বানানো Cash on Delivery সহ Bangla-first organic food shop। Policy ছাড়া RLS দিয়ে শুধু server থেকে database, server-এ আবার দাম হিসাব, JSONB-তে weight অনুযায়ী stock সহ atomic place_order function, updateTag সহ Cache Components, account ছাড়া order tracking, আর email allowlist ও SQL-এ হিসাব করা dashboard সহ admin panel, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Supabase", "PostgreSQL", "Server Actions", "Tailwind CSS", "Netlify"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/prokriti-zone" },
+    { "label": "Live demo", "url": "https://prokriti-zone.netlify.app" }
+  ],
+  "updated": "2026-12-15"
+}

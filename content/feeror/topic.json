@@ -1,0 +1,15 @@
+{
+  "title": "Feeror",
+  "summary": {
+    "en": "A clothing e-commerce platform for Bangladesh: a Next.js 16 storefront and a separate admin panel in one Turborepo monorepo, sharing a commerce core over Neon Postgres with Drizzle. Covers cash-on-delivery checkout with atomic stock reservation, integer-poisha money, an order status state machine, Better Auth roles, and cross-app cache revalidation.",
+    "banglish": "Bangladesh er jonno ekta clothing e-commerce platform: Next.js 16 storefront ar alada admin panel, ekta Turborepo monorepo te, Neon Postgres + Drizzle er upor ekta shared commerce core. Cash on delivery checkout e atomic stock reservation, integer poisha te taka, order status state machine, Better Auth role, ar duita app er moddhe cache revalidation, shob ache.",
+    "bn": "বাংলাদেশের জন্য একটা clothing e-commerce platform: Next.js 16 storefront আর আলাদা admin panel, একটা Turborepo monorepo-তে, Neon Postgres + Drizzle-এর উপর একটা shared commerce core। Cash on delivery checkout-এ atomic stock reservation, integer poisha-তে টাকা, order status state machine, Better Auth role, আর দুইটা app-এর মধ্যে cache revalidation, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Turborepo", "Drizzle ORM", "Neon Postgres", "Better Auth", "E-commerce"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/feeror" },
+    { "label": "Live storefront", "url": "https://feeror.com" },
+    { "label": "Admin panel", "url": "https://admin.feeror.com" }
+  ],
+  "updated": "2026-12-15"
+}

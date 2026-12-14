@@ -1,0 +1,178 @@
+[
+  {
+    "q": "QA ar QC er tulonay kon kotha ta shobcheye thik?",
+    "options": [
+      "QA product e bug khuje, QC process improve kore",
+      "QA defect thamate process improve kore, QC defect khujte product check kore",
+      "Duita eki jinish",
+      "QA shudhu automation, QC shudhu manual"
+    ],
+    "answer": 1,
+    "explain": "QA process-oriented ar preventive; QC product-oriented ar detective. Testing QC er bhetor main kaj."
+  },
+  {
+    "q": "Mash er por mash eki purono regression test chalale notun bug ar dhora pore na. Eta kon principle?",
+    "options": [
+      "Defect clustering",
+      "Absence-of-errors fallacy",
+      "Early testing",
+      "Pesticide paradox"
+    ],
+    "answer": 3,
+    "explain": "Pesticide e poka jemon obhyosto hoye jay, fixed test set o notun bug dhore na. Niyomito test review ar add koro."
+  },
+  {
+    "q": "STLC er kon phase e test plan lekha hoy?",
+    "options": [
+      "Requirement analysis",
+      "Test planning",
+      "Test execution",
+      "Test closure"
+    ],
+    "answer": 1,
+    "explain": "Test planning e scope, approach, tool, schedule, risk ar entry/exit criteria thik hoy."
+  },
+  {
+    "q": "Notun build ashlo. Gobhir testing er age druto check korle homepage load hoy, login ar add to cart kaj kore. Eta:",
+    "options": [
+      "Sanity testing",
+      "Regression testing",
+      "Smoke testing",
+      "Acceptance testing"
+    ],
+    "answer": 2,
+    "explain": "Smoke testing choura ar oggobhir: build ta ki test korar moto stable?"
+  },
+  {
+    "q": "Developer ekta coupon bug fix korlo. Tumi confirm korle oi bug ar nai. Eke ki bole?",
+    "options": [
+      "Retesting",
+      "Regression testing",
+      "Smoke testing",
+      "Exploratory testing"
+    ],
+    "answer": 0,
+    "explain": "Retesting nirdishto fix kora bug check kore. Regression check kore fix ta ar kichu bhangeni."
+  },
+  {
+    "q": "Cart quantity 1 theke 10 hote hobe. Kon set ta boundary value analysis?",
+    "options": [
+      "Shudhu 5",
+      "Shudhu 1 ar 10",
+      "0, 1, 2, 9, 10, 11",
+      "-100, 5, 100"
+    ],
+    "answer": 2,
+    "explain": "BVA protita boundary er upor ar thik ashepashe test kore, jekhane off-by-one bug thake."
+  },
+  {
+    "q": "Free delivery order total, login status ar coupon er upor nirbhor kore. Kon technique shobcheye mane?",
+    "options": [
+      "Decision table",
+      "State transition",
+      "Boundary value analysis",
+      "Error guessing"
+    ],
+    "answer": 0,
+    "explain": "Result jokhon condition er combination er upor nirbhor kore, decision table er protita column ekta test case hoy."
+  },
+  {
+    "q": "Homepage e brand name er banan bhul. Severity ar priority?",
+    "options": [
+      "High severity, high priority",
+      "High severity, low priority",
+      "Low severity, low priority",
+      "Low severity, high priority"
+    ],
+    "answer": 3,
+    "explain": "Functionally kichu bhange na (low severity), kintu protita visitor dekhe ar brand er khoti (high priority)."
+  },
+  {
+    "q": "Retest e dekha gelo bug ekhono hoy. Bug er porer status?",
+    "options": [
+      "Closed",
+      "Deferred",
+      "Reopened",
+      "Rejected"
+    ],
+    "answer": 2,
+    "explain": "Retest fail korle bug reopen hoy, notun evidence shoho."
+  },
+  {
+    "q": "Automation er jonno shobcheye kharap candidate konta?",
+    "options": [
+      "Cart → checkout → place order regression",
+      "Je feature er UI protti shoptahe bodlay",
+      "Login smoke test",
+      "20 ta data set shoho coupon check"
+    ],
+    "answer": 1,
+    "explain": "Shob shomoy bodlano UI mane shob shomoy test maintain. Stable, repeat hoy, critical flow automate koro."
+  },
+  {
+    "q": "Kon Playwright locator prefer kora hoy?",
+    "options": [
+      "page.getByRole('button', { name: 'Place order' })",
+      "page.locator('div > div:nth-child(3) > button')",
+      "Absolute path diye XPath",
+      "page.locator('.btn-primary')"
+    ],
+    "answer": 0,
+    "explain": "Role + accessible name user ja dekhe ta follow kore ar layout change e tike thake. Structure-bandha CSS/XPath shesh upay."
+  },
+  {
+    "q": "Click er por `await page.waitForTimeout(3000)` keno shomoshya?",
+    "options": [
+      "Playwright e allowed na",
+      "Auto-wait bondho kore dey",
+      "Shudhu Chromium e kaj kore",
+      "Slow din e kom (flaky) ar fast din e shomoy noshto"
+    ],
+    "answer": 3,
+    "explain": "Fixed sleep timing onuman kore. Condition er jonno wait koro, jemon `await expect(cartCount).toHaveText('1')`."
+  },
+  {
+    "q": "`forbidOnly: !!process.env.CI` ki kore?",
+    "options": [
+      "CI te shudhu ekta test chalay",
+      "Code e `test.only` theke gele CI run fail koray",
+      "Retry bondho kore",
+      "Headed mode nishiddho kore"
+    ],
+    "answer": 1,
+    "explain": "Bhule thaka `test.only` chupchap baki suite skip kore dito; CI te eta error hoye jay."
+  },
+  {
+    "q": "GitHub Actions workflow e report upload step e `if: ${{ !cancelled() }}` keno?",
+    "options": [
+      "Shob test pass korlei upload",
+      "Pull request e upload skip",
+      "Test fail korleo report upload",
+      "Job fast korte"
+    ],
+    "answer": 2,
+    "explain": "Fail kora run ei HTML report ar trace shobcheye dorkar, tai job cancel na hole step ta chole."
+  },
+  {
+    "q": "Ekta API request e 403 dilo. Mane ki?",
+    "options": [
+      "Login nai",
+      "Resource paoa jay nai",
+      "Server crash",
+      "Login ache kintu permission nai"
+    ],
+    "answer": 3,
+    "explain": "401 = authenticated na; 403 = authenticated kintu forbidden; 404 = paoa jay nai; 500 = server error."
+  },
+  {
+    "q": "Automation er admin login credential kothay thakbe?",
+    "options": [
+      "Local e git-ignored .env e ar CI te GitHub Secrets e",
+      "Spec file e hard-code",
+      "README te",
+      "Debug er jonno console.log kore"
+    ],
+    "answer": 0,
+    "explain": "Repo te shudhu variable er nam jay (jemon .env.example). Value local e .env e ar CI te Secrets e."
+  }
+]

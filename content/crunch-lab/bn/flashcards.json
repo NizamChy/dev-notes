@@ -1,0 +1,20 @@
+[
+  { "q": "Crunch Lab-এ কোন tool কী করে?", "a": "GSAP ScrollTrigger: pinned scroll story। Lenis: smooth scroll। Motion: UI, spring, drag, enter/exit। React Three Fiber: 3D intro। Zustand: basket, sound, উড়ন্ত bag।" },
+  { "q": "Lenis আর ScrollTrigger কীভাবে sync?", "a": "lenis.on(\"scroll\", ScrollTrigger.update), আর gsap.ticker থেকে lenis.raf(time * 1000) call, তাই দুজন এক loop-এ।" },
+  { "q": "gsap.ticker.lagSmoothing(0) কেন?", "a": "যাতে লম্বা frame-এর পরেও scroll-linked animation আসল scroll-এর পেছনে না পড়ে।" },
+  { "q": "ScrollTrigger.config({ ignoreMobileResize: true }) কেন?", "a": "Mobile address bar viewport-এর size বদলায়; তাতে refresh হলে pinned section লাফ দেয়।" },
+  { "q": "pin বনাম scrub?", "a": "pin trigger চলাকালীন section fixed রাখে (spacer সহ)। scrub timeline progress কে scroll position-এ বাঁধে; scrub: 1-এ 1 s smoothing।" },
+  { "q": "useGSAP কী দেয়?", "a": "Code-এর চারপাশে একটা gsap.context(), unmount-এ revert: tween, trigger, pin spacer, inline style পরিষ্কার। scope selector কে সীমিত করে।" },
+  { "q": "autoAlpha?", "a": "opacity আর visibility। 0-তে element visibility: hidden-ও, তাই click করা যায় না।" },
+  { "q": "Inside timeline-এ step গুলো কীভাবে বসানো?", "a": "Absolute position parameter: step 1 0-তে, step 2 2-তে, step 3 4-এ, burst 6 থেকে 7.2। একটা number বদলালেই retime।" },
+  { "q": "Bag পেছন দিকে কীভাবে উল্টায়?", "a": "preserve-3d parent-এ দুইটা face, পেছনটা আগে থেকে 180° ঘোরানো, দুটোতেই backface-visibility: hidden; GSAP rotateY tween করে।" },
+  { "q": "Burst-এ function-based value?", "a": "x: (i) => `${chips[i].x}vw` প্রতিটা target-এ চলে, তাই একটা tween 70টা chip কে আলাদা দিকে পাঠায়।" },
+  { "q": "Seeded random কেন?", "a": "Chip size HTML-এ থাকে; একই seed server আর client-এ একই value দেয়, তাই hydration mismatch নেই।" },
+  { "q": "3D chip-এর shape কীভাবে বানানো?", "a": "একটা RingGeometry, প্রতিটা vertex বাঁকানো: কিনারায় wobble, z = saddle (x² − y²) + sine ridge − cup; তারপর computeVertexNormals।" },
+  { "q": "InstancedMesh + useFrame pattern?", "a": "সব chip এক draw call-এ। useFrame-এ সাধারণ data update, বারবার use করা Object3D-তে copy, setMatrixAt, তারপর instanceMatrix.needsUpdate = true। React render নেই।" },
+  { "q": "Intro scroll bug আর fix?", "a": "Interval চিরকাল প্রতি 50 ms-এ lenis.stop() call করত (Intro unmount হয় না)। Fix: Lenis থাকলে একবার stop, তারপর callback-এর ভেতরে clearInterval।" },
+  { "q": "Parallax-এ useState-এর বদলে motion value কেন?", "a": "useMotionValue.set() re-render করে না; useSpring/useTransform value বানায় আর Motion সরাসরি DOM-এ লেখে।" },
+  { "q": "Bag basket-এ কীভাবে ওড়ে?", "a": "Zustand from/to rect রাখে; একটা motion value p 0→1 quadratic bezier-এ x/y চালায় (control point 220px উপরে), সাথে scale, rotate, opacity।" },
+  { "q": "Phone-এ মূল performance কাট?", "a": "Blur filter আর blend-mode grain নেই, অদৃশ্য বড় ring বাদ, idle pulse নেই, 28টা burst chip, DPR cap সহ কম low-poly 3D chip, drop-shadow-এর বদলে floor shadow।" },
+  { "q": "Reduced motion-এর অবস্থা?", "a": "শুধু CSS animation/transition ছোট হয়। পরের ধাপ: MotionConfig reducedMotion=\"user\", gsap.matchMedia(), 3D intro skip।" }
+]

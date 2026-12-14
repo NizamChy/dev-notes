@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Torongo r video kothay theke ashe?",
+    "options": ["Torongo r nijer server theke, jeta re-stream kore", "Shorashori protita broadcaster er HLS stream, ba YouTube er embed theke", "Ekta CDN theke ja video cache kore", "Service worker cache theke"],
+    "answer": 1,
+    "explain": "Video kokhono site er moddhe diye jay na. Browser broadcaster er stream shorashori chalay, YouTube channel hole YouTube er player."
+  },
+  {
+    "q": "iptv-org e `user_agent` ba `referrer` thaka stream bad deya hoy keno?",
+    "options": ["Egulo shob shomoy paid channel", "Web page oi header set korte pare na, tai stream kokhono cholbe na", "Egulo khub dhir", "Egulo HLS na"],
+    "answer": 1,
+    "explain": "Eshob stream e bishesh request header lage. Browser page custom User-Agent ba Referer pathate pare na, tai fail korbe."
+  },
+  {
+    "q": "Nicher konta build time er health check er ongsho na?",
+    "options": ["Response CORS dey (`*` ba amader origin)", "Body te `#EXTM3U` ache", "Shesh URL ekhono https", "Stream 60 second chole"],
+    "answer": 3,
+    "explain": "Check shudhu playlist fetch kore: status, CORS, redirect er por https, #EXTM3U, ar http:// variant line na. Video chalay na."
+  },
+  {
+    "q": "Geo-blocked label er ekta stream 403 dilo. Build ki kore?",
+    "options": ["Dead hishebe bad dey", "`geo` mark kore: rakhe, rank kom, Region locked tag", "Onno desh theke abar try kore", "YouTube link diye bodle dey"],
+    "answer": 1,
+    "explain": "Geo-blocked stream e 403/451 mane nijer deshe chole. Flag 1 shoho rakha hoy ar non-geo stream er pore sort hoy."
+  },
+  {
+    "q": "Stream checker `Promise.all(allStreams.map(check))` er bodole ekta index share kora 48 worker keno use kore?",
+    "options": ["Ekshathe shorbochcho 48 ta connection rakhte", "Karon Node e Promise.all kaj kore na", "Random order e check korte", "Koyekta CPU thread use korte"],
+    "answer": 0,
+    "explain": "Shob stream map korle ekshathe hajar hajar request jeto. Pool shorbochcho 48 ta chalu rakhe; JS single-threaded tai `i++` e race hoy na."
+  },
+  {
+    "q": "Channel tuple e `flags & 4` mane ki?",
+    "options": ["Geo-blocked", "24/7 on air na", "YouTube theke chole", "TV guide ache"],
+    "answer": 2,
+    "explain": "1 = geo-blocked, 2 = 24/7 na, 4 = YouTube theke chole, 8 = TV guide ache."
+  },
+  {
+    "q": "`channels.json` (puro list) kokhon load hoy?",
+    "options": ["Prothom page load e, shob shomoy", "User Every channel er kache scroll korle, search e focus dile, ba channel number type korle", "Shudhu login er por", "Kokhono na, HTML e inline kora"],
+    "answer": 1,
+    "explain": "Prothom load e shudhu meta.json lage. Puro list IntersectionObserver, search focus ba digit key er jonno opekkha kore."
+  },
+  {
+    "q": "YouTube channel video id na rekhe `yt:<channelId>` hishebe rakha hoy keno?",
+    "options": ["Video id gopon", "Live stream protibar restart e notun video id pay; `live_stream?channel=` embed shob shomoy channel follow kore", "Channel id chhoto", "YouTube video id diye embed nishedh kore"],
+    "answer": 1,
+    "explain": "Build er comment shorashori bole: stream notun video id niye restart holeo channel er live embed take follow kore."
+  },
+  {
+    "q": "`usePlayer` er `token` ref ki thekay?",
+    "options": ["Unauthorised playback", "User onno channel e chole jawar por ager dhir `play()` call er screen dokhol", "localStorage e memory leak", "CORS error"],
+    "answer": 1,
+    "explain": "Protita play() notun number ney; protita await er por notun call shuru hoye thakle return kore. Latest request wins."
+  },
+  {
+    "q": "Page kivabe jane kon guide file e ekta channel er programme ache?",
+    "options": ["64 ta file-i download kore", "Server API ke jiggesh kore", "`shardOf(id)` hishab kore, build er eki hash, modulo 64", "Channel tuple e file name thake"],
+    "answer": 2,
+    "explain": "shardOf scripts/lib/epg.mjs theke src/lib/channels.ts e copy kora, tai index file lage na."
+  },
+  {
+    "q": "Prothom featured row cartoon keno?",
+    "options": ["Cartoon er channel shobcheye beshi", "Page prothom row er prothom channel nije chalay, tai sheta reliable, HD, kokhono geo-lock na ar shobar jonno thik hote hobe", "Cartoon e CORS lage na", "TMDB egulo ke shobar upore rakhe"],
+    "answer": 1,
+    "explain": "Build comment ei row ke front door bole: English/Hindi/Bangla, kompokkhe 720p, geo-lock na, 24/7 on air."
+  },
+  {
+    "q": "Build er din TMDB down thakle ki hoy?",
+    "options": ["Movies page khali thake", "Build fail kore, kichu deploy hoy na", "Cache theke shesh shompurno movie build firiye ana hoy", "Browser shorashori TMDB call kore"],
+    "answer": 2,
+    "explain": "build-movies.mjs protita bhalo build node_modules/.cache/torongo-movies e copy kore ar TMDB fail korle sheta restore kore."
+  },
+  {
+    "q": "Service worker e kon request cache-first?",
+    "options": ["Live video segment", "`/_astro/` er nicher hash kora file", "data/*.json", "Shob kichu"],
+    "answer": 1,
+    "explain": "Hash kora build file kokhono bodlay na, tai cache-first nirapod. Data network-first, ar onno origin (video) dhora-i hoy na."
+  },
+  {
+    "q": "curate.yml push er por `gh workflow run deploy.yml` keno chalay?",
+    "options": ["Nirapottar jonno duibar deploy", "Workflow er GITHUB_TOKEN diye kora push onno workflow trigger kore na", "Karon deploy.yml e push trigger nai", "Cache muchte"],
+    "answer": 1,
+    "explain": "GITHUB_TOKEN diye kora push e GitHub workflow trigger skip kore (loop thekate), tai deploy nije chalu korte hoy."
+  }
+]

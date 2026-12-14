@@ -1,0 +1,19 @@
+[
+  { "q": "এক লাইনে stack?", "a": "Next.js 16 + React 19 + Tailwind 4 frontend, Hono + Zod + Drizzle on Postgres/PostGIS API, shared Zod package, npm workspaces + Turborepo।" },
+  { "q": "ছয়টা customer module?", "a": "Grocery, Medicine, Food, Fashion & Lifestyle, Medical services (doctor), All Care Services। সাথে admin panel।" },
+  { "q": "@notension/shared কী?", "a": "প্রতিটা API-র Zod contract, pricing rule (orderTotals) আর slug, API আর web app দুজনেই ব্যবহার করে।" },
+  { "q": "paymet_method-এর মতো পুরোনো নাম কেন?", "a": "নতুন API পুরোনো backend-এর path আর shape copy করে, যাতে সরানোর সময় UI বদলাতে না হয়।" },
+  { "q": "/api-proxy rewrite কেন?", "a": "HTTP-only session cookie-কে site-এর domain-এ first-party রাখে আর CORS লাগে না।" },
+  { "q": "createApp(db, opts): db pass করা কেন?", "a": "Dependency injection: test-এ in-memory PGlite, production-এ Neon। একই app, global mock নেই।" },
+  { "q": "server.ts বনাম vercel.ts?", "a": "server.ts: local-এ Node server, শুরুতে migrate করে। vercel.ts: serverless entry, কখনো migrate করে না (build step করে)।" },
+  { "q": "PGlite?", "a": "WebAssembly-তে compile করা Postgres, PostGIS সহ। DATABASE_URL না থাকলে ব্যবহার হয় (local, test)।" },
+  { "q": "product বনাম store_item?", "a": "product = master catalogue entry। store_item = একটা store-এ ওই product, নিজের দাম, stock আর limit সহ।" },
+  { "q": "order_item title আর দাম copy করে কেন?", "a": "Snapshot: পরে catalogue edit হলেও order-এর ইতিহাস বদলাবে না।" },
+  { "q": "orderTotals-এর rule?", "a": "Subtotal ≥ min_purchage_amount হলে delivery min charge, না হলে max। Discount minimum_order_for_less থেকে, percent maximum_less-এ আটকায়, কখনো subtotal-এর বেশি না।" },
+  { "q": "Customer login?", "a": "Better Auth phone-number plugin: 6 digit OTP, 5 min, 5 বার, প্রথম verify-এ account তৈরি, 30 দিনের HTTP-only cookie।" },
+  { "q": "Staff login?", "a": "/admin/login-এ phone + password, one-time setup link দিয়ে set করা। Staff-এর OTP নেই।" },
+  { "q": "requireUser বনাম requireRole?", "a": "requireUser: session না থাকলে 401। requireRole: role না থাকলে 403; store role শুধু নিজের store-এ; super_admin সব পার।" },
+  { "q": "এক লাইনে demo mode?", "a": "Custom axios adapter: network try করে, outage-এ sample data; write শুধু 502/503 বা network error-এ।" },
+  { "q": "Backend status-এর state?", "a": "unknown → online / offline → back। Offline-এ banner দেখায় আর প্রতি মিনিটে /health check করে; back-এ reload করতে বলে।" },
+  { "q": "এখানে TanStack Query বনাম Zustand?", "a": "Server data (store, order) TanStack Query-তে; browser state (cart, session, location, wishlist) Zustand-এ persist সহ।" }
+]

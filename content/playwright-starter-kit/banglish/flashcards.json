@@ -1,0 +1,20 @@
+[
+  { "q": "Ek line e kit ta ki?", "a": "Playwright + TypeScript E2E starter kit: Next.js shop demo er upor 20 ta chalu test, page object, fixture, ekbar-login setup ar sharded CI." },
+  { "q": "playwright.config.ts er tin ta project ki?", "a": "setup (login kore, storageState save), storefront (default e guest), admin (admin baseURL + save kora staff session). Duitai setup er upor nirbhor." },
+  { "q": "BasePage protiti page object ke ki dey?", "a": "Ekta `path`, `goto(query)` jeta navigate kore `expectLoaded()` call kore, ar h1 er jonno `heading(name)`." },
+  { "q": "StorePage bonam AdminPage?", "a": "StorePage StoreHeader component jog kore. AdminPage sidebar, read-only banner, sign-out button, pageSearch() ar navigate() jog kore." },
+  { "q": "Component object ki?", "a": "Onek page e share hoy emon UI tukror class, jemon StoreHeader (nav, search, bag ar wishlist count). Page eta `header` hishebe rakhe." },
+  { "q": "Page object e ki thakbe, ki thakbe na?", "a": "Locator ar user action, shathe 'ready' wait. Business assertion spec e." },
+  { "q": "`productPage` factory fixture keno?", "a": "Ete slug lage jeta shudhu test jane, tai fixture function dey: `productPage(slug).goto()`." },
+  { "q": "customerTest ki?", "a": "`test.extend({ storageState: authFile.customer })`: eki fixture, kintu browser customer hishebe signed in obosthay shuru." },
+  { "q": "auth.setup.ts e cookie count assert keno?", "a": "Login chupchap fail korle khali session file save hoto, ar porer protiti test confusing error e fail korto." },
+  { "q": "Password set na thakle ki hoy?", "a": "USE_DEMO_LOGIN true hole setup demo er one-click account button e click kore; na hole password cheye clear error throw kore." },
+  { "q": "Kon file process.env pore?", "a": "Shudhu src/config/env.ts. dotenv diye .env load kore, TEST_ENV preset bache, ar typed `env` object export kore." },
+  { "q": "Kit e locator er priority?", "a": "getByRole, getByLabel, getByText, tarpor kichu na mille getByTestId (data-testid). CSS class na; XPath shudhu chhoto sibling hop." },
+  { "q": "Form error er jonno `getByRole('main').getByRole('alert')` keno?", "a": "Next.js ekta page-wide route announcer o render kore role=alert diye. main e scope korle oita bad pore." },
+  { "q": "buildShopper() ki return kore?", "a": "Unique tag ar valid Bangladeshi mobile shoho ekta fresh, valid shopper. Negative test e field override: buildShopper({ phone: '12345' })." },
+  { "q": "CI shard kivabe ekta report hoy?", "a": "Protiti shard blob report likhe upload kore; merge-reports shob download kore `merge-reports --reporter html` chalay, playwright-report upload kore (14 din)." },
+  { "q": "Kon reporter kothay chole?", "a": "Local: html (open never) + list. CI: blob + github + list." },
+  { "q": "Test stable rakhe emon char ta ESLint rule bolo.", "a": "no-floating-promises (missing await), playwright/no-wait-for-timeout, playwright/no-force-option, playwright/expect-expect." },
+  { "q": "Kit e ki nei (shot shima)?", "a": "Shudhu Chromium, alada API test layer nei, ar shared public demo te chole jar data bodlate pare." }
+]

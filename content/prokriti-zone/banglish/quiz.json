@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Public (publishable) key diye browser keno orders table porte pare na?",
+    "options": ["Table private schema te", "RLS on, kono policy nai, tai anon ar authenticated role kichui pay na", "Login er pore key expire hoy", "Netlify request block kore"],
+    "answer": 1,
+    "explain": "Row-level security on ar kono policy banano hoyni. Shudhu service role (secret key, shudhu server e) RLS bypass kore."
+  },
+  {
+    "q": "Cart localStorage e ki save kore?",
+    "options": ["slug, weight label ar qty", "slug, dam ar qty", "Puro product object", "Kichui na, cart Supabase e"],
+    "answer": 0,
+    "explain": "Shudhu slug, label ar qty. Dam, naam ar stock limit protita render e server data theke ber hoy."
+  },
+  {
+    "q": "placeOrder protita line er dam kotha theke ney?",
+    "options": ["Hidden price input theke", "localStorage theke", "getProducts() theke, server er catalog", "Telegram message theke"],
+    "answer": 2,
+    "explain": "Server catalog theke protita line er dam abar hishab kore. Browser ja pathay ta edit kora jay."
+  },
+  {
+    "q": "JS theke duita insert na kore place_order Postgres function diye order save keno?",
+    "options": ["Function lekha druto", "UUID pawar jonno", "JS client row insert korte pare na", "Order, item ar stock change ek transaction e, hoy shob noy kichui na"],
+    "answer": 3,
+    "explain": "Duita alada call item chara order rekhe dite pare. Ek function = ek transaction."
+  },
+  {
+    "q": "Dujon customer ek shathe shesh packet kinle ki hoy?",
+    "options": ["Duita order i save, stock -1", "Prothom customer er cart khali hoy", "Ditiyo order stock shunner niche nemay, place_order out_of_stock raise kore rollback kore", "Admin ke bechhe nite hoy"],
+    "answer": 2,
+    "explain": "place_order stock komay, tarpor kono counted variant shunner niche kina dekhe raise kore. Puro order rollback."
+  },
+  {
+    "q": "Checkout loop e Postgres error code 23505 hole ki hoy?",
+    "options": ["Order error diye fail", "Notun random order number diye abar try", "Cart clear", "Stock ferot"],
+    "answer": 1,
+    "explain": "23505 holo unique violation: order number age thekei ache. Loop 4 ta porjonto notun number try kore."
+  },
+  {
+    "q": "Variant e `stock` key na thakle mane ki?",
+    "options": ["Gona hoy na, shob shomoy available", "Stock 0", "Sold out", "Shop theke lukano"],
+    "answer": 0,
+    "explain": "isCounted() numeric stock dekhe. Na thakle weight shob shomoy order kora jay, ar adjust_stock ke chhoy na."
+  },
+  {
+    "q": "Order tracking ojana order ar bhul phone e eki error keno dekhay?",
+    "options": ["Code choto rakhte", "Phone optional", "Supabase ekta error dey", "Jate keu probe kore jante na pare kon order number ache"],
+    "answer": 3,
+    "explain": "Alada message bole dito je order ache. Ek message kichui fash kore na."
+  },
+  {
+    "q": "Admin edit er por shop page shathe shathe update hoy kivabe?",
+    "options": ["60 second er cacheLife", "Admin action e updateTag(PRODUCTS_TAG)", "Netlify e puro rebuild", "Browser e router.refresh()"],
+    "answer": 1,
+    "explain": "Loader \"use cache\" + cacheTag(\"products\") + cacheLife(\"max\") use kore. updateTag dorkar moto tag clear kore."
+  },
+  {
+    "q": "src/proxy.ts er kaj ki?",
+    "options": ["Protita page e ADMIN_EMAILS allowlist check", "Browser er shob Supabase call proxy kora", "/admin route e admin session cookie refresh ar logout visitor ke redirect", "Order er dam abar hishab"],
+    "answer": 2,
+    "explain": "/admin/* er jonno optimistic layer. Ashol check (JWT + allowlist) protita page ar action e requireAdmin()."
+  },
+  {
+    "q": "Protita admin server action keno requireAdmin() diye shuru?",
+    "options": ["Server action public HTTP endpoint, button lukano security na", "Admin er email dekhanor jonno", "Next.js er niyom", "Cache refresh er jonno"],
+    "answer": 0,
+    "explain": "Je keu server action e POST korte pare. Action nijei caller verify korbe."
+  },
+  {
+    "q": "Order cancelled theke abar pending e gele set_order_status ki kore?",
+    "options": ["Stock e kichu na", "Item stock e ferot dey", "Order item delete kore", "Abar stock theke ber kore, 0 er niche na"],
+    "answer": 3,
+    "explain": "Reopen adjust_stock(id, -1, true) call kore. Clamp count 0 ba beshi rakhe."
+  },
+  {
+    "q": "Admin order search , ( ) % * ke space diye bodlay keno?",
+    "options": ["Bangla text e ilike bhange", "Query druto korte", "PostgREST er or() filter syntax e egular mane ache, raw input filter bodlate parto", "Supabase comma reject kore"],
+    "answer": 2,
+    "explain": "or() filter string ney. Comma notun condition shuru korto. Egula felle input plain text thake."
+  },
+  {
+    "q": "dashboard_stats keno generate_series ar left join use kore?",
+    "options": ["Jate shunno order er din o daily chart e thake", "Order sort korte", "Time zone bodlate", "Customer gunte"],
+    "answer": 0,
+    "explain": "Order group korle shudhu order thaka din ashe. generate_series protita din dey, left join total bhore."
+  }
+]

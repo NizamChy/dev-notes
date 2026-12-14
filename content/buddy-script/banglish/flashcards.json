@@ -1,0 +1,20 @@
+[
+  { "q": "Buddy Script er stack?", "a": "Next.js 16 web, Express 5 API, Prisma + PostgreSQL, optional Redis, Playwright e2e, shob TypeScript. Duita Vercel project, Neon, Vercel Blob." },
+  { "q": "/api/* Next.js diye rewrite keno?", "a": "First-party cookie (SameSite=Lax kaj kore), CORS nai, API URL server e thake." },
+  { "q": "Ekhane access token bonam refresh token?", "a": "Access: HS256 JWT, 15 min, signature diye verify. Refresh: random 48 byte, 30 din, sessions e shudhu SHA-256 hash." },
+  { "q": "Reuse detection shoho refresh-token rotation?", "a": "Protita refresh purono token revoke kore ar same family te notun dey. Revoke howa token 10 s er pore abar ashle puro family revoke." },
+  { "q": "httpOnly cookie keno?", "a": "JavaScript porte pare na, tai XSS bug token churi korte pare na." },
+  { "q": "Web client expire howa token kivabe samlay?", "a": "401 TOKEN_EXPIRED → POST /auth/refresh → ekbar retry. Ekshathe onek 401 ekta refresh promise share kore. Fail → /login?next=... e hard redirect." },
+  { "q": "CSRF defence?", "a": "SameSite=Lax cookie ar originGuard: CORS_ORIGINS er baire Origin/Referer shoho non-GET request 403 pay." },
+  { "q": "Next.js proxy (proxy.ts) ki check kore?", "a": "Shudhu bs_rt cookie ache kina, HTML pathanor age redirect korte. Ashol authority API." },
+  { "q": "Post er visibility niyom?", "a": "visibleTo = PUBLIC OR authorId = viewer. Onner private post, tar like ar comment 404 dey." },
+  { "q": "Feed query er shape?", "a": "Public post ar amar private post er UNION ALL, protita nijer index e ORDER BY created_at DESC, id DESC LIMIT n+1, tarpor merge ar limit." },
+  { "q": "Keyset pagination?", "a": "OFFSET er bodole WHERE (created_at, id) < cursor. Page proti shoman khoroch, notun row ashleo duplicate ba skip nai." },
+  { "q": "Like idempotent ar count thik kivabe?", "a": "PUT/DELETE, composite PK, createMany skipDuplicates; count 1 holei shudhu likeCount nore, same transaction e." },
+  { "q": "Puro page er 3 jon recent liker kivabe ashe?", "a": "Ekta query: unnest(post ids) CROSS JOIN LATERAL (... ORDER BY created_at DESC LIMIT 3)." },
+  { "q": "Reply koto gobhir hote pare?", "a": "Ek level. Reply er reply parentId hishebe root comment pay (rootId = parent.parentId ?? parent.id)." },
+  { "q": "Comment ke delete korte pare?", "a": "Tar author, post er author (moderation) ba admin. Edit shudhu author." },
+  { "q": "Following timeline er design?", "a": "Redis sorted set tl:<userId> e fan-out on write, 800 e cap; celebrity (> FANOUT_FOLLOWER_LIMIT) read er shomoy merge; Redis bondho hole SQL fallback." },
+  { "q": "Transactional outbox?", "a": "Job row post er same transaction e insert hoy, tai post commit holei, shudhu tokhon-i job thake." },
+  { "q": "Image pipeline?", "a": "Request e sharp diye header check, post PROCESSING hishebe save, job WebP e re-encode, EXIF strip, blur placeholder, upload, READY set. Web ready na howa porjonto poll kore." }
+]

@@ -11,6 +11,8 @@ Web development notes built around real projects, in three languages: **বা�
 
 The language switch keeps you on the same page and is remembered with a cookie. There is a dark khata and a light one on old yellowed paper; the choice is saved in your browser, and by default it follows your system setting.
 
+The masthead carries a hand-drawn **Nizam** signature (an SVG pen stroke that writes itself once on load, `src/components/Signature.tsx`), and the favicon is a small khata page with a signature N (`src/app/icon.svg`, plus `favicon.ico` and `apple-icon.png`). The layout is checked at phone, tablet and desktop widths in both themes.
+
 Built with Next.js (App Router, fully static), TypeScript and Shiki.
 
 ## Topics
@@ -21,6 +23,14 @@ Built with Next.js (App Router, fully static), TypeScript and Shiki.
 | Dream Craft Events | [NizamChy/dream-craft-events-v2](https://github.com/NizamChy/dream-craft-events-v2): Next.js 16, Express 5, Prisma 7, PostgreSQL, TanStack Query, Zustand |
 | Nexa Chat | [NizamChy/nexa-chat](https://github.com/NizamChy/nexa-chat): Next.js 16, Socket.IO client, TanStack Query, Axios |
 | CP · DSA · Interview Prep | [NizamChy/cp-dsa-interview-prep](https://github.com/NizamChy/cp-dsa-interview-prep): C++17, 22 DSA patterns, contest library, Google interview guides, GitHub Actions CI |
+| Feeror | [NizamChy/feeror](https://github.com/NizamChy/feeror): clothing e-commerce, Next.js storefront + admin, Neon Postgres, Better Auth, COD checkout |
+| Prokriti Zone | [NizamChy/prokriti-zone](https://github.com/NizamChy/prokriti-zone): Bangla-first organic shop, Next.js 16, Supabase, a Postgres function for orders |
+| Torongo | [NizamChy/torongo](https://github.com/NizamChy/torongo): live TV in the browser, Astro, Preact, hls.js, daily stream checks in GitHub Actions |
+| NoTension Web | [NizamChy/notension-web](https://github.com/NizamChy/notension-web): multi-service marketplace, Next.js 16, Hono, Drizzle, PostGIS |
+| Crunch Lab | [NizamChy/crunch-lab](https://github.com/NizamChy/crunch-lab): animated concept site, GSAP ScrollTrigger, Lenis, Motion, React Three Fiber |
+| Buddy Script | [NizamChy/buddy-script](https://github.com/NizamChy/buddy-script): social feed, Next.js, Express, Prisma, PostgreSQL, keyset pagination |
+| Playwright Starter Kit | Private repo: Playwright + TypeScript E2E kit with page objects, fixtures, auth setup and sharded CI |
+| SQA & Test Automation | No repo: SQA basics, test design, bug reports and Playwright flows for a storefront and an admin panel, written from real work in a generic form |
 
 ## Run locally
 

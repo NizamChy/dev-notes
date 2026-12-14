@@ -5,6 +5,7 @@ import "../globals.css";
 import { fontVars, themeScript } from "@/lib/fonts";
 import { HTML_LANG, LANGS, isLang, t } from "@/lib/i18n";
 import { LanguageSwitch, ThemeToggle } from "@/components/Controls";
+import Signature from "@/components/Signature";
 
 export const dynamicParams = false;
 
@@ -40,7 +41,8 @@ export default async function RootLayout({
         <header className="masthead">
           <div className="brand-wrap">
             <Link href={`/${lang}`} className="brand">
-              dev-notes
+              <Signature />
+              <span className="brand-name">dev-notes</span>
             </Link>
             <span className="brand-note">{d.brandNote}</span>
           </div>
@@ -53,6 +55,7 @@ export default async function RootLayout({
           {children}
         </main>
         <footer className="footer">
+          <Signature className="signature signature-sm" />
           <p>
             {d.footerBy} <a href="https://github.com/NizamChy">NizamChy</a>. {d.footerSource}{" "}
             <a href="https://github.com/NizamChy/dev-notes">GitHub</a>.

@@ -1,0 +1,20 @@
+[
+  { "q": "এক লাইনে Prokriti Zone?", "a": "Cash on Delivery, order tracking আর admin panel সহ Bangla-first organic food shop। Next.js 16, Supabase, Tailwind v4, Netlify।" },
+  { "q": "Database-এর সাথে কে কথা বলে?", "a": "শুধু SUPABASE_SECRET_KEY সহ server code (serviceClient)। RLS on, policy নেই, তাই public key কিছুই পায় না।" },
+  { "q": "localStorage-এর cart-এ কী আছে?", "a": "শুধু slug, weight label আর qty (key pz-cart-v1)। দাম, নাম, ছবি আর max qty প্রতিটা render-এ server data থেকে।" },
+  { "q": "Order total কীভাবে হিসাব হয়?", "a": "Server-এ: getProducts() থেকে দাম (salePrice ?? price) × qty, plus site.ts-এর zone charge (60 / 70 / 100 টাকা)।" },
+  { "q": "normalisePhone কী করে?", "a": "বাংলা digit-কে ASCII করে, space আর dash ফেলে, +88 / 88 কেটে দেয়। Result ^01[3-9]\\d{8}$-এর সাথে মিলতে হবে।" },
+  { "q": "place_order কী করে?", "a": "এক transaction-এ: order insert, JSONB array থেকে item insert, adjust_stock দিয়ে stock কমানো, কোনো counted weight শূন্যের নিচে গেলে out_of_stock raise।" },
+  { "q": "Order number-এর format?", "a": "PZ + ঢাকার time-এর yymmdd + 4 random digit, যেমন PZ2611294821। 23505 (unique violation)-এ আবার try, ৪ বার পর্যন্ত।" },
+  { "q": "adjust_stock JSONB edit করে কীভাবে?", "a": "Variant-কে ordinality সহ খোলে, মিলে যাওয়া label-এর stock-এ jsonb_set, jsonb_agg দিয়ে একই order-এ আবার বাঁধে। p_sign = -1 / +1, p_clamp 0 বা বেশি রাখে।" },
+  { "q": "order_items নাম আর দাম copy করে কেন?", "a": "এটা snapshot। Product edit বা delete হলেও পুরনো order-এ যা বিক্রি হয়েছিল তাই দেখায়।" },
+  { "q": "Account ছাড়া tracking কীভাবে?", "a": "Order number + normalise করা phone এক query-তে, embedded order_items সহ। দুটো fail-এ একই error। শুধু নিরাপদ column।" },
+  { "q": "Product cache কীভাবে set করা?", "a": "\"use cache\" + cacheTag(\"products\") + cacheLife(\"max\")। Admin edit, stock বদলানো order আর cancel-এ updateTag দিয়ে clear।" },
+  { "q": "sessionClient বনাম serviceClient?", "a": "sessionClient: publishable key + cookie, শুধু কে login করা। serviceClient: secret key, RLS bypass, check-এর পরে use।" },
+  { "q": "Admin access কীভাবে ঠিক হয়?", "a": "Supabase password login, তারপর email-কে ADMIN_EMAILS-এ থাকতে হবে। requireAdmin() প্রতিটা page আর action-এ getClaims() দিয়ে JWT আর allowlist verify করে।" },
+  { "q": "proxy.ts কী করে?", "a": "Next.js 16-এর middleware। শুধু /admin/*-এ: Supabase cookie refresh, session না থাকলে /admin/login-এ redirect। Optimistic, আসল check না।" },
+  { "q": "Cancel / reopen-এ stock-এর কী হয়?", "a": "set_order_status: cancel-এ ফেরত যোগ, reopen-এ আবার বের, 0-তে clamp। Order row for update দিয়ে lock।" },
+  { "q": "Browser-এ ছবি ছোট কেন?", "a": "Phone-এর ছবি বড়। Canvas দিয়ে 1200 px WEBP (category 800, slide 1920) দ্রুত upload হয়; server তবুও type আর 5 MB check করে।" },
+  { "q": "Orphan ছবি কীভাবে আটকানো?", "a": "Request-এর upload-গুলো track হয়, পরে কোনো ধাপ fail করলে delete; successful save-এর পরে বদলানো বা সরানো ছবি delete।" },
+  { "q": "dashboard_stats কী return করে?", "a": "একটা JSON: order, revenue, customer, আগের period-এর number, daily series (generate_series), top ৮ product, zone আর open order, ঢাকার দিনে।" }
+]

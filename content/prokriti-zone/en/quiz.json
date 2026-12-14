@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Why can't the browser read the orders table with the public (publishable) key?",
+    "options": ["The table is in a private schema", "RLS is on with no policies, so anon and authenticated roles get nothing", "The key expires after login", "Netlify blocks the request"],
+    "answer": 1,
+    "explain": "Row-level security is enabled and no policy is created. Only the service role (secret key, server only) bypasses RLS."
+  },
+  {
+    "q": "What does the cart save in localStorage?",
+    "options": ["slug, weight label and quantity", "slug, price and quantity", "The full product object", "Nothing, the cart is in Supabase"],
+    "answer": 0,
+    "explain": "Only slug, label and qty. Prices, names and stock limits are derived from server data on every render."
+  },
+  {
+    "q": "Where does placeOrder get the price of each line?",
+    "options": ["From a hidden price input", "From localStorage", "From getProducts(), the server catalog", "From the Telegram message"],
+    "answer": 2,
+    "explain": "The server re-prices every line from the catalog. Anything the browser sends could be edited."
+  },
+  {
+    "q": "Why is the order saved through the place_order Postgres function instead of two inserts from JS?",
+    "options": ["Functions are faster to write", "To get a UUID", "The JS client cannot insert rows", "Order, items and stock change run in one transaction, all or nothing"],
+    "answer": 3,
+    "explain": "Two separate calls could leave an order without items. One function is one transaction."
+  },
+  {
+    "q": "Two customers buy the last packet at the same time. What happens?",
+    "options": ["Both orders are saved and stock becomes -1", "The first customer's cart is emptied", "The second order makes stock go below zero, place_order raises out_of_stock and rolls back", "The admin has to choose"],
+    "answer": 2,
+    "explain": "place_order takes stock out, then checks for any counted variant below zero and raises. The whole order rolls back."
+  },
+  {
+    "q": "In the checkout loop, what does Postgres error code 23505 cause?",
+    "options": ["The order fails with an error", "A retry with a new random order number", "The cart is cleared", "Stock is put back"],
+    "answer": 1,
+    "explain": "23505 is a unique violation: the order number already exists. The loop tries up to 4 new numbers."
+  },
+  {
+    "q": "In a variant, what does a missing `stock` key mean?",
+    "options": ["Not counted, always available", "Stock is 0", "Sold out", "Hidden from the shop"],
+    "answer": 0,
+    "explain": "isCounted() checks for a numeric stock. Without it the weight is always orderable, and adjust_stock leaves it alone."
+  },
+  {
+    "q": "Why does order tracking show the same error for an unknown order and a wrong phone?",
+    "options": ["To keep the code short", "Because phones are optional", "Because Supabase returns one error", "So nobody can probe which order numbers exist"],
+    "answer": 3,
+    "explain": "Different messages would reveal that an order exists. One message gives nothing away."
+  },
+  {
+    "q": "What makes shop pages update immediately after an admin edit?",
+    "options": ["cacheLife of 60 seconds", "updateTag(PRODUCTS_TAG) in the admin action", "A full rebuild on Netlify", "router.refresh() in the browser"],
+    "answer": 1,
+    "explain": "Loaders use \"use cache\" with cacheTag(\"products\") and cacheLife(\"max\"). updateTag clears that tag on demand."
+  },
+  {
+    "q": "What is the job of src/proxy.ts?",
+    "options": ["Check the ADMIN_EMAILS allowlist on every page", "Proxy all Supabase calls from the browser", "Refresh the admin session cookies and redirect logged-out visitors on /admin routes", "Re-price orders"],
+    "answer": 2,
+    "explain": "It is an optimistic layer for /admin/*. The real check (JWT + allowlist) is requireAdmin() in every page and action."
+  },
+  {
+    "q": "Why must every admin server action start with requireAdmin()?",
+    "options": ["Server actions are public HTTP endpoints, hiding a button is not security", "To load the admin's email for display", "Next.js requires it", "To refresh the cache"],
+    "answer": 0,
+    "explain": "Anyone can POST to a server action. The action itself must verify the caller."
+  },
+  {
+    "q": "What does set_order_status do when an order moves from cancelled back to pending?",
+    "options": ["Nothing to stock", "Puts the items back into stock", "Deletes the order items", "Takes the items out of stock again, never below zero"],
+    "answer": 3,
+    "explain": "Reopening calls adjust_stock(id, -1, true). The clamp keeps counts at 0 or more."
+  },
+  {
+    "q": "Why does the admin order search replace , ( ) % * with spaces?",
+    "options": ["Bangla text breaks ilike", "To speed up the query", "They have meaning in PostgREST's or() filter syntax, raw input could change the filter", "Supabase rejects commas"],
+    "answer": 2,
+    "explain": "or() takes a filter string. A comma would start a new condition. Stripping these keeps input as plain text."
+  },
+  {
+    "q": "Why does dashboard_stats use generate_series with a left join?",
+    "options": ["So days with zero orders still appear in the daily chart", "To sort orders", "To convert time zones", "To count customers"],
+    "answer": 0,
+    "explain": "Grouping orders only gives days that had orders. generate_series lists every day and the left join fills in the totals."
+  }
+]

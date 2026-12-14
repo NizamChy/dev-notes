@@ -132,7 +132,7 @@ a:hover {
 
 .masthead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
   padding-top: calc(var(--line) * 1.5);
@@ -141,17 +141,77 @@ a:hover {
 
 .brand-wrap {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.9rem;
   flex-wrap: wrap;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 700;
   font-size: 1.35rem;
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.01em;
+}
+
+/* the signature: blue-black pen, underlined in red margin ink, written once on load */
+.signature {
+  display: block;
+  height: 3.1rem;
+  width: auto;
+  aspect-ratio: 240 / 100;
+  overflow: visible;
+  color: var(--pen);
+}
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signature .sig-line {
+  stroke: var(--margin);
+  stroke-width: 3.4;
+}
+.signature .sig-dot {
+  fill: currentColor;
+}
+.masthead .signature .sig-name {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sig-write 1.6s ease-in-out 0.15s forwards;
+}
+.masthead .signature .sig-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sig-write 0.45s ease-out 1.65s forwards;
+}
+.masthead .signature .sig-dot {
+  opacity: 0;
+  animation: sig-dot 0.2s ease-out 1.75s forwards;
+}
+@keyframes sig-write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sig-dot {
+  to {
+    opacity: 1;
+  }
+}
+.brand-name {
+  padding-left: 0.55rem;
+  border-left: 1.5px solid var(--margin-soft);
+  line-height: 1.6rem;
+}
+.signature-sm {
+  height: 2.1rem;
+  margin-bottom: 0.25rem;
 }
 
 .brand-note {
@@ -244,6 +304,7 @@ h3 {
   line-height: 1.2;
   letter-spacing: -0.015em;
   text-wrap: balance;
+  overflow-wrap: break-word; /* long file names in titles must not push the page sideways on phones */
 }
 
 h1 {
@@ -508,6 +569,7 @@ blockquote {
   background: var(--code-bg);
   border: 1px solid var(--code-edge);
   border-radius: 3px;
+  overflow-wrap: anywhere; /* long URLs and paths wrap on phones */
 }
 
 .prose pre {
@@ -605,10 +667,12 @@ blockquote {
   border: 0;
   padding: 0;
   margin: 0;
+  min-width: 0; /* fieldsets default to min-content width */
 }
 
 .question legend {
   font-weight: 600;
+  overflow-wrap: anywhere;
   padding: 0;
   margin-bottom: calc(var(--line) / 4);
   line-height: 1.5;
@@ -780,6 +844,10 @@ blockquote {
     min-height: 20rem;
   }
 
+  .signature {
+    height: 2.6rem;
+  }
+
   .controls {
     margin-left: 0;
     width: 100%;
@@ -788,6 +856,12 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .masthead .signature path,
+  .masthead .signature .sig-dot {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
   .flashcard {
     transition: none;
   }

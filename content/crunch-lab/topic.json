@@ -1,0 +1,14 @@
+{
+  "title": "Crunch Lab",
+  "summary": {
+    "en": "A heavily animated one-page concept site for a fictional chip brand, built with Next.js 16. Covers a GSAP ScrollTrigger pinned and scrubbed story, Lenis smooth scroll synced to the GSAP ticker, Motion springs, drag and AnimatePresence, a React Three Fiber instanced 3D intro, and keeping it all smooth on phones.",
+    "banglish": "Ekta kalponik chips brand er jonno Next.js 16 diye banano, onek animation wala one-page concept site. GSAP ScrollTrigger er pinned ar scrubbed story, GSAP ticker er sathe sync kora Lenis smooth scroll, Motion er spring, drag ar AnimatePresence, React Three Fiber er instanced 3D intro, ar phone e eshob smooth rakha, shob ache.",
+    "bn": "একটা কাল্পনিক chips brand-এর জন্য Next.js 16 দিয়ে বানানো, অনেক animation-ওয়ালা one-page concept site। GSAP ScrollTrigger-এর pinned আর scrubbed story, GSAP ticker-এর সাথে sync করা Lenis smooth scroll, Motion-এর spring, drag আর AnimatePresence, React Three Fiber-এর instanced 3D intro, আর phone-এ এসব smooth রাখা, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "GSAP ScrollTrigger", "Lenis", "Motion", "React Three Fiber", "Zustand"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/crunch-lab" },
+    { "label": "Live demo", "url": "https://crunch-lab-peach.vercel.app" }
+  ],
+  "updated": "2026-12-15"
+}

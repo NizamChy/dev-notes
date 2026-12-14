@@ -1,0 +1,20 @@
+[
+  { "q": "What is the kit, in one line?", "a": "A Playwright + TypeScript E2E starter kit with 20 working tests against a Next.js shop demo, page objects, fixtures, log-in-once setup and sharded CI." },
+  { "q": "What are the three projects in playwright.config.ts?", "a": "setup (logs in, saves storageState), storefront (guest by default), admin (admin baseURL + saved staff session). Both depend on setup." },
+  { "q": "What does BasePage give every page object?", "a": "A `path`, `goto(query)` that navigates and calls `expectLoaded()`, and `heading(name)` for the h1." },
+  { "q": "StorePage vs AdminPage?", "a": "StorePage adds the StoreHeader component. AdminPage adds the sidebar, read-only banner, sign-out button, pageSearch() and navigate()." },
+  { "q": "What is a component object?", "a": "A class for a piece of UI shared by many pages, like StoreHeader (nav, search, bag and wishlist counts). Pages hold it as `header`." },
+  { "q": "What belongs in a page object, and what doesn't?", "a": "Locators and user actions, plus 'ready' waits. Business assertions belong in the spec." },
+  { "q": "Why is `productPage` a factory fixture?", "a": "It needs a slug that only the test knows, so the fixture gives a function: `productPage(slug).goto()`." },
+  { "q": "What is customerTest?", "a": "`test.extend({ storageState: authFile.customer })`: the same fixtures, but the browser starts signed in as the customer." },
+  { "q": "Why assert cookie count in auth.setup.ts?", "a": "If login silently failed, an empty session file would be saved and every later test would fail with a confusing error." },
+  { "q": "What happens when no password is set?", "a": "If USE_DEMO_LOGIN is true, setup clicks the demo's one-click account button; otherwise it throws a clear error asking for the password." },
+  { "q": "Which file reads process.env?", "a": "Only src/config/env.ts. It loads .env with dotenv, picks a TEST_ENV preset, and exports a typed `env` object." },
+  { "q": "Locator priority in the kit?", "a": "getByRole, getByLabel, getByText, then getByTestId (data-testid) if nothing else. No CSS classes; XPath only for short sibling hops." },
+  { "q": "Why `getByRole('main').getByRole('alert')` for form errors?", "a": "Next.js also renders a page-wide route announcer with role=alert. Scoping to main skips it." },
+  { "q": "What does buildShopper() return?", "a": "A fresh, valid shopper with a unique tag and a valid Bangladeshi mobile. Override fields for negative tests: buildShopper({ phone: '12345' })." },
+  { "q": "How do CI shards become one report?", "a": "Each shard writes a blob report and uploads it; merge-reports downloads all, runs `merge-reports --reporter html`, uploads playwright-report (14 days)." },
+  { "q": "Which reporters run where?", "a": "Local: html (open never) + list. CI: blob + github + list." },
+  { "q": "Name four ESLint rules that keep tests stable.", "a": "no-floating-promises (missing await), playwright/no-wait-for-timeout, playwright/no-force-option, playwright/expect-expect." },
+  { "q": "What is missing from the kit (honest limits)?", "a": "Only Chromium, no separate API test layer, and it runs against a shared public demo whose data can change." }
+]

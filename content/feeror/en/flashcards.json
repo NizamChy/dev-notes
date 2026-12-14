@@ -1,0 +1,20 @@
+[
+  { "q": "Feeror in one line?", "a": "Clothing e-commerce for Bangladesh: Next.js 16 storefront + admin in a Turborepo monorepo, shared commerce core, Neon Postgres + Drizzle, COD checkout." },
+  { "q": "What are the four shared packages?", "a": "db (Drizzle schema, client, migrations), auth (Better Auth), core (pricing, cart, checkout, stock, order status), ui (theme, logo, money, image loader)." },
+  { "q": "Why custom instead of Medusa?", "a": "Medusa needs an always-on server + Redis; free tiers sleep → 30-60 s first load. Serverless Next.js + Neon don't. Cost: build and test the commerce core yourself." },
+  { "q": "How do packages ship without a build?", "a": "exports point at .ts source; each app lists them in transpilePackages so Next compiles them." },
+  { "q": "Why integer poisha?", "a": "Floats drift (0.1 + 0.2). ৳1,299 = 129900, sums are exact. Convert taka → poisha once in the admin form; formatPrice for display." },
+  { "q": "Delivery fees?", "a": "Dhaka district ৳70, free from ৳2,500 subtotal; outside Dhaka ৳130. Fee is computed after discount." },
+  { "q": "Where does the cart live?", "a": "httpOnly cookie feeror_cart with { v: variantId, q: qty } lines; max 10 per line, 30 lines. No prices; always re-read from DB." },
+  { "q": "The stock reservation query?", "a": "UPDATE variants SET stock = stock - q WHERE id = ? AND stock >= q RETURNING id. 0 rows → CheckoutError OUT_OF_STOCK → transaction rolls back." },
+  { "q": "Why sort lines by variant id at checkout?", "a": "All checkouts lock rows in the same order, so two cannot wait on each other (deadlock)." },
+  { "q": "Order number format?", "a": "FR-YYMMDD-NNNN, date in Asia/Dhaka + 4 random digits; insert with onConflictDoNothing, retry up to 5 times." },
+  { "q": "Why Neon Pool over HTTP driver?", "a": "Interactive transactions (read, decide, write) need a session; the HTTP driver is one query per request." },
+  { "q": "Why is db a lazy Proxy?", "a": "Created on first access, so importing never throws without DATABASE_URL (CI has no secrets). Kept on globalThis: one pool across hot reloads." },
+  { "q": "Order status flow?", "a": "pending → confirmed → packed → shipped → delivered. Cancel allowed until packed; shipped/delivered → returned. cancelled and returned are final." },
+  { "q": "What does changeOrderStatus do?", "a": "SELECT ... FOR UPDATE, canTransition check, update payment status (COD delivered → paid), restock on cancel/return with inventory_movements, add order_events." },
+  { "q": "Admin protection layers?", "a": "proxy.ts: session cookie exists (fast, no DB). requireRole(min) in every page and action: ranks staff < manager < admin." },
+  { "q": "How is the first owner created safely?", "a": "/setup: open in dev, needs SETUP_TOKEN in production, refused if an admin already exists." },
+  { "q": "Cross-app cache refresh?", "a": "Storefront reads use 'use cache' + cacheTag('catalog'). Admin POSTs tags to /api/revalidate with a bearer secret; checked with timingSafeEqual." },
+  { "q": "Why a custom image loader?", "a": "Unsplash/Cloudinary resize via URL params, so next/image never uses Vercel Image Optimization and its free-plan quota." }
+]

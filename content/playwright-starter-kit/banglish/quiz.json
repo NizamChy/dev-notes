@@ -1,0 +1,156 @@
+[
+  {
+    "q": "storefront ar admin project keno `dependencies: ['setup']` bole?",
+    "options": [
+      "Jate Playwright shob shomoy age login setup chalay",
+      "Jate setup ora shesh hole cleanup kore",
+      "Jate eki baseURL share kore",
+      "Jate eki worker e chole"
+    ],
+    "answer": 0,
+    "explain": "Dependency project tar upor nirbhor kora project er age chole, ekta project ba ekta shard chalaleo."
+  },
+  {
+    "q": "Setup project `page.context().storageState({ path })` diye ki save kore?",
+    "options": [
+      "Login page er screenshot",
+      "Test report",
+      "Browser context er cookie ar localStorage",
+      "User er password"
+    ],
+    "answer": 2,
+    "explain": "storageState holo signed-in session. Notun context eta load kore login kora obosthay shuru hoy."
+  },
+  {
+    "q": "Storefront spec kivabe customer hishebe signed in hoye shuru hoy?",
+    "options": [
+      "beforeEach e loginCustomer() call kore",
+      "Storefront project config e customer file load kore",
+      "USE_DEMO_LOGIN=true set kore",
+      "`customerTest` import kore, jeta storageState fixture override kore"
+    ],
+    "answer": 3,
+    "explain": "Storefront test default e guest. customerTest = test.extend({ storageState: authFile.customer })."
+  },
+  {
+    "q": "`retries` local e 0 ar CI te 1 keno?",
+    "options": [
+      "CI machine beshi fast",
+      "Local e flaky test dekha uchit; CI te ekta retry network blip shamlay",
+      "Local e retry support kore na",
+      "CI report chhoto korte"
+    ],
+    "answer": 1,
+    "explain": "Config er comment thik eta bole. README jog kore: beshi retry lagle wait thik koro."
+  },
+  {
+    "q": "CI `html` er bodole `blob` reporter keno use kore?",
+    "options": [
+      "Shob shard er blob report jora diye ekta HTML report banano jay",
+      "Blob khulte fast",
+      "HTML Linux e chole na",
+      "Blob e video thake, HTML e na"
+    ],
+    "answer": 0,
+    "explain": "Protiti shard blob report upload kore; merge job `npx playwright merge-reports --reporter html` chalay."
+  },
+  {
+    "q": "`trace: 'on-first-retry'` hole trace kokhon record hoy?",
+    "options": [
+      "Protiti test e",
+      "Shudhu pass kora test e",
+      "CI te kokhono na",
+      "Shudhu test er retry kora attempt e"
+    ],
+    "answer": 3,
+    "explain": "Shob trace kora slow ar bhari. CI te retry 1, tai fail kora test er retry puro trace pay."
+  },
+  {
+    "q": "Form field er jonno kit kon locator pochondo kore?",
+    "options": [
+      "page.locator('.input-name')",
+      "page.locator('#name')",
+      "page.getByLabel('Full name')",
+      "page.getByText('Full name').locator('input')"
+    ],
+    "answer": 2,
+    "explain": "Role ar label locator user ja dekhe tai mele, styling bodlaleo tike. CSS class selector na."
+  },
+  {
+    "q": "`expect(locator).toHaveText('2')` er bishesh ki?",
+    "options": [
+      "Ekbar check kore shathe shathe fail",
+      "Text mile jawa ba expect timeout shesh na howa porjonto retry kore",
+      "Er age waitForTimeout lage",
+      "Shudhu button e kaj kore"
+    ],
+    "answer": 1,
+    "explain": "Web-first assertion nije retry kore (ei config e 10 s expect timeout), tai sleep lage na."
+  },
+  {
+    "q": "Header e mobile ar desktop duita Search button. Kit kivabe thik ta dhore?",
+    "options": [
+      "`.first()`",
+      "`.nth(1)`",
+      "`.filter({ visible: true })`",
+      "`click({ force: true })`"
+    ],
+    "answer": 2,
+    "explain": "Visibility diye filter korle je viewport e hok, je button dekha jacche sheta pawa jay."
+  },
+  {
+    "q": "`buildShopper()` email, address ar note e unique tag keno dey?",
+    "options": [
+      "Jate parallel test dhakka na khay ar admin e test order khuje pawa shohoj hoy",
+      "Bhalo test naam er jonno",
+      "Shop eta chay",
+      "Validation skip korte"
+    ],
+    "answer": 0,
+    "explain": "uniqueTag() = base36 time + chhoto random suffix."
+  },
+  {
+    "q": "`addAnyInStockSize()` page ke bishshash na kore POST response er jonno wait kore keno?",
+    "options": [
+      "POST request fast",
+      "Page e kono size nei",
+      "API test korte",
+      "Product page cache hote pare, tai shared demo te stock e dekhano size already sold out hote pare"
+    ],
+    "answer": 3,
+    "explain": "Server er add-to-bag response i shotto: 'Added to your bag.' dekhale shesh; na hole porer size."
+  },
+  {
+    "q": "`playwright/no-wait-for-timeout` ki atkay, ar keno?",
+    "options": [
+      "Lomba test timeout; CI slow kore",
+      "`page.waitForTimeout()`; fixed sleep slow CI te kom ar fast machine e shomoy nosto",
+      "`waitForResponse`; deprecated",
+      "`expect` timeout"
+    ],
+    "answer": 1,
+    "explain": "Fixed shomoy na, state er jonno wait koro (toBeVisible, toHaveURL, response)."
+  },
+  {
+    "q": "CI matrix e `fail-fast: false` ki kore?",
+    "options": [
+      "Fail kora shard retry kore",
+      "Prothom failure e workflow thamay",
+      "Ekta fail korleo onno shard cholte thake",
+      "Lint job skip kore"
+    ],
+    "answer": 2,
+    "explain": "Shudhu prothom shard er na, ek run e shob failure dekha jay."
+  },
+  {
+    "q": "CI te default e checkout test kivabe real order dey na?",
+    "options": [
+      "Shesh click er thik age `test.skip(!env.placeOrders, ...)`, ar CI te PLACE_ORDERS default false",
+      "Order API mock kore",
+      "Fake card use kore",
+      "Run er por admin order muche dey"
+    ],
+    "answer": 0,
+    "explain": "Form tobuo fill ar check hoy; shudhu 'Place order' skip. Hate chalano run e on korar checkbox ache."
+  }
+]

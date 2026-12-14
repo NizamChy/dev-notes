@@ -1,0 +1,178 @@
+[
+  {
+    "q": "QA আর QC এর তুলনায় কোন কথাটা সবচেয়ে ঠিক?",
+    "options": [
+      "QA product এ bug খোঁজে, QC process improve করে",
+      "QA defect থামাতে process improve করে, QC defect খুঁজতে product check করে",
+      "দুটো একই জিনিস",
+      "QA শুধু automation, QC শুধু manual"
+    ],
+    "answer": 1,
+    "explain": "QA process-oriented আর preventive; QC product-oriented আর detective। Testing QC এর ভেতরের main কাজ।"
+  },
+  {
+    "q": "মাসের পর মাস একই পুরনো regression test চালালে নতুন bug আর ধরা পড়ে না। এটা কোন principle?",
+    "options": [
+      "Defect clustering",
+      "Absence-of-errors fallacy",
+      "Early testing",
+      "Pesticide paradox"
+    ],
+    "answer": 3,
+    "explain": "Pesticide এ পোকা যেমন অভ্যস্ত হয়ে যায়, fixed test set ও নতুন bug ধরে না। নিয়মিত test review আর add করো।"
+  },
+  {
+    "q": "STLC এর কোন phase এ test plan লেখা হয়?",
+    "options": [
+      "Requirement analysis",
+      "Test planning",
+      "Test execution",
+      "Test closure"
+    ],
+    "answer": 1,
+    "explain": "Test planning এ scope, approach, tool, schedule, risk আর entry/exit criteria ঠিক হয়।"
+  },
+  {
+    "q": "নতুন build আসল। গভীর testing এর আগে দ্রুত check করলে homepage load হয়, login আর add to cart কাজ করে। এটা:",
+    "options": [
+      "Sanity testing",
+      "Regression testing",
+      "Smoke testing",
+      "Acceptance testing"
+    ],
+    "answer": 2,
+    "explain": "Smoke testing চওড়া আর অগভীর: build টা কি test করার মতো stable?"
+  },
+  {
+    "q": "Developer একটা coupon bug fix করল। তুমি confirm করলে ওই bug আর নেই। একে কী বলে?",
+    "options": [
+      "Retesting",
+      "Regression testing",
+      "Smoke testing",
+      "Exploratory testing"
+    ],
+    "answer": 0,
+    "explain": "Retesting নির্দিষ্ট fix করা bug check করে। Regression check করে fix টা আর কিছু ভাঙেনি।"
+  },
+  {
+    "q": "Cart quantity 1 থেকে 10 হতে হবে। কোন set টা boundary value analysis?",
+    "options": [
+      "শুধু 5",
+      "শুধু 1 আর 10",
+      "0, 1, 2, 9, 10, 11",
+      "-100, 5, 100"
+    ],
+    "answer": 2,
+    "explain": "BVA প্রতিটা boundary এর উপর আর ঠিক আশেপাশে test করে, যেখানে off-by-one bug থাকে।"
+  },
+  {
+    "q": "Free delivery order total, login status আর coupon এর উপর নির্ভর করে। কোন technique সবচেয়ে মানায়?",
+    "options": [
+      "Decision table",
+      "State transition",
+      "Boundary value analysis",
+      "Error guessing"
+    ],
+    "answer": 0,
+    "explain": "Result যখন condition এর combination এর উপর নির্ভর করে, decision table এর প্রতিটা column একটা test case হয়।"
+  },
+  {
+    "q": "Homepage এ brand name এর বানান ভুল। Severity আর priority?",
+    "options": [
+      "High severity, high priority",
+      "High severity, low priority",
+      "Low severity, low priority",
+      "Low severity, high priority"
+    ],
+    "answer": 3,
+    "explain": "Functionally কিছু ভাঙে না (low severity), কিন্তু প্রতিটা visitor দেখে আর brand এর ক্ষতি (high priority)।"
+  },
+  {
+    "q": "Retest এ দেখা গেল bug এখনো হয়। Bug এর পরের status?",
+    "options": [
+      "Closed",
+      "Deferred",
+      "Reopened",
+      "Rejected"
+    ],
+    "answer": 2,
+    "explain": "Retest fail করলে bug reopen হয়, নতুন evidence সহ।"
+  },
+  {
+    "q": "Automation এর জন্য সবচেয়ে খারাপ candidate কোনটা?",
+    "options": [
+      "Cart → checkout → place order regression",
+      "যে feature এর UI প্রতি সপ্তাহে বদলায়",
+      "Login smoke test",
+      "20 টা data set সহ coupon check"
+    ],
+    "answer": 1,
+    "explain": "সবসময় বদলানো UI মানে সবসময় test maintain। Stable, repeat হয়, critical flow automate করো।"
+  },
+  {
+    "q": "কোন Playwright locator prefer করা হয়?",
+    "options": [
+      "page.getByRole('button', { name: 'Place order' })",
+      "page.locator('div > div:nth-child(3) > button')",
+      "Absolute path দিয়ে XPath",
+      "page.locator('.btn-primary')"
+    ],
+    "answer": 0,
+    "explain": "Role + accessible name user যা দেখে তা follow করে আর layout change এ টিকে থাকে। Structure-বাঁধা CSS/XPath শেষ উপায়।"
+  },
+  {
+    "q": "Click এর পর `await page.waitForTimeout(3000)` কেন সমস্যা?",
+    "options": [
+      "Playwright এ allowed না",
+      "Auto-wait বন্ধ করে দেয়",
+      "শুধু Chromium এ কাজ করে",
+      "Slow দিনে কম (flaky) আর fast দিনে সময় নষ্ট"
+    ],
+    "answer": 3,
+    "explain": "Fixed sleep timing অনুমান করে। Condition এর জন্য wait করো, যেমন `await expect(cartCount).toHaveText('1')`।"
+  },
+  {
+    "q": "`forbidOnly: !!process.env.CI` কী করে?",
+    "options": [
+      "CI তে শুধু একটা test চালায়",
+      "Code এ `test.only` থেকে গেলে CI run fail করায়",
+      "Retry বন্ধ করে",
+      "Headed mode নিষিদ্ধ করে"
+    ],
+    "answer": 1,
+    "explain": "ভুলে থাকা `test.only` চুপচাপ বাকি suite skip করে দিত; CI তে এটা error হয়ে যায়।"
+  },
+  {
+    "q": "GitHub Actions workflow এ report upload step এ `if: ${{ !cancelled() }}` কেন?",
+    "options": [
+      "সব test pass করলেই upload",
+      "Pull request এ upload skip",
+      "Test fail করলেও report upload",
+      "Job fast করতে"
+    ],
+    "answer": 2,
+    "explain": "Fail করা run এই HTML report আর trace সবচেয়ে দরকার, তাই job cancel না হলে step টা চলে।"
+  },
+  {
+    "q": "একটা API request এ 403 দিল। মানে কী?",
+    "options": [
+      "Login নেই",
+      "Resource পাওয়া যায়নি",
+      "Server crash",
+      "Login আছে কিন্তু permission নেই"
+    ],
+    "answer": 3,
+    "explain": "401 = authenticated না; 403 = authenticated কিন্তু forbidden; 404 = পাওয়া যায়নি; 500 = server error।"
+  },
+  {
+    "q": "Automation এর admin login credential কোথায় থাকবে?",
+    "options": [
+      "Local এ git-ignored .env এ আর CI তে GitHub Secrets এ",
+      "Spec file এ hard-code",
+      "README তে",
+      "Debug এর জন্য console.log করে"
+    ],
+    "answer": 0,
+    "explain": "Repo তে শুধু variable এর নাম যায় (যেমন .env.example)। Value local এ .env এ আর CI তে Secrets এ।"
+  }
+]

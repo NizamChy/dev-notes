@@ -1,0 +1,16 @@
+{
+  "title": "SQA & Test Automation",
+  "summary": {
+    "en": "Software quality assurance for learning and interviews: QA vs QC, SDLC and STLC, test levels and types, test design techniques, test cases and bug reports, then Playwright automation for an e-commerce storefront (cart → checkout → place order) and an admin panel, with locators, waits, flaky tests, test data, GitHub Actions and API testing.",
+    "banglish": "Shekha ar interview er jonno software quality assurance: QA vs QC, SDLC ar STLC, test level ar type, test design technique, test case ar bug report, tarpor e-commerce storefront (cart → checkout → place order) ar admin panel er jonno Playwright automation, locator, wait, flaky test, test data, GitHub Actions ar API testing shoho.",
+    "bn": "শেখা আর interview এর জন্য software quality assurance: QA vs QC, SDLC আর STLC, test level আর type, test design technique, test case আর bug report, তারপর e-commerce storefront (cart → checkout → place order) আর admin panel এর জন্য Playwright automation, locator, wait, flaky test, test data, GitHub Actions আর API testing সহ।"
+  },
+  "tags": ["SQA", "Manual testing", "Playwright", "Test automation", "GitHub Actions", "API testing"],
+  "links": [
+    { "label": "Playwright docs", "url": "https://playwright.dev/docs/intro" },
+    { "label": "Playwright best practices", "url": "https://playwright.dev/docs/best-practices" },
+    { "label": "ISTQB", "url": "https://www.istqb.org" },
+    { "label": "GitHub Actions docs", "url": "https://docs.github.com/en/actions" }
+  ],
+  "updated": "2026-12-15"
+}

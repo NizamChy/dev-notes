@@ -1,0 +1,14 @@
+{
+  "title": "Buddy Script",
+  "summary": {
+    "en": "A social feed with auth, public/private posts, likes, comments and one level of replies: Next.js front end, Express 5 API, PostgreSQL via Prisma, all TypeScript. Covers rotating refresh tokens in httpOnly cookies, a UNION ALL feed with keyset pagination, idempotent likes with denormalised counters, a Redis fan-out timeline and a Postgres job queue.",
+    "banglish": "Auth, public/private post, like, comment ar ek level reply shoho ekta social feed: Next.js front end, Express 5 API, Prisma diye PostgreSQL, shob TypeScript. httpOnly cookie te rotating refresh token, UNION ALL feed ar keyset pagination, idempotent like ar denormalised counter, Redis fan-out timeline ar Postgres job queue, shob ache.",
+    "bn": "Auth, public/private post, like, comment আর এক level reply সহ একটা social feed: Next.js front end, Express 5 API, Prisma দিয়ে PostgreSQL, সব TypeScript। httpOnly cookie-তে rotating refresh token, UNION ALL feed আর keyset pagination, idempotent like আর denormalised counter, Redis fan-out timeline আর Postgres job queue, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Express 5", "Prisma", "PostgreSQL", "Redis", "TypeScript"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/buddy-script" },
+    { "label": "Live demo", "url": "https://buddy-script-social.vercel.app" }
+  ],
+  "updated": "2026-12-15"
+}

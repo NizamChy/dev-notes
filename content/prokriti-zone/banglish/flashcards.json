@@ -1,0 +1,20 @@
+[
+  { "q": "Ek line e Prokriti Zone?", "a": "Cash on Delivery, order tracking ar admin panel shoho Bangla-first organic food shop. Next.js 16, Supabase, Tailwind v4, Netlify." },
+  { "q": "Database er sathe ke kotha bole?", "a": "Shudhu SUPABASE_SECRET_KEY shoho server code (serviceClient). RLS on, policy nai, tai public key kichui pay na." },
+  { "q": "localStorage er cart e ki ache?", "a": "Shudhu slug, weight label ar qty (key pz-cart-v1). Dam, naam, chobi ar max qty protita render e server data theke." },
+  { "q": "Order total kivabe hishab hoy?", "a": "Server e: getProducts() theke dam (salePrice ?? price) × qty, plus site.ts er zone charge (60 / 70 / 100 taka)." },
+  { "q": "normalisePhone ki kore?", "a": "Bangla digit ke ASCII kore, space ar dash fele, +88 / 88 kete dey. Result ^01[3-9]\\d{8}$ er sathe milte hobe." },
+  { "q": "place_order ki kore?", "a": "Ek transaction e: order insert, JSONB array theke item insert, adjust_stock diye stock komano, kono counted weight shunner niche gele out_of_stock raise." },
+  { "q": "Order number er format?", "a": "PZ + Dhaka time er yymmdd + 4 random digit, jemon PZ2611294821. 23505 (unique violation) e abar try, 4 bar porjonto." },
+  { "q": "adjust_stock JSONB edit kore kivabe?", "a": "Variant ke ordinality shoho khole, mile jawa label er stock e jsonb_set, jsonb_agg diye eki order e abar bandhe. p_sign = -1 / +1, p_clamp 0 ba beshi rakhe." },
+  { "q": "order_items naam ar dam copy kore keno?", "a": "Eta snapshot. Product edit ba delete holeo purono order e ja bikri hoyechilo tai dekhay." },
+  { "q": "Account chara tracking kivabe?", "a": "Order number + normalise kora phone ek query te, embedded order_items shoho. Duita fail e eki error. Shudhu nirapod column." },
+  { "q": "Product cache kivabe set kora?", "a": "\"use cache\" + cacheTag(\"products\") + cacheLife(\"max\"). Admin edit, stock bodlano order ar cancel e updateTag diye clear." },
+  { "q": "sessionClient bonam serviceClient?", "a": "sessionClient: publishable key + cookie, shudhu ke login kora. serviceClient: secret key, RLS bypass, check er pore use." },
+  { "q": "Admin access kivabe thik hoy?", "a": "Supabase password login, tarpor email ke ADMIN_EMAILS e thakte hobe. requireAdmin() protita page ar action e getClaims() diye JWT ar allowlist verify kore." },
+  { "q": "proxy.ts ki kore?", "a": "Next.js 16 er middleware. Shudhu /admin/* e: Supabase cookie refresh, session na thakle /admin/login e redirect. Optimistic, ashol check na." },
+  { "q": "Cancel / reopen e stock er ki hoy?", "a": "set_order_status: cancel e ferot jog, reopen e abar ber, 0 e clamp. Order row for update diye lock." },
+  { "q": "Browser e chobi choto keno?", "a": "Phone er chobi boro. Canvas diye 1200 px WEBP (category 800, slide 1920) druto upload hoy; server tobuo type ar 5 MB check kore." },
+  { "q": "Orphan chobi kivabe atkano?", "a": "Request er upload gulo track hoy, pore kono dhap fail korle delete; successful save er pore bodlano ba sorano chobi delete." },
+  { "q": "dashboard_stats ki return kore?", "a": "Ekta JSON: order, revenue, customer, ager period er number, daily series (generate_series), top 8 product, zone ar open order, Dhaka r din e." }
+]

@@ -1,0 +1,22 @@
+[
+  { "q": "QA vs QC?", "a": "QA: process-focused, defect থামায় (review, standard, CI rule)। QC: product-focused, defect খোঁজে (testing, inspection)।" },
+  { "q": "Error vs defect vs failure?", "a": "Error: মানুষের ভুল। Defect: ওই ভুল code এ। Failure: defect run হয় আর user ভুল behaviour দেখে।" },
+  { "q": "Verification vs validation?", "a": "Verification: product কি ঠিকভাবে বানাচ্ছি (spec মেলে)? Validation: ঠিক product কি বানাচ্ছি (user এর দরকার মেটায়)?" },
+  { "q": "STLC এর 6 টা phase?", "a": "Requirement analysis, test planning, test case design, environment setup, test execution, test closure।" },
+  { "q": "Entry vs exit criteria?", "a": "Entry: phase শুরু করার শর্ত (build staging এ, smoke pass)। Exit: শেষ করার শর্ত (critical case চালানো, open Critical/High bug নেই)।" },
+  { "q": "চারটা test level?", "a": "Unit, integration, system, acceptance (UAT)।" },
+  { "q": "Test pyramid?", "a": "নিচে অনেক fast unit test, তার উপরে কম API/integration test, চূড়ায় অল্প slow end-to-end UI test।" },
+  { "q": "Smoke vs sanity vs regression?", "a": "Smoke: চওড়া অগভীর, build কি testable? Sanity: সরু, এই fix কি কাজ করে? Regression: চওড়া গভীর, পুরনো কিছু কি ভাঙল?" },
+  { "q": "Equivalence partitioning?", "a": "Input কে এমন group এ ভাগ করো যা system একইভাবে treat করে; প্রতিটা group এ একটা value test (range এর নিচে, ভেতরে, উপরে, ভুল type)।" },
+  { "q": "1–10 এর boundary value analysis?", "a": "0, 1, 2 আর 9, 10, 11 test করো: প্রতিটা কিনারার উপর আর ঠিক আশেপাশে।" },
+  { "q": "State transition testing কখন?", "a": "Behaviour যখন current state এর উপর নির্ভর করে, যেমন order status Pending → Confirmed → Shipped → Delivered; valid আর invalid move test করো।" },
+  { "q": "ভালো bug report এর অংশ?", "a": "Title (কোথায় + কী), environment/build, step, expected vs actual, severity/priority, evidence (screenshot, video, log, ID)।" },
+  { "q": "Severity vs priority?", "a": "Severity: impact কত খারাপ (QA set করে)। Priority: কত তাড়াতাড়ি fix (business set করে)।" },
+  { "q": "আগে কী automate করবে?", "a": "Smoke test আর critical, stable, repeat হয় এমন flow (cart → checkout → place order, admin create order), plus data-heavy check।" },
+  { "q": "Playwright locator priority?", "a": "name সহ getByRole → getByLabel → getByText/placeholder → getByTestId → CSS/XPath শেষে।" },
+  { "q": "Web-first assertion কী?", "a": "`await expect(locator).toHaveText('3')` এর মতো assertion যা একবার check না করে pass বা timeout পর্যন্ত retry করে।" },
+  { "q": "Flaky test কীভাবে fix করো?", "a": "--repeat-each দিয়ে reproduce, trace পড়ো, sleep এর জায়গায় condition, unique data, test এর মাঝে dependency দূর; দরকার হলে test.fixme দিয়ে quarantine।" },
+  { "q": "storageState কীসের জন্য?", "a": "একবার login এর পর (setup project) cookies/localStorage save, তারপর reuse যাতে test login UI skip করে।" },
+  { "q": "Playwright GitHub Actions workflow এর main step?", "a": "checkout → setup-node → npm ci → npx playwright install --with-deps → npx playwright test → playwright-report upload (if: !cancelled())।" },
+  { "q": "API test এ কী check করবে?", "a": "Status code, body এর value, schema, header, response time, আর side effect (তৈরি করা resource fetch করা যায়)।" }
+]

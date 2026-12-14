@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Web app API-র নিজের URL না দিয়ে `/api-proxy/<service>/...` call করে কেন?",
+    "options": ["Search engine থেকে API লুকাতে", "যাতে HTTP-only session cookie first-party হয়", "কারণ Hono CORS সামলাতে পারে না", "CDN-এ সব response cache করতে"],
+    "answer": 1,
+    "explain": "next.config.mjs-এর rewrite request-কে site-এর নিজের domain-এ রাখে, তাই login cookie first-party, third-party হিসেবে block হয় না।"
+  },
+  {
+    "q": "`store` table-এর `location` column-এ কী থাকে?",
+    "options": ["Address-এর JSON object", "Latitude আর longitude থেকে generate করা PostGIS geography point", "Google Maps place id", "District-এর নাম"],
+    "answer": 1,
+    "explain": "এটা generated column: ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography, GiST index সহ।"
+  },
+  {
+    "q": "`geography` value-তে `ST_Distance` কোন unit-এ দেয়?",
+    "options": ["Degree", "Kilometre", "Meter", "Mile"],
+    "answer": 2,
+    "explain": "Geography-তে PostGIS পৃথিবীর উপর মাপে আর meter দেয়। Query টা int-এ round করে।"
+  },
+  {
+    "q": "Checkout order body-তে `totalAmount` পাঠায়। API এটা দিয়ে কী করে?",
+    "options": ["Order total হিসেবে save করে", "মেলে কিনা check করে, না মিললে reject", "বাদ দিয়ে store-এর এখনকার দাম থেকে total হিসাব করে", "এর উপর VAT যোগ করে"],
+    "answer": 2,
+    "explain": "Browser-এর amount edit করা যায়। API ওই store থেকে item আবার load করে shared orderTotals rule ব্যবহার করে।"
+  },
+  {
+    "q": "GRO-20261120-2001-এর মতো order code-এর চলতি number কোথা থেকে আসে?",
+    "options": ["Math.random()", "Order table-এর row গুনে", "Postgres sequence (nextval)", "এখনকার timestamp"],
+    "answer": 2,
+    "explain": "order_number_seq একটা Postgres sequence, যেটা atomic, তাই একই সাথে দুটো order কখনো একই number পায় না।"
+  },
+  {
+    "q": "দুজন patient একই doctor serial number পায় না, API এটা কীভাবে ঠেকায়?",
+    "options": ["Booking-এর মাঝে setTimeout", "Transaction-এর ভেতরে SELECT ... FOR UPDATE দিয়ে chamber row lock করে", "Frontend button disable করে", "Serial number random"],
+    "answer": 1,
+    "explain": "দ্বিতীয় booking lock-এর জন্য অপেক্ষা করে, তারপর booked serial আবার গুনে আসল number দেখে।"
+  },
+  {
+    "q": "CHECK constraint `user_role_scope` কী বাধ্য করে?",
+    "options": ["প্রতিটা user-এর ঠিক একটা role", "Store role-এ store_id থাকতে হবে আর global role-এ থাকবে না", "শুধু super_admin-এর store থাকতে পারে", "Customer staff হতে পারে না"],
+    "answer": 1,
+    "explain": "merchant_owner / manager / staff-এ store_id লাগে; admin বা rider-এর মতো global role-এ থাকে না।"
+  },
+  {
+    "q": "SMS provider ছাড়া OTP response-এ ফেরত আসে। কোন account-এর জন্য এটা বন্ধ?",
+    "options": ["কোনোটা না", "Demo customer", "Customer ছাড়া অন্য (staff) role আছে এমন যে কোনো account", "নতুন account"],
+    "answer": 2,
+    "explain": "hasStaffRole FORBIDDEN throw করে, তাই echo করা code দিয়ে কেউ staff হয়ে ঢুকতে পারে না। Staff phone + password ব্যবহার করে।"
+  },
+  {
+    "q": "Demo mode-এ POST কখন sample data-তে fallback করে?",
+    "options": ["যে কোনো error-এ", "500 error-এ", "শুধু 502/503 বা pure network error-এ", "কখনো না"],
+    "answer": 2,
+    "explain": "500 মানে write হয়ে গেছে হতে পারে। তখন fallback করলে নকল success দেখাবে বা order দুবার হতে পারে।"
+  },
+  {
+    "q": "Production-এ live response contract ভাঙলে web app-এর `validate()` কী করে?",
+    "options": ["Throw করে error page দেখায়", "Endpoint প্রতি একবার warning log করে data ফেরত দেয়", "Request retry করে", "Demo mode-এ চলে যায়"],
+    "answer": 1,
+    "explain": "Strict (ContractError throw) শুধু development-এ live answer-এ; production-এ warn, যাতে user ভাঙা page না পায়।"
+  },
+  {
+    "q": "Zustand store গুলো `skipHydration: true` ব্যবহার করে কেন?",
+    "options": ["Memory বাঁচাতে", "যাতে StoreProvider effect-এ load করে আর আগে পুরোনো Redux data migrate করা যায়", "কারণ persist Next.js-এ চলে না", "localStorage বন্ধ করতে"],
+    "answer": 1,
+    "explain": "hydrateStores() সব store একসাথে rehydrate করে, migrate করাগুলো নতুন key-তে লেখে, তারপর পুরোনো persist:root মুছে ফেলে।"
+  },
+  {
+    "q": "QueryClient-এর retry function 4xx-এ false দেয় কেন?",
+    "options": ["4xx সবসময় network problem", "Missing shop বা product retry-তে আসবে না, আর retry not-found page দেরি করায়", "TanStack Query POST retry করতে পারে না", "Battery বাঁচাতে"],
+    "answer": 1,
+    "explain": "Network আর 5xx error 3 বার পর্যন্ত retry; client error final।"
+  },
+  {
+    "q": "Cart-এ store A-র item থাকতে customer store B থেকে item add করলে কী হয়?",
+    "options": ["দুটো store এক order-এ যায়", "Item চুপচাপ বাদ যায়", "Store-switch prompt আগে জিজ্ঞেস করে, তারপর cart খালি করে", "API order ভাগ করে"],
+    "answer": 2,
+    "explain": "requestStoreSwitch confirm চায়; confirm করলে cart খালি হয় আর নতুন item নতুন store সহ save হয়।"
+  },
+  {
+    "q": "API test PostGIS সহ Postgres database কীভাবে পায়?",
+    "options": ["CI-তে Docker", "Shared Neon test branch", "Memory-তে PGlite (WebAssembly-তে Postgres)", "SQLite"],
+    "answer": 2,
+    "explain": "URL ছাড়া createDb({}) PostGIS extension সহ in-memory PGlite চালু করে, তাই test-এ কিছু install লাগে না।"
+  }
+]

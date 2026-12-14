@@ -1,0 +1,19 @@
+[
+  { "q": "Stack in one line?", "a": "Next.js 16 + React 19 + Tailwind 4 frontend, Hono + Zod + Drizzle on Postgres/PostGIS API, shared Zod package, npm workspaces + Turborepo." },
+  { "q": "The six customer modules?", "a": "Grocery, Medicine, Food, Fashion & Lifestyle, Medical services (doctors), All Care Services. Plus the admin panel." },
+  { "q": "What is @notension/shared?", "a": "Zod contracts for every API, pricing rules (orderTotals) and slugs, used by both the API and the web app." },
+  { "q": "Why legacy names like paymet_method?", "a": "The new API copies the old backends' paths and shapes so the UI didn't have to change during the move." },
+  { "q": "Why a /api-proxy rewrite?", "a": "Keeps the HTTP-only session cookie first-party on the site's domain and avoids CORS." },
+  { "q": "createApp(db, opts): why pass db in?", "a": "Dependency injection: tests pass in-memory PGlite, production passes Neon. Same app, no global mocks." },
+  { "q": "server.ts vs vercel.ts?", "a": "server.ts: Node server locally, migrates on start. vercel.ts: serverless entry, never migrates (the build step does)." },
+  { "q": "PGlite?", "a": "Postgres compiled to WebAssembly, with PostGIS. Used when DATABASE_URL is missing (local, tests)." },
+  { "q": "product vs store_item?", "a": "product = master catalogue entry. store_item = that product in one store with its own price, stock and limit." },
+  { "q": "Why does order_item copy title and price?", "a": "Snapshot: later catalogue edits must not rewrite order history." },
+  { "q": "orderTotals rule?", "a": "Delivery = min charge if subtotal ≥ min_purchage_amount, else max. Discount from minimum_order_for_less, percent capped at maximum_less, never above subtotal." },
+  { "q": "Customer login?", "a": "Better Auth phone-number plugin: 6-digit OTP, 5 min, 5 tries, account created on first verify, 30-day HTTP-only cookie." },
+  { "q": "Staff login?", "a": "Phone + password at /admin/login, set through a one-time setup link. No OTP for staff." },
+  { "q": "requireUser vs requireRole?", "a": "requireUser: 401 without a session. requireRole: 403 without the role; store roles only for their own store; super_admin passes all." },
+  { "q": "Demo mode in one line?", "a": "A custom axios adapter: try the network, fall back to sample data on an outage; writes only on 502/503 or network error." },
+  { "q": "Backend status states?", "a": "unknown → online / offline → back. Offline shows a banner and rechecks /health every minute; back offers a reload." },
+  { "q": "TanStack Query vs Zustand here?", "a": "Server data (stores, orders) in TanStack Query; browser state (cart, session, location, wishlist) in Zustand with persist." }
+]

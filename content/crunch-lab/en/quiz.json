@@ -1,0 +1,156 @@
+[
+  {
+    "q": "Where is GSAP used in Crunch Lab?",
+    "options": [
+      "Only in the pinned Inside section (plus the ticker for Lenis)",
+      "In every section",
+      "Only in the footer",
+      "Only in the 3D intro"
+    ],
+    "answer": 0,
+    "explain": "GSAP drives one component, Inside.tsx. SmoothScroll uses gsap.ticker to run Lenis. Everything else is Motion."
+  },
+  {
+    "q": "What does `lenis.on(\"scroll\", ScrollTrigger.update)` do?",
+    "options": [
+      "Disables ScrollTrigger",
+      "Makes Lenis scroll faster",
+      "Tells ScrollTrigger to re-check positions whenever Lenis scrolls",
+      "Creates a new pin"
+    ],
+    "answer": 2,
+    "explain": "Lenis moves the scroll on its own schedule. Calling ScrollTrigger.update keeps pins and scrub in step with the smoothed position."
+  },
+  {
+    "q": "Why is `lenis.raf` called from `gsap.ticker` instead of its own requestAnimationFrame loop?",
+    "options": [
+      "Lenis can't use requestAnimationFrame",
+      "GSAP requires it",
+      "It makes the bundle smaller",
+      "So Lenis and GSAP update in the same frame from one loop"
+    ],
+    "answer": 3,
+    "explain": "One loop for both means the scroll position and the scrubbed timeline are updated together, with no frame of drift."
+  },
+  {
+    "q": "In the Inside timeline, what does `end: \"+=450%\"` mean?",
+    "options": [
+      "The animation lasts 450 ms",
+      "The trigger ends 4.5 viewport heights of scroll after it starts",
+      "The bag scales to 450%",
+      "The section is 450px tall"
+    ],
+    "answer": 1,
+    "explain": "It is a scroll distance relative to the start. With pin: true, the section stays fixed for that whole distance."
+  },
+  {
+    "q": "With `scrub: 1`, what happens when the user scrolls back up?",
+    "options": [
+      "Nothing",
+      "The animation restarts from 0",
+      "The timeline plays in reverse, following the scroll",
+      "The page jumps to the top"
+    ],
+    "answer": 2,
+    "explain": "Scrub ties timeline progress to scroll position. The `1` adds one second of catch-up smoothing."
+  },
+  {
+    "q": "How are GSAP animations cleaned up in Inside.tsx?",
+    "options": [
+      "useGSAP reverts its gsap.context() on unmount",
+      "Manually calling tl.kill() in useEffect",
+      "They are never cleaned up",
+      "ScrollTrigger.refresh() on unmount"
+    ],
+    "answer": 0,
+    "explain": "useGSAP records everything created inside it and calls context.revert(): tweens, ScrollTriggers, pin spacers and inline styles."
+  },
+  {
+    "q": "Why does Inside.tsx use a seeded random generator for chip positions?",
+    "options": [
+      "It's faster than Math.random",
+      "To make the burst look less random",
+      "GSAP needs integers",
+      "So server-rendered HTML and the client render match (no hydration mismatch)"
+    ],
+    "answer": 3,
+    "explain": "Chip sizes are in the HTML. Math.random would give different values on the server and the client."
+  },
+  {
+    "q": "Why is the chips/sec counter written with `speedRef.current.textContent` instead of useState?",
+    "options": [
+      "useState doesn't work with GSAP",
+      "onUpdate runs on every scroll tick; setState would re-render the section each time",
+      "Refs are required by ScrollTrigger",
+      "To support SSR"
+    ],
+    "answer": 1,
+    "explain": "Writing straight to the DOM is the normal way for per-frame values; React doesn't need to know."
+  },
+  {
+    "q": "Why does ChipField use one `instancedMesh`?",
+    "options": [
+      "To load a 3D model file",
+      "Because three.js has no other mesh",
+      "To draw all chips with one draw call",
+      "To enable shadows"
+    ],
+    "answer": 2,
+    "explain": "Instancing draws the same geometry and material many times with different matrices in a single GPU call."
+  },
+  {
+    "q": "What caused the 'page not scrolling after intro' bug?",
+    "options": [
+      "An interval kept calling lenis.stop() every 50 ms because Intro never unmounts",
+      "Lenis was never created",
+      "ScrollTrigger pinned the body",
+      "CSS overflow: hidden on html"
+    ],
+    "answer": 0,
+    "explain": "The effect cleanup only runs on unmount. The fix stops Lenis once and has the interval clear itself."
+  },
+  {
+    "q": "What does `layoutId=\"nav-pill\"` give the nav?",
+    "options": [
+      "A unique React key",
+      "An animated move of the pill from the old link to the new one",
+      "Server-side layout",
+      "A CSS grid"
+    ],
+    "answer": 1,
+    "explain": "When an element with the same layoutId appears elsewhere, Motion animates it from the old position and size."
+  },
+  {
+    "q": "How do the bags on the Range rail swing?",
+    "options": [
+      "A CSS keyframe loop",
+      "Random rotation every second",
+      "GSAP ScrollTrigger",
+      "Drag velocity (useVelocity) mapped to an angle, through a low-damping spring"
+    ],
+    "answer": 3,
+    "explain": "Fast drag gives a bigger angle; damping 8 lets them keep swinging. transformOrigin at the hook makes it a pendulum."
+  },
+  {
+    "q": "What does the `prefers-reduced-motion` rule in globals.css cover?",
+    "options": [
+      "Only CSS animations and transitions",
+      "All animations including GSAP and Motion",
+      "Only the 3D intro",
+      "Nothing, it is commented out"
+    ],
+    "answer": 0,
+    "explain": "It shortens CSS animation/transition durations. Motion, the GSAP timeline and R3F still run; that's a known gap on the roadmap."
+  },
+  {
+    "q": "Which environment variables does the deployed site need?",
+    "options": [
+      "NEXT_PUBLIC_API_URL",
+      "A Stripe key",
+      "None",
+      "DATABASE_URL"
+    ],
+    "answer": 2,
+    "explain": "There is no backend. The basket and newsletter are client-side only."
+  }
+]

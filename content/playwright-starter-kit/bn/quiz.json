@@ -1,0 +1,156 @@
+[
+  {
+    "q": "storefront আর admin project কেন `dependencies: ['setup']` বলে?",
+    "options": [
+      "যাতে Playwright সবসময় আগে login setup চালায়",
+      "যাতে setup ওরা শেষ হলে cleanup করে",
+      "যাতে একই baseURL share করে",
+      "যাতে একই worker এ চলে"
+    ],
+    "answer": 0,
+    "explain": "Dependency project তার উপর নির্ভর করা project এর আগে চলে, একটা project বা একটা shard চালালেও।"
+  },
+  {
+    "q": "Setup project `page.context().storageState({ path })` দিয়ে কী save করে?",
+    "options": [
+      "Login page এর screenshot",
+      "Test report",
+      "Browser context এর cookie আর localStorage",
+      "User এর password"
+    ],
+    "answer": 2,
+    "explain": "storageState হলো signed-in session। নতুন context এটা load করে login করা অবস্থায় শুরু হয়।"
+  },
+  {
+    "q": "Storefront spec কীভাবে customer হিসেবে signed in হয়ে শুরু হয়?",
+    "options": [
+      "beforeEach এ loginCustomer() call করে",
+      "Storefront project config এ customer file load করে",
+      "USE_DEMO_LOGIN=true set করে",
+      "`customerTest` import করে, যেটা storageState fixture override করে"
+    ],
+    "answer": 3,
+    "explain": "Storefront test default এ guest। customerTest = test.extend({ storageState: authFile.customer })।"
+  },
+  {
+    "q": "`retries` local এ 0 আর CI তে 1 কেন?",
+    "options": [
+      "CI machine বেশি fast",
+      "Local এ flaky test দেখা উচিত; CI তে একটা retry network blip সামলায়",
+      "Local এ retry support করে না",
+      "CI report ছোট করতে"
+    ],
+    "answer": 1,
+    "explain": "Config এর comment ঠিক এটা বলে। README যোগ করে: বেশি retry লাগলে wait ঠিক করো।"
+  },
+  {
+    "q": "CI `html` এর বদলে `blob` reporter কেন use করে?",
+    "options": [
+      "সব shard এর blob report জোড়া দিয়ে একটা HTML report বানানো যায়",
+      "Blob খুলতে fast",
+      "HTML Linux এ চলে না",
+      "Blob এ video থাকে, HTML এ না"
+    ],
+    "answer": 0,
+    "explain": "প্রতিটা shard blob report upload করে; merge job `npx playwright merge-reports --reporter html` চালায়।"
+  },
+  {
+    "q": "`trace: 'on-first-retry'` হলে trace কখন record হয়?",
+    "options": [
+      "প্রতিটা test এ",
+      "শুধু pass করা test এ",
+      "CI তে কখনো না",
+      "শুধু test এর retry করা attempt এ"
+    ],
+    "answer": 3,
+    "explain": "সব trace করা slow আর ভারী। CI তে retry 1, তাই fail করা test এর retry পুরো trace পায়।"
+  },
+  {
+    "q": "Form field এর জন্য kit কোন locator পছন্দ করে?",
+    "options": [
+      "page.locator('.input-name')",
+      "page.locator('#name')",
+      "page.getByLabel('Full name')",
+      "page.getByText('Full name').locator('input')"
+    ],
+    "answer": 2,
+    "explain": "Role আর label locator user যা দেখে তাই মেলে, styling বদলালেও টিকে। CSS class selector না।"
+  },
+  {
+    "q": "`expect(locator).toHaveText('2')` এর বিশেষত্ব কী?",
+    "options": [
+      "একবার check করে সাথে সাথে fail",
+      "Text মিলে যাওয়া বা expect timeout শেষ না হওয়া পর্যন্ত retry করে",
+      "এর আগে waitForTimeout লাগে",
+      "শুধু button এ কাজ করে"
+    ],
+    "answer": 1,
+    "explain": "Web-first assertion নিজে retry করে (এই config এ 10 s expect timeout), তাই sleep লাগে না।"
+  },
+  {
+    "q": "Header এ mobile আর desktop দুইটা Search button। Kit কীভাবে ঠিকটা ধরে?",
+    "options": [
+      "`.first()`",
+      "`.nth(1)`",
+      "`.filter({ visible: true })`",
+      "`click({ force: true })`"
+    ],
+    "answer": 2,
+    "explain": "Visibility দিয়ে filter করলে যে viewport ই হোক, যে button দেখা যাচ্ছে সেটা পাওয়া যায়।"
+  },
+  {
+    "q": "`buildShopper()` email, address আর note এ unique tag কেন দেয়?",
+    "options": [
+      "যাতে parallel test ধাক্কা না খায় আর admin এ test order খুঁজে পাওয়া সহজ হয়",
+      "ভালো test নামের জন্য",
+      "Shop এটা চায়",
+      "Validation skip করতে"
+    ],
+    "answer": 0,
+    "explain": "uniqueTag() = base36 time + ছোট random suffix।"
+  },
+  {
+    "q": "`addAnyInStockSize()` page কে বিশ্বাস না করে POST response এর জন্য wait করে কেন?",
+    "options": [
+      "POST request fast",
+      "Page এ কোনো size নেই",
+      "API test করতে",
+      "Product page cache হতে পারে, তাই shared demo তে stock এ দেখানো size আগেই sold out হতে পারে"
+    ],
+    "answer": 3,
+    "explain": "Server এর add-to-bag response ই সত্য: 'Added to your bag.' দেখালে শেষ; না হলে পরের size।"
+  },
+  {
+    "q": "`playwright/no-wait-for-timeout` কী আটকায়, আর কেন?",
+    "options": [
+      "লম্বা test timeout; CI slow করে",
+      "`page.waitForTimeout()`; fixed sleep slow CI তে কম আর fast machine এ সময় নষ্ট",
+      "`waitForResponse`; deprecated",
+      "`expect` timeout"
+    ],
+    "answer": 1,
+    "explain": "Fixed সময় না, state এর জন্য wait করো (toBeVisible, toHaveURL, response)।"
+  },
+  {
+    "q": "CI matrix এ `fail-fast: false` কী করে?",
+    "options": [
+      "Fail করা shard retry করে",
+      "প্রথম failure এ workflow থামায়",
+      "একটা fail করলেও অন্য shard চলতে থাকে",
+      "Lint job skip করে"
+    ],
+    "answer": 2,
+    "explain": "শুধু প্রথম shard এর না, এক run এ সব failure দেখা যায়।"
+  },
+  {
+    "q": "CI তে default এ checkout test কীভাবে real order দেয় না?",
+    "options": [
+      "শেষ click এর ঠিক আগে `test.skip(!env.placeOrders, ...)`, আর CI তে PLACE_ORDERS default false",
+      "Order API mock করে",
+      "Fake card use করে",
+      "Run এর পর admin order মুছে দেয়"
+    ],
+    "answer": 0,
+    "explain": "Form তবুও fill আর check হয়; শুধু 'Place order' skip। হাতে চালানো run এ on করার checkbox আছে।"
+  }
+]

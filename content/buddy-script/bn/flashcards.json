@@ -1,0 +1,20 @@
+[
+  { "q": "Buddy Script এর stack?", "a": "Next.js 16 web, Express 5 API, Prisma + PostgreSQL, optional Redis, Playwright e2e, সব TypeScript। দুইটা Vercel project, Neon, Vercel Blob।" },
+  { "q": "/api/* Next.js দিয়ে rewrite কেন?", "a": "First-party cookie (SameSite=Lax কাজ করে), CORS নেই, API URL server এ থাকে।" },
+  { "q": "এখানে access token বনাম refresh token?", "a": "Access: HS256 JWT, 15 min, signature দিয়ে verify। Refresh: random 48 byte, 30 দিন, sessions এ শুধু SHA-256 hash।" },
+  { "q": "Reuse detection সহ refresh-token rotation?", "a": "প্রতিটা refresh পুরনো token revoke করে আর একই family তে নতুন দেয়। Revoke হওয়া token 10 s পরে আবার এলে পুরো family revoke।" },
+  { "q": "httpOnly cookie কেন?", "a": "JavaScript পড়তে পারে না, তাই XSS bug token চুরি করতে পারে না।" },
+  { "q": "Web client expire হওয়া token কীভাবে সামলায়?", "a": "401 TOKEN_EXPIRED → POST /auth/refresh → একবার retry। একসাথে অনেক 401 একটা refresh promise share করে। Fail → /login?next=... এ hard redirect।" },
+  { "q": "CSRF defence?", "a": "SameSite=Lax cookie আর originGuard: CORS_ORIGINS এর বাইরে Origin/Referer সহ non-GET request 403 পায়।" },
+  { "q": "Next.js proxy (proxy.ts) কী check করে?", "a": "শুধু bs_rt cookie আছে কিনা, HTML পাঠানোর আগে redirect করতে। আসল authority API।" },
+  { "q": "Post এর visibility নিয়ম?", "a": "visibleTo = PUBLIC OR authorId = viewer। অন্যের private post, তার like আর comment 404 দেয়।" },
+  { "q": "Feed query এর shape?", "a": "Public post আর আমার private post এর UNION ALL, প্রতিটা নিজের index এ ORDER BY created_at DESC, id DESC LIMIT n+1, তারপর merge আর limit।" },
+  { "q": "Keyset pagination?", "a": "OFFSET এর বদলে WHERE (created_at, id) < cursor। Page প্রতি সমান খরচ, নতুন row এলেও duplicate বা skip নেই।" },
+  { "q": "Like idempotent আর count ঠিক কীভাবে?", "a": "PUT/DELETE, composite PK, createMany skipDuplicates; count 1 হলেই শুধু likeCount নড়ে, same transaction এ।" },
+  { "q": "পুরো page এর 3 জন recent liker কীভাবে আসে?", "a": "একটা query: unnest(post ids) CROSS JOIN LATERAL (... ORDER BY created_at DESC LIMIT 3)।" },
+  { "q": "Reply কত গভীর হতে পারে?", "a": "এক level। Reply এর reply parentId হিসেবে root comment পায় (rootId = parent.parentId ?? parent.id)।" },
+  { "q": "Comment কে delete করতে পারে?", "a": "তার author, post এর author (moderation) বা admin। Edit শুধু author।" },
+  { "q": "Following timeline এর design?", "a": "Redis sorted set tl:<userId> এ fan-out on write, 800 এ cap; celebrity (> FANOUT_FOLLOWER_LIMIT) read এর সময় merge; Redis বন্ধ হলে SQL fallback।" },
+  { "q": "Transactional outbox?", "a": "Job row post এর same transaction এ insert হয়, তাই post commit হলে, শুধু তখনই job থাকে।" },
+  { "q": "Image pipeline?", "a": "Request এ sharp দিয়ে header check, post PROCESSING হিসেবে save, job WebP এ re-encode, EXIF strip, blur placeholder, upload, READY set। Web ready না হওয়া পর্যন্ত poll করে।" }
+]

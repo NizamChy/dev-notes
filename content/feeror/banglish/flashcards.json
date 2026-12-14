@@ -1,0 +1,20 @@
+[
+  { "q": "Ek line e Feeror?", "a": "Bangladesh er jonno clothing e-commerce: Turborepo monorepo te Next.js 16 storefront + admin, shared commerce core, Neon Postgres + Drizzle, COD checkout." },
+  { "q": "Char ta shared package ki ki?", "a": "db (Drizzle schema, client, migration), auth (Better Auth), core (pricing, cart, checkout, stock, order status), ui (theme, logo, money, image loader)." },
+  { "q": "Medusa na, custom keno?", "a": "Medusa always-on server + Redis chay; free tier ghumay → prothom load 30-60 s. Serverless Next.js + Neon ghumay na. Dam: commerce core nije banano ar test kora." },
+  { "q": "Package build chara kivabe chole?", "a": "exports .ts source e point kore; protita app transpilePackages e list kore, Next compile kore." },
+  { "q": "Integer poisha keno?", "a": "Float e gondogol (0.1 + 0.2). ৳1,299 = 129900, jog thik thake. Admin form e ekbar taka → poisha; dekhate formatPrice." },
+  { "q": "Delivery fee?", "a": "Dhaka district ৳70, subtotal ৳2,500 theke free; Dhaka er baire ৳130. Fee discount er pore hishab hoy." },
+  { "q": "Cart kothay thake?", "a": "httpOnly cookie feeror_cart, { v: variantId, q: qty } line; line e max 10, max 30 line. Dam nai; shob shomoy DB theke pora." },
+  { "q": "Stock reservation query?", "a": "UPDATE variants SET stock = stock - q WHERE id = ? AND stock >= q RETURNING id. 0 row → CheckoutError OUT_OF_STOCK → transaction rollback." },
+  { "q": "Checkout e line variant id diye sort keno?", "a": "Shob checkout eki order e row lock kore, tai duita ekjon arek jon er jonno wait korte pare na (deadlock)." },
+  { "q": "Order number er format?", "a": "FR-YYMMDD-NNNN, Asia/Dhaka er tarikh + 4 ta random digit; onConflictDoNothing diye insert, 5 bar porjonto retry." },
+  { "q": "HTTP driver na, Neon Pool keno?", "a": "Interactive transaction (pora, decide, lekha) e session lage; HTTP driver protita request e ekta query." },
+  { "q": "db lazy Proxy keno?", "a": "Prothom access e toiri, tai DATABASE_URL chara import throw kore na (CI te secret nai). globalThis e rakha: hot reload e o ekta pool." },
+  { "q": "Order status flow?", "a": "pending → confirmed → packed → shipped → delivered. Packed porjonto cancel; shipped/delivered → returned. cancelled ar returned final." },
+  { "q": "changeOrderStatus ki kore?", "a": "SELECT ... FOR UPDATE, canTransition check, payment status update (COD delivered → paid), cancel/return e inventory_movements shoho restock, order_events jog." },
+  { "q": "Admin protection er layer?", "a": "proxy.ts: session cookie ache kina (druto, DB nai). Protita page o action e requireRole(min): rank staff < manager < admin." },
+  { "q": "Prothom owner safely kivabe toiri hoy?", "a": "/setup: dev e khola, production e SETUP_TOKEN lage, admin agei thakle refuse." },
+  { "q": "Duita app er moddhe cache refresh?", "a": "Storefront read e 'use cache' + cacheTag('catalog'). Admin bearer secret shoho /api/revalidate e tag POST kore; timingSafeEqual diye check." },
+  { "q": "Custom image loader keno?", "a": "Unsplash/Cloudinary URL param diye resize kore, tai next/image kokhono Vercel Image Optimization ar tar free plan quota use kore na." }
+]

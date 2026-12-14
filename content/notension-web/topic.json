@@ -1,0 +1,14 @@
+{
+  "title": "NoTension Web",
+  "summary": {
+    "en": "A multi-service marketplace for Bangladesh: grocery, medicine, food, fashion, doctors and local services in one Next.js 16 site, backed by a Hono + Drizzle + Postgres/PostGIS API in the same monorepo. Covers a shared Zod contract, server-side order pricing, phone OTP and role-based access with Better Auth, Zustand + TanStack Query, and a demo mode that keeps the site alive when the API is down.",
+    "banglish": "Bangladesh er jonno ekta multi-service marketplace: grocery, medicine, food, fashion, doctor ar local service, shob ekta Next.js 16 site e, pichone eki monorepo te Hono + Drizzle + Postgres/PostGIS API. Shared Zod contract, server e order er dam hishab, Better Auth diye phone OTP ar role-based access, Zustand + TanStack Query, ar API bondho thakleo site chalu rakhar demo mode, shob ache.",
+    "bn": "বাংলাদেশের জন্য একটা multi-service marketplace: grocery, medicine, food, fashion, doctor আর local service, সব একটা Next.js 16 site-এ, পেছনে একই monorepo-তে Hono + Drizzle + Postgres/PostGIS API। Shared Zod contract, server-এ order-এর দাম হিসাব, Better Auth দিয়ে phone OTP আর role-based access, Zustand + TanStack Query, আর API বন্ধ থাকলেও site চালু রাখার demo mode, সবই আছে।"
+  },
+  "tags": ["Next.js 16", "Hono", "Drizzle ORM", "PostGIS", "TanStack Query", "Zustand"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/notension-web" },
+    { "label": "Live demo", "url": "https://notension-web.vercel.app" }
+  ],
+  "updated": "2026-12-15"
+}

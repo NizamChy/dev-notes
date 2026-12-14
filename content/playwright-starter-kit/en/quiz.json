@@ -1,0 +1,156 @@
+[
+  {
+    "q": "Why do the storefront and admin projects list `dependencies: ['setup']`?",
+    "options": [
+      "So Playwright always runs the login setup first",
+      "So setup runs after them to clean up",
+      "So they share the same baseURL",
+      "So they run in the same worker"
+    ],
+    "answer": 0,
+    "explain": "A dependency project runs before the projects that depend on it, even when you run only one project or one shard."
+  },
+  {
+    "q": "What does the setup project save with `page.context().storageState({ path })`?",
+    "options": [
+      "Screenshots of the login page",
+      "The test report",
+      "The browser context's cookies and localStorage",
+      "The user's password"
+    ],
+    "answer": 2,
+    "explain": "storageState is the signed-in session. New contexts load it and start already logged in."
+  },
+  {
+    "q": "How does a storefront spec start signed in as the customer?",
+    "options": [
+      "It calls loginCustomer() in beforeEach",
+      "The storefront project loads the customer file in config",
+      "It sets USE_DEMO_LOGIN=true",
+      "It imports `customerTest`, which overrides the storageState fixture"
+    ],
+    "answer": 3,
+    "explain": "Storefront tests are guests by default. customerTest = test.extend({ storageState: authFile.customer })."
+  },
+  {
+    "q": "Why is `retries` 0 locally but 1 on CI?",
+    "options": [
+      "CI machines are faster",
+      "Locally you should see flaky tests; on CI one retry absorbs network blips",
+      "Retries are not supported locally",
+      "To make CI reports smaller"
+    ],
+    "answer": 1,
+    "explain": "The config comment says exactly this. The README adds: if a test needs more retries, fix the wait."
+  },
+  {
+    "q": "Why does CI use the `blob` reporter instead of `html`?",
+    "options": [
+      "Blob reports from all shards can be merged into one HTML report",
+      "Blob is faster to open",
+      "HTML does not work on Linux",
+      "Blob includes video and HTML does not"
+    ],
+    "answer": 0,
+    "explain": "Each shard uploads a blob report; the merge job runs `npx playwright merge-reports --reporter html`."
+  },
+  {
+    "q": "With `trace: 'on-first-retry'`, when is a trace recorded?",
+    "options": [
+      "For every test",
+      "Only for passing tests",
+      "Never on CI",
+      "Only for the retried attempt of a test"
+    ],
+    "answer": 3,
+    "explain": "Tracing everything is slow and heavy. With retries 1 on CI, the failing test's retry gets a full trace."
+  },
+  {
+    "q": "Which locator does the kit prefer for a form field?",
+    "options": [
+      "page.locator('.input-name')",
+      "page.locator('#name')",
+      "page.getByLabel('Full name')",
+      "page.getByText('Full name').locator('input')"
+    ],
+    "answer": 2,
+    "explain": "Role and label locators match what the user sees and survive styling changes. No CSS class selectors."
+  },
+  {
+    "q": "What is special about `expect(locator).toHaveText('2')`?",
+    "options": [
+      "It checks once and fails immediately",
+      "It retries until the text matches or the expect timeout runs out",
+      "It needs a waitForTimeout before it",
+      "It only works on buttons"
+    ],
+    "answer": 1,
+    "explain": "Web-first assertions retry automatically (10 s expect timeout in this config), so no sleep is needed."
+  },
+  {
+    "q": "The header has a mobile and a desktop Search button. How does the kit pick the right one?",
+    "options": [
+      "`.first()`",
+      "`.nth(1)`",
+      "`.filter({ visible: true })`",
+      "`click({ force: true })`"
+    ],
+    "answer": 2,
+    "explain": "Filtering by visibility picks whichever button is shown, whatever the viewport."
+  },
+  {
+    "q": "Why does `buildShopper()` add a unique tag to the email, address and note?",
+    "options": [
+      "So parallel tests never collide and test orders are easy to find in the admin",
+      "For better test names",
+      "Because the shop requires it",
+      "To skip validation"
+    ],
+    "answer": 0,
+    "explain": "uniqueTag() = base36 time + a short random suffix."
+  },
+  {
+    "q": "Why does `addAnyInStockSize()` wait for the POST response instead of trusting the page?",
+    "options": [
+      "POST requests are faster",
+      "The page has no sizes",
+      "To test the API",
+      "Product pages can be cached, so a size that looks in stock may be sold out on the shared demo"
+    ],
+    "answer": 3,
+    "explain": "The server's add-to-bag response is the source of truth: if 'Added to your bag.' shows, done; otherwise try the next size."
+  },
+  {
+    "q": "What does `playwright/no-wait-for-timeout` block, and why?",
+    "options": [
+      "Long test timeouts; they slow CI",
+      "`page.waitForTimeout()`; fixed sleeps are too short on slow CI and waste time on fast machines",
+      "`waitForResponse`; it is deprecated",
+      "`expect` timeouts"
+    ],
+    "answer": 1,
+    "explain": "Wait for a state (toBeVisible, toHaveURL, a response) instead of a fixed time."
+  },
+  {
+    "q": "In the CI matrix, what does `fail-fast: false` do?",
+    "options": [
+      "Retries failed shards",
+      "Stops the workflow on the first failure",
+      "Lets the other shards keep running when one fails",
+      "Skips the lint job"
+    ],
+    "answer": 2,
+    "explain": "You see every failure in one run instead of only the first shard's."
+  },
+  {
+    "q": "How does the checkout test avoid placing real orders on CI by default?",
+    "options": [
+      "`test.skip(!env.placeOrders, ...)` right before the final click, and PLACE_ORDERS defaults to false on CI",
+      "It mocks the order API",
+      "It uses a fake card",
+      "The admin deletes orders after the run"
+    ],
+    "answer": 0,
+    "explain": "The form is still filled and checked; only 'Place order' is skipped. A manual run has a checkbox to turn it on."
+  }
+]

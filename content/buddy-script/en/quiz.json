@@ -1,0 +1,92 @@
+[
+  {
+    "q": "Why does the browser call `/api/*` on the Next.js app instead of the Express host?",
+    "options": ["Next.js rewrites it to Express, so auth cookies are first-party and the API URL stays server-side", "It is faster", "Express can't serve HTTPS", "To cache every API response"],
+    "answer": 0,
+    "explain": "Same origin means SameSite=Lax cookies work, no CORS, and API_URL is never shipped to the client."
+  },
+  {
+    "q": "How long does the access JWT live by default?",
+    "options": ["1 minute", "30 days", "Until logout", "15 minutes"],
+    "answer": 3,
+    "explain": "ACCESS_TOKEN_TTL_SECONDS defaults to 15 * 60. The refresh token lasts 30 days."
+  },
+  {
+    "q": "What is stored in the `sessions` table for a refresh token?",
+    "options": ["The token in plain text", "The JWT", "Only a SHA-256 hash of the token, plus a familyId", "The user's password hash"],
+    "answer": 2,
+    "explain": "A database leak then doesn't give usable tokens."
+  },
+  {
+    "q": "A refresh token that was already rotated is presented 1 minute later. What happens?",
+    "options": ["It works once more", "The whole token family is revoked and the request gets 401", "Only that token is rejected", "The user is made admin"],
+    "answer": 1,
+    "explain": "Reuse after the 10-second grace window means the token was copied, so every session in that family is revoked."
+  },
+  {
+    "q": "Why does login compare against a dummy bcrypt hash when the email doesn't exist?",
+    "options": ["To create the account", "bcrypt requires it", "So the response time doesn't reveal which emails exist", "To log the attempt"],
+    "answer": 2,
+    "explain": "Equal timing plus the same generic error message prevent user enumeration."
+  },
+  {
+    "q": "What does `originGuard` do?",
+    "options": ["On state-changing requests, rejects an Origin/Referer that isn't in CORS_ORIGINS", "Blocks all GET requests", "Checks the JWT", "Limits request size"],
+    "answer": 0,
+    "explain": "It is CSRF defence in depth on top of SameSite=Lax cookies."
+  },
+  {
+    "q": "Someone requests another user's private post. What status do they get?",
+    "options": ["403", "401", "200 with empty body", "404"],
+    "answer": 3,
+    "explain": "404 hides that the post exists; 403 would confirm it."
+  },
+  {
+    "q": "Why does the feed use two SELECTs joined by `UNION ALL` instead of `visibility = PUBLIC OR author_id = me`?",
+    "options": ["Prisma doesn't support OR", "Each branch walks its own ordered index and stops after N rows; the OR can't use one index in order", "To remove duplicates", "UNION ALL sorts automatically"],
+    "answer": 1,
+    "explain": "The two indexes are (visibility, created_at, id) and (author_id, visibility, created_at, id)."
+  },
+  {
+    "q": "What is inside the feed cursor?",
+    "options": ["A page number", "An OFFSET", "base64url JSON of the last item's createdAt and id", "The user's id"],
+    "answer": 2,
+    "explain": "Keyset: the next page is rows where (created_at, id) < cursor."
+  },
+  {
+    "q": "How is a post like made idempotent?",
+    "options": ["A toggle endpoint", "A Redis lock", "The client disables the button", "PUT/DELETE, a (post_id, user_id) composite primary key and createMany with skipDuplicates"],
+    "answer": 3,
+    "explain": "A second like inserts nothing, so count is 0 and the counter isn't incremented."
+  },
+  {
+    "q": "In the optimistic like mutation, what does `onError` do?",
+    "options": ["Restores the post saved in onMutate and shows a toast", "Retries forever", "Reloads the page", "Nothing"],
+    "answer": 0,
+    "explain": "onMutate returns { before }; onError patches it back into every cached list."
+  },
+  {
+    "q": "A user replies to a reply. Which `parentId` does the new comment get?",
+    "options": ["The reply's id", "null", "The top-level (root) comment's id", "The post id"],
+    "answer": 2,
+    "explain": "rootId = parent.parentId ?? parent.id keeps replies one level deep."
+  },
+  {
+    "q": "Deleting a top-level comment with 4 replies lowers the post's commentCount by how much?",
+    "options": ["1", "5", "4", "0"],
+    "answer": 1,
+    "explain": "removed = 1 + replyCount, because the replies go with it by ON DELETE CASCADE."
+  },
+  {
+    "q": "Why are authors above FANOUT_FOLLOWER_LIMIT not fanned out on write?",
+    "options": ["They post too rarely", "Redis forbids it", "Their posts are private", "Writing to millions of timelines per post doesn't scale, so their posts are merged at read time"],
+    "answer": 3,
+    "explain": "Hybrid fan-out: normal authors on write, celebrities on read."
+  },
+  {
+    "q": "What does `FOR UPDATE SKIP LOCKED` give the Postgres job queue?",
+    "options": ["Several workers can claim different jobs at once without waiting or double-processing", "Faster inserts", "Automatic retries", "Job ordering by priority"],
+    "answer": 0,
+    "explain": "A locked row is skipped by other workers instead of blocking them."
+  }
+]

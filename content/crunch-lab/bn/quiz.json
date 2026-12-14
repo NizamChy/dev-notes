@@ -1,0 +1,156 @@
+[
+  {
+    "q": "Crunch Lab-এ GSAP কোথায় use হয়েছে?",
+    "options": [
+      "শুধু pinned Inside section-এ (আর Lenis-এর জন্য ticker)",
+      "প্রতিটা section-এ",
+      "শুধু footer-এ",
+      "শুধু 3D intro-তে"
+    ],
+    "answer": 0,
+    "explain": "GSAP একটা component চালায়, Inside.tsx। SmoothScroll Lenis চালাতে gsap.ticker use করে। বাকি সব Motion।"
+  },
+  {
+    "q": "`lenis.on(\"scroll\", ScrollTrigger.update)` কী করে?",
+    "options": [
+      "ScrollTrigger বন্ধ করে",
+      "Lenis কে দ্রুত করে",
+      "Lenis scroll করলেই ScrollTrigger কে position আবার check করতে বলে",
+      "নতুন pin বানায়"
+    ],
+    "answer": 2,
+    "explain": "Lenis নিজের সময়সূচিতে scroll নাড়ায়। ScrollTrigger.update call করলে pin আর scrub smooth position-এর সাথে তাল মেলায়।"
+  },
+  {
+    "q": "`lenis.raf` নিজের requestAnimationFrame loop-এর বদলে `gsap.ticker` থেকে কেন call হয়?",
+    "options": [
+      "Lenis requestAnimationFrame use করতে পারে না",
+      "GSAP-এর দাবি",
+      "Bundle ছোট হয়",
+      "যাতে Lenis আর GSAP একটা loop থেকে একই frame-এ update হয়"
+    ],
+    "answer": 3,
+    "explain": "দুজনের জন্য একটা loop মানে scroll position আর scrubbed timeline একসাথে update, এক frame-এরও ফারাক নেই।"
+  },
+  {
+    "q": "Inside timeline-এ `end: \"+=450%\"` মানে কী?",
+    "options": [
+      "Animation 450 ms চলে",
+      "শুরু থেকে 4.5 viewport-height scroll পরে trigger শেষ",
+      "Bag 450% বড় হয়",
+      "Section 450px উঁচু"
+    ],
+    "answer": 1,
+    "explain": "এটা শুরুর আপেক্ষিক scroll দূরত্ব। pin: true থাকায় পুরো দূরত্ব জুড়ে section fixed থাকে।"
+  },
+  {
+    "q": "`scrub: 1` থাকলে user উপরে scroll করলে কী হয়?",
+    "options": [
+      "কিছু না",
+      "Animation 0 থেকে আবার শুরু",
+      "Timeline উল্টো চলে, scroll follow করে",
+      "Page top-এ লাফ দেয়"
+    ],
+    "answer": 2,
+    "explain": "Scrub timeline progress কে scroll position-এ বেঁধে দেয়। `1` এক second catch-up smoothing যোগ করে।"
+  },
+  {
+    "q": "Inside.tsx-এ GSAP animation কীভাবে cleanup হয়?",
+    "options": [
+      "useGSAP unmount-এ তার gsap.context() revert করে",
+      "useEffect-এ হাতে tl.kill()",
+      "কখনো cleanup হয় না",
+      "Unmount-এ ScrollTrigger.refresh()"
+    ],
+    "answer": 0,
+    "explain": "useGSAP ভেতরে বানানো সবকিছু record করে আর context.revert() call করে: tween, ScrollTrigger, pin spacer, inline style।"
+  },
+  {
+    "q": "Inside.tsx chip-এর position-এ seeded random generator কেন use করে?",
+    "options": [
+      "Math.random-এর চেয়ে দ্রুত",
+      "Burst কম random দেখাতে",
+      "GSAP integer চায়",
+      "যাতে server-এর HTML আর client render মেলে (hydration mismatch নেই)"
+    ],
+    "answer": 3,
+    "explain": "Chip size HTML-এ থাকে। Math.random server আর client-এ আলাদা value দিত।"
+  },
+  {
+    "q": "chips/sec counter useState না দিয়ে `speedRef.current.textContent` দিয়ে কেন লেখা?",
+    "options": [
+      "useState GSAP-এর সাথে কাজ করে না",
+      "onUpdate প্রতিটা scroll tick-এ চলে; setState প্রতিবার section re-render করত",
+      "ScrollTrigger ref চায়",
+      "SSR support-এর জন্য"
+    ],
+    "answer": 1,
+    "explain": "Per-frame value-এর জন্য DOM-এ সরাসরি লেখাই সাধারণ উপায়; React-এর জানার দরকার নেই।"
+  },
+  {
+    "q": "ChipField একটা `instancedMesh` কেন use করে?",
+    "options": [
+      "3D model file load করতে",
+      "three.js-এ আর কোনো mesh নেই",
+      "সব chip একটা draw call-এ আঁকতে",
+      "Shadow চালু করতে"
+    ],
+    "answer": 2,
+    "explain": "Instancing একই geometry আর material অনেকবার আঁকে আলাদা matrix দিয়ে, একটা GPU call-এ।"
+  },
+  {
+    "q": "'Intro-র পরে page scroll হয় না' bug-এর কারণ কী ছিল?",
+    "options": [
+      "Intro unmount হয় না, তাই একটা interval প্রতি 50 ms-এ lenis.stop() call করত",
+      "Lenis কখনো বানানো হয়নি",
+      "ScrollTrigger body pin করেছিল",
+      "html-এ CSS overflow: hidden"
+    ],
+    "answer": 0,
+    "explain": "Effect cleanup শুধু unmount-এ চলে। Fix-এ Lenis একবার stop করে আর interval নিজেকে clear করে।"
+  },
+  {
+    "q": "`layoutId=\"nav-pill\"` nav কে কী দেয়?",
+    "options": [
+      "একটা unique React key",
+      "Pill পুরনো link থেকে নতুন link-এ animate হয়ে যায়",
+      "Server-side layout",
+      "একটা CSS grid"
+    ],
+    "answer": 1,
+    "explain": "একই layoutId-ওয়ালা element অন্য জায়গায় এলে Motion পুরনো position আর size থেকে animate করে।"
+  },
+  {
+    "q": "Range rail-এর bag কীভাবে দোলে?",
+    "options": [
+      "CSS keyframe loop",
+      "প্রতি second-এ random rotation",
+      "GSAP ScrollTrigger",
+      "Drag velocity (useVelocity) angle-এ map, তারপর কম-damping spring"
+    ],
+    "answer": 3,
+    "explain": "দ্রুত drag-এ বড় angle; damping 8 থাকায় দুলতে থাকে। Hook-এ transformOrigin তাই pendulum-এর মতো।"
+  },
+  {
+    "q": "globals.css-এর `prefers-reduced-motion` rule কী ধরে?",
+    "options": [
+      "শুধু CSS animation আর transition",
+      "GSAP আর Motion সহ সব animation",
+      "শুধু 3D intro",
+      "কিছু না, comment করা"
+    ],
+    "answer": 0,
+    "explain": "CSS animation/transition-এর duration ছোট করে। Motion, GSAP timeline আর R3F চলে; roadmap-এ এটা জানা ফাঁক।"
+  },
+  {
+    "q": "Deploy করা site-এ কোন environment variable লাগে?",
+    "options": [
+      "NEXT_PUBLIC_API_URL",
+      "একটা Stripe key",
+      "কোনোটাই না",
+      "DATABASE_URL"
+    ],
+    "answer": 2,
+    "explain": "Backend নেই। Basket আর newsletter শুধু client-side।"
+  }
+]

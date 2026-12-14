@@ -1,0 +1,18 @@
+[
+  { "q": "এক লাইনে Torongo?", "a": "একটা static live TV website: হাজার হাজার free, official channel, browser-এ সরাসরি broadcaster থেকে চলে। Astro + Preact, server নেই, data প্রতিদিন GitHub Actions-এ rebuild হয়।" },
+  { "q": "Channel list কোথা থেকে আসে?", "a": "Open iptv-org database (iptv-org.github.io/api: channels, streams, feeds, logos, countries, categories, blocklist), সাথে scripts/youtube.json-এর official YouTube live channel।" },
+  { "q": "Static filter-এর rule?", "a": "শুধু https, user_agent/referrer না, NSFW না, closed/replaced না, iptv-org-এর blocklist-এ না, exclude.json-এর paid network না।" },
+  { "q": "Health check কী যাচাই করে?", "a": "Status OK, CORS (`*` বা আমাদের origin), redirect-এর পরেও https, body-তে #EXTM3U, http:// variant line না। 12 s timeout, একসাথে 48 টা।" },
+  { "q": "--no-check / data:quick কী?", "a": "সব stream আবার fetch না করে node_modules/.cache/torongo-status.json-এর save করা result ব্যবহার করে। Local-এ আর push build-এ।" },
+  { "q": "Channel tuple format?", "a": "[num, id, name, country, categoryIndexes[], logo, streams[], quality, flags]। src/lib/channels.ts-এর decode() এটাকে typed object বানায়।" },
+  { "q": "Flag bit গুলো?", "a": "1 geo-blocked, 2 24/7 না, 4 YouTube থেকে চলে, 8 TV guide আছে।" },
+  { "q": "Live TV page-এ load-এর ক্রম?", "a": "আগে meta.json (preload)। কাছে scroll করলে channels.json আর map.json (IntersectionObserver)। Guide আছে এমন channel চললে একটা guide shard।" },
+  { "q": "Popularity কীভাবে score হয়?", "a": "Wikidata sitelinks: কয়টা Wikipedia ভাষায় channel নিয়ে লেখা। Website domain (shared site-এ ভাগ করে) বা normalised name + country দিয়ে match। Cache করা।" },
+  { "q": "Channel number stable কেন?", "a": "Popularity sort-এর আগে country + name order-এ দেওয়া হয়, তাই rank বদলালে number বদলায় না।" },
+  { "q": "YouTube live channel কীভাবে চলে?", "a": "yt:<channelId> হিসেবে রাখা; page youtube-nocookie.com/embed/live_stream?channel=… embed করে আর postMessage দিয়ে mute/unMute পাঠায়।" },
+  { "q": "সংক্ষেপে usePlayer?", "a": "সর্বোচ্চ 3 link চেষ্টা; native HLS বা dynamic import দিয়ে hls.js/light; 15 s timeout; FRAG_BUFFERED-এ সফল; সেরা level-এ লাফ; token পুরনো call উপেক্ষা করে; সব fail হলে onFail।" },
+  { "q": "TV guide কীভাবে বানানো হয়?", "a": "epgshare01-এর gzip XMLTV createGunzip দিয়ে stream, chunk by chunk regex দিয়ে parse, name (+country) দিয়ে match, -1 h থেকে +36 h window, সময় minute-এ, hash দিয়ে 64 shard।" },
+  { "q": "Account ছাড়া favorite কীভাবে কাজ করে?", "a": "localStorage (torongo:favorites, torongo:recent সর্বোচ্চ 20)। Read validate করা আর try/catch-এ; আজকের channels.json থেকে id দিয়ে link refresh হয়।" },
+  { "q": "Movies page TMDB token গোপন রাখে কীভাবে?", "a": "শুধু build-movies.mjs CI-তে TMDB_TOKEN ব্যবহার করে। এটা static home.json আর 16 টা detail shard লেখে; browser শুধু সেগুলো fetch করে।" },
+  { "q": "Site কীভাবে deploy হয়?", "a": "deploy.yml push-এ আর daily cron-এ: cache restore, data আর movies build, দুইবার build (REDIRECT_TO সহ /torongo-তে GitHub Pages, BASE=/ দিয়ে Cloudflare Pages), দুটোতেই deploy।" }
+]

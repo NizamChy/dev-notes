@@ -1,0 +1,156 @@
+[
+  {
+    "q": "Crunch Lab e GSAP kothay use hoyeche?",
+    "options": [
+      "Shudhu pinned Inside section e (ar Lenis er jonno ticker)",
+      "Protita section e",
+      "Shudhu footer e",
+      "Shudhu 3D intro te"
+    ],
+    "answer": 0,
+    "explain": "GSAP ekta component chalay, Inside.tsx. SmoothScroll Lenis chalate gsap.ticker use kore. Baki shob Motion."
+  },
+  {
+    "q": "`lenis.on(\"scroll\", ScrollTrigger.update)` ki kore?",
+    "options": [
+      "ScrollTrigger bondho kore",
+      "Lenis ke druto kore",
+      "Lenis scroll korlei ScrollTrigger ke position abar check korte bole",
+      "Notun pin banay"
+    ],
+    "answer": 2,
+    "explain": "Lenis nijer shomoy-suchi te scroll nare. ScrollTrigger.update call korle pin ar scrub smooth position er sathe tal milay."
+  },
+  {
+    "q": "`lenis.raf` nijer requestAnimationFrame loop er bodle `gsap.ticker` theke keno call hoy?",
+    "options": [
+      "Lenis requestAnimationFrame use korte pare na",
+      "GSAP er dabi",
+      "Bundle chhoto hoy",
+      "Jate Lenis ar GSAP ekta loop theke ek-i frame e update hoy"
+    ],
+    "answer": 3,
+    "explain": "Duijoner jonno ekta loop mane scroll position ar scrubbed timeline eksathe update, ek frame er o fark nai."
+  },
+  {
+    "q": "Inside timeline e `end: \"+=450%\"` mane ki?",
+    "options": [
+      "Animation 450 ms chole",
+      "Shuru theke 4.5 viewport-height scroll pore trigger shesh",
+      "Bag 450% boro hoy",
+      "Section 450px uchu"
+    ],
+    "answer": 1,
+    "explain": "Eta shuru r apekkhik scroll dur. pin: true thakay puro dur jure section fixed thake."
+  },
+  {
+    "q": "`scrub: 1` thakle user upore scroll korle ki hoy?",
+    "options": [
+      "Kichu na",
+      "Animation 0 theke abar shuru",
+      "Timeline ulto chole, scroll follow kore",
+      "Page top e laph dey"
+    ],
+    "answer": 2,
+    "explain": "Scrub timeline progress ke scroll position e bendhe dey. `1` ek second catch-up smoothing jog kore."
+  },
+  {
+    "q": "Inside.tsx e GSAP animation kivabe cleanup hoy?",
+    "options": [
+      "useGSAP unmount e tar gsap.context() revert kore",
+      "useEffect e hate tl.kill()",
+      "Kokhono cleanup hoy na",
+      "Unmount e ScrollTrigger.refresh()"
+    ],
+    "answer": 0,
+    "explain": "useGSAP bhitore banano shob kichu record kore ar context.revert() call kore: tween, ScrollTrigger, pin spacer, inline style."
+  },
+  {
+    "q": "Inside.tsx chip er position e seeded random generator keno use kore?",
+    "options": [
+      "Math.random er cheye druto",
+      "Burst kom random dekhate",
+      "GSAP integer chay",
+      "Jate server er HTML ar client render mile (hydration mismatch nai)"
+    ],
+    "answer": 3,
+    "explain": "Chip size HTML e thake. Math.random server ar client e alada value dito."
+  },
+  {
+    "q": "chips/sec counter useState na diye `speedRef.current.textContent` diye keno lekha?",
+    "options": [
+      "useState GSAP er sathe kaj kore na",
+      "onUpdate protita scroll tick e chole; setState protibar section re-render korto",
+      "ScrollTrigger ref chay",
+      "SSR support er jonno"
+    ],
+    "answer": 1,
+    "explain": "Per-frame value er jonno DOM e sorashori lekha-i shadharon upay; React er janar dorkar nai."
+  },
+  {
+    "q": "ChipField ekta `instancedMesh` keno use kore?",
+    "options": [
+      "3D model file load korte",
+      "three.js e ar kono mesh nai",
+      "Shob chip ekta draw call e akte",
+      "Shadow chalu korte"
+    ],
+    "answer": 2,
+    "explain": "Instancing ek-i geometry ar material onekbar ake alada matrix diye, ekta GPU call e."
+  },
+  {
+    "q": "'Intro r pore page scroll hoy na' bug er karon ki chilo?",
+    "options": [
+      "Intro unmount hoy na, tai ekta interval protita 50 ms e lenis.stop() call korto",
+      "Lenis kokhono bane ni",
+      "ScrollTrigger body pin korechilo",
+      "html e CSS overflow: hidden"
+    ],
+    "answer": 0,
+    "explain": "Effect cleanup shudhu unmount e chole. Fix e Lenis ekbar stop kore ar interval nijeke clear kore."
+  },
+  {
+    "q": "`layoutId=\"nav-pill\"` nav ke ki dey?",
+    "options": [
+      "Ekta unique React key",
+      "Pill purono link theke notun link e animate hoye jay",
+      "Server-side layout",
+      "Ekta CSS grid"
+    ],
+    "answer": 1,
+    "explain": "Ek-i layoutId wala element onno jaygay ashle Motion purono position ar size theke animate kore."
+  },
+  {
+    "q": "Range rail er bag kivabe dole?",
+    "options": [
+      "CSS keyframe loop",
+      "Protita second e random rotation",
+      "GSAP ScrollTrigger",
+      "Drag velocity (useVelocity) angle e map, tarpor kom-damping spring"
+    ],
+    "answer": 3,
+    "explain": "Druto drag e boro angle; damping 8 thakay dolte thake. Hook e transformOrigin tai pendulum er moto."
+  },
+  {
+    "q": "globals.css er `prefers-reduced-motion` rule ki dhore?",
+    "options": [
+      "Shudhu CSS animation ar transition",
+      "GSAP ar Motion shoho shob animation",
+      "Shudhu 3D intro",
+      "Kichu na, comment kora"
+    ],
+    "answer": 0,
+    "explain": "CSS animation/transition er duration chhoto kore. Motion, GSAP timeline ar R3F chole; roadmap e eta jana fak."
+  },
+  {
+    "q": "Deploy kora site e kon environment variable lage?",
+    "options": [
+      "NEXT_PUBLIC_API_URL",
+      "Ekta Stripe key",
+      "Kono ta na",
+      "DATABASE_URL"
+    ],
+    "answer": 2,
+    "explain": "Backend nai. Basket ar newsletter shudhu client-side."
+  }
+]

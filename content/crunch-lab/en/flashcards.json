@@ -1,0 +1,20 @@
+[
+  { "q": "Which tool does what in Crunch Lab?", "a": "GSAP ScrollTrigger: pinned scroll story. Lenis: smooth scroll. Motion: UI, springs, drag, enter/exit. React Three Fiber: 3D intro. Zustand: basket, sound, flying bags." },
+  { "q": "How are Lenis and ScrollTrigger synced?", "a": "lenis.on(\"scroll\", ScrollTrigger.update), and lenis.raf(time * 1000) is called from gsap.ticker so both run in one loop." },
+  { "q": "Why gsap.ticker.lagSmoothing(0)?", "a": "So scroll-linked animation never falls behind the real scroll after a long frame." },
+  { "q": "Why ScrollTrigger.config({ ignoreMobileResize: true })?", "a": "The mobile address bar resizes the viewport; refreshing on that makes pinned sections jump." },
+  { "q": "pin vs scrub?", "a": "pin keeps the section fixed (with a spacer) while the trigger is active. scrub ties timeline progress to scroll position; scrub: 1 adds 1 s of smoothing." },
+  { "q": "What does useGSAP give you?", "a": "A gsap.context() around your code that is reverted on unmount: tweens, triggers, pin spacers and inline styles cleaned up. scope limits selectors." },
+  { "q": "autoAlpha?", "a": "opacity plus visibility. At 0 the element is also visibility: hidden, so it can't be clicked." },
+  { "q": "How are steps placed on the Inside timeline?", "a": "Absolute position parameters: step 1 at 0, step 2 at 2, step 3 at 4, burst at 6 to 7.2. Retime by changing one number." },
+  { "q": "How does the bag flip to its back?", "a": "Two faces in a preserve-3d parent, back pre-rotated 180°, both backface-visibility: hidden; GSAP tweens rotateY." },
+  { "q": "Function-based values in the burst?", "a": "x: (i) => `${chips[i].x}vw` runs per target, so one tween sends 70 chips in different directions." },
+  { "q": "Why a seeded random?", "a": "The chip sizes are in the HTML; the same seed gives the same values on the server and client, so no hydration mismatch." },
+  { "q": "How is the 3D chip shape made?", "a": "A RingGeometry, each vertex bent: wobble on the edge, z = saddle (x² − y²) + sine ridges − cup; then computeVertexNormals." },
+  { "q": "InstancedMesh + useFrame pattern?", "a": "One draw call for all chips. In useFrame, update plain data, copy into a reused Object3D, setMatrixAt, then instanceMatrix.needsUpdate = true. No React renders." },
+  { "q": "The intro scroll bug and fix?", "a": "Interval called lenis.stop() every 50 ms forever (Intro never unmounts). Fix: stop once when Lenis exists, then clearInterval inside the callback." },
+  { "q": "Why motion values instead of useState for parallax?", "a": "useMotionValue.set() doesn't re-render; useSpring/useTransform derive values and Motion writes them straight to the DOM." },
+  { "q": "How does the bag fly to the basket?", "a": "Zustand stores from/to rects; one motion value p 0→1 drives x/y on a quadratic bezier (control point 220px up), plus scale, rotate, opacity." },
+  { "q": "Main phone performance cuts?", "a": "No blur filters or blend-mode grain, invisible giant rings removed, no idle pulse, 28 burst chips, fewer low-poly 3D chips with DPR cap, floor shadow instead of drop-shadow." },
+  { "q": "Reduced motion status?", "a": "Only CSS animations/transitions are shortened. Next: MotionConfig reducedMotion=\"user\", gsap.matchMedia(), skip the 3D intro." }
+]

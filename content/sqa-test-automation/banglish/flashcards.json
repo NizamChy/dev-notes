@@ -1,0 +1,22 @@
+[
+  { "q": "QA vs QC?", "a": "QA: process-focused, defect thamay (review, standard, CI rule). QC: product-focused, defect khuje (testing, inspection)." },
+  { "q": "Error vs defect vs failure?", "a": "Error: manusher bhul. Defect: oi bhul code e. Failure: defect run hoy ar user bhul behaviour dekhe." },
+  { "q": "Verification vs validation?", "a": "Verification: product ki thik bhabe banacchi (spec mile)? Validation: thik product ki banacchi (user er dorkar mete)?" },
+  { "q": "STLC er 6 ta phase?", "a": "Requirement analysis, test planning, test case design, environment setup, test execution, test closure." },
+  { "q": "Entry vs exit criteria?", "a": "Entry: phase shuru korar shorto (build staging e, smoke pass). Exit: shesh korar shorto (critical case chalano, open Critical/High bug nai)." },
+  { "q": "Charta test level?", "a": "Unit, integration, system, acceptance (UAT)." },
+  { "q": "Test pyramid?", "a": "Niche onek fast unit test, tar upore kom API/integration test, chura te alpo slow end-to-end UI test." },
+  { "q": "Smoke vs sanity vs regression?", "a": "Smoke: choura oggobhir, build ki testable? Sanity: shoru, ei fix ki kaj kore? Regression: choura gobhir, purono kichu ki bhanglo?" },
+  { "q": "Equivalence partitioning?", "a": "Input ke emon group e bhag koro ja system eki bhabe treat kore; protita group e ekta value test (range er niche, bhetore, upore, bhul type)." },
+  { "q": "1–10 er boundary value analysis?", "a": "0, 1, 2 ar 9, 10, 11 test koro: protita kinarar upor ar thik ashepashe." },
+  { "q": "State transition testing kokhon?", "a": "Behaviour jokhon current state er upor nirbhor kore, jemon order status Pending → Confirmed → Shipped → Delivered; valid ar invalid move test koro." },
+  { "q": "Bhalo bug report er ongsho?", "a": "Title (kothay + ki), environment/build, step, expected vs actual, severity/priority, evidence (screenshot, video, log, ID)." },
+  { "q": "Severity vs priority?", "a": "Severity: impact koto kharap (QA set kore). Priority: koto taratari fix (business set kore)." },
+  { "q": "Age ki automate korbe?", "a": "Smoke test ar critical, stable, repeat hoy emon flow (cart → checkout → place order, admin create order), plus data-heavy check." },
+  { "q": "Playwright locator priority?", "a": "name shoho getByRole → getByLabel → getByText/placeholder → getByTestId → CSS/XPath shesh e." },
+  { "q": "Web-first assertion ki?", "a": "`await expect(locator).toHaveText('3')` er moto assertion ja ekbar check na kore pass ba timeout porjonto retry kore." },
+  { "q": "Flaky test kivabe fix koro?", "a": "--repeat-each diye reproduce, trace poro, sleep er jaygay condition, unique data, test er majhe dependency dur; dorkar hole test.fixme diye quarantine." },
+  { "q": "storageState kiser jonno?", "a": "Ekbar login er por (setup project) cookies/localStorage save, tarpor reuse jate test login UI skip kore." },
+  { "q": "Playwright GitHub Actions workflow er main step?", "a": "checkout → setup-node → npm ci → npx playwright install --with-deps → npx playwright test → playwright-report upload (if: !cancelled())." },
+  { "q": "API test e ki check korbe?", "a": "Status code, body er value, schema, header, response time, ar side effect (toiri kora resource fetch kora jay)." }
+]

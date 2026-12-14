@@ -1,0 +1,19 @@
+[
+  { "q": "Ek line e stack?", "a": "Next.js 16 + React 19 + Tailwind 4 frontend, Hono + Zod + Drizzle on Postgres/PostGIS API, shared Zod package, npm workspaces + Turborepo." },
+  { "q": "Chhoy ta customer module?", "a": "Grocery, Medicine, Food, Fashion & Lifestyle, Medical services (doctor), All Care Services. Shathe admin panel." },
+  { "q": "@notension/shared ki?", "a": "Protita API er Zod contract, pricing rule (orderTotals) ar slug, API ar web app duijonei use kore." },
+  { "q": "paymet_method er moto purono nam keno?", "a": "Notun API purono backend er path ar shape copy kore, jate shorar shomoy UI bodlate na hoy." },
+  { "q": "/api-proxy rewrite keno?", "a": "HTTP-only session cookie ke site er domain e first-party rakhe ar CORS lage na." },
+  { "q": "createApp(db, opts): db pass kora keno?", "a": "Dependency injection: test e in-memory PGlite, production e Neon. Eki app, global mock nai." },
+  { "q": "server.ts bonam vercel.ts?", "a": "server.ts: local e Node server, shuru te migrate kore. vercel.ts: serverless entry, kokhono migrate kore na (build step kore)." },
+  { "q": "PGlite?", "a": "WebAssembly te compile kora Postgres, PostGIS shoho. DATABASE_URL na thakle use hoy (local, test)." },
+  { "q": "product bonam store_item?", "a": "product = master catalogue entry. store_item = ekta store e oi product, nijer dam, stock ar limit shoho." },
+  { "q": "order_item title ar dam copy kore keno?", "a": "Snapshot: pore catalogue edit holeo order er itihash bodlabe na." },
+  { "q": "orderTotals er rule?", "a": "Subtotal ≥ min_purchage_amount hole delivery min charge, na hole max. Discount minimum_order_for_less theke, percent maximum_less e atke, kokhono subtotal er beshi na." },
+  { "q": "Customer login?", "a": "Better Auth phone-number plugin: 6 digit OTP, 5 min, 5 bar, prothom verify e account toiri, 30 diner HTTP-only cookie." },
+  { "q": "Staff login?", "a": "/admin/login e phone + password, one-time setup link diye set kora. Staff er OTP nai." },
+  { "q": "requireUser bonam requireRole?", "a": "requireUser: session na thakle 401. requireRole: role na thakle 403; store role shudhu nijer store e; super_admin shob paar." },
+  { "q": "Ek line e demo mode?", "a": "Custom axios adapter: network try kore, outage e sample data; write shudhu 502/503 ba network error e." },
+  { "q": "Backend status er state?", "a": "unknown → online / offline → back. Offline e banner dekhay ar protita minute /health check kore; back e reload korte bole." },
+  { "q": "Ekhane TanStack Query bonam Zustand?", "a": "Server data (store, order) TanStack Query te; browser state (cart, session, location, wishlist) Zustand e persist shoho." }
+]

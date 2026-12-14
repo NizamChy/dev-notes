@@ -1,0 +1,20 @@
+[
+  { "q": "এক line-এ Feeror?", "a": "বাংলাদেশের জন্য clothing e-commerce: Turborepo monorepo-তে Next.js 16 storefront + admin, shared commerce core, Neon Postgres + Drizzle, COD checkout।" },
+  { "q": "চারটা shared package কী কী?", "a": "db (Drizzle schema, client, migration), auth (Better Auth), core (pricing, cart, checkout, stock, order status), ui (theme, logo, money, image loader)।" },
+  { "q": "Medusa না, custom কেন?", "a": "Medusa always-on server + Redis চায়; free tier ঘুমায় → প্রথম load 30-60 s। Serverless Next.js + Neon ঘুমায় না। দাম: commerce core নিজে বানানো আর test করা।" },
+  { "q": "Package build ছাড়া কীভাবে চলে?", "a": "exports .ts source-এ point করে; প্রতিটা app transpilePackages-এ list করে, Next compile করে।" },
+  { "q": "Integer poisha কেন?", "a": "Float-এ গোলমাল (0.1 + 0.2)। ৳1,299 = 129900, যোগ ঠিক থাকে। Admin form-এ একবার টাকা → poisha; দেখাতে formatPrice।" },
+  { "q": "Delivery fee?", "a": "Dhaka district ৳70, subtotal ৳2,500 থেকে free; Dhaka-র বাইরে ৳130। Fee discount-এর পরে হিসাব হয়।" },
+  { "q": "Cart কোথায় থাকে?", "a": "httpOnly cookie feeror_cart, { v: variantId, q: qty } line; line-এ max 10, max 30 line। দাম নেই; সবসময় DB থেকে পড়া।" },
+  { "q": "Stock reservation query?", "a": "UPDATE variants SET stock = stock - q WHERE id = ? AND stock >= q RETURNING id। 0 row → CheckoutError OUT_OF_STOCK → transaction rollback।" },
+  { "q": "Checkout-এ line variant id দিয়ে sort কেন?", "a": "সব checkout একই order-এ row lock করে, তাই দুইটা একজন আরেকজনের জন্য wait করতে পারে না (deadlock)।" },
+  { "q": "Order number-এর format?", "a": "FR-YYMMDD-NNNN, Asia/Dhaka-র তারিখ + 4টা random digit; onConflictDoNothing দিয়ে insert, 5 বার পর্যন্ত retry।" },
+  { "q": "HTTP driver না, Neon Pool কেন?", "a": "Interactive transaction (পড়া, decide, লেখা)-এ session লাগে; HTTP driver প্রতিটা request-এ একটা query।" },
+  { "q": "db lazy Proxy কেন?", "a": "প্রথম access-এ তৈরি, তাই DATABASE_URL ছাড়া import throw করে না (CI-তে secret নেই)। globalThis-এ রাখা: hot reload-এও একটা pool।" },
+  { "q": "Order status flow?", "a": "pending → confirmed → packed → shipped → delivered। Packed পর্যন্ত cancel; shipped/delivered → returned। cancelled আর returned final।" },
+  { "q": "changeOrderStatus কী করে?", "a": "SELECT ... FOR UPDATE, canTransition check, payment status update (COD delivered → paid), cancel/return-এ inventory_movements সহ restock, order_events যোগ।" },
+  { "q": "Admin protection-এর layer?", "a": "proxy.ts: session cookie আছে কিনা (দ্রুত, DB নেই)। প্রতিটা page ও action-এ requireRole(min): rank staff < manager < admin।" },
+  { "q": "প্রথম owner safely কীভাবে তৈরি হয়?", "a": "/setup: dev-এ খোলা, production-এ SETUP_TOKEN লাগে, admin আগেই থাকলে refuse।" },
+  { "q": "দুইটা app-এর মধ্যে cache refresh?", "a": "Storefront read-এ 'use cache' + cacheTag('catalog')। Admin bearer secret সহ /api/revalidate-এ tag POST করে; timingSafeEqual দিয়ে check।" },
+  { "q": "Custom image loader কেন?", "a": "Unsplash/Cloudinary URL param দিয়ে resize করে, তাই next/image কখনো Vercel Image Optimization আর তার free plan quota ব্যবহার করে না।" }
+]

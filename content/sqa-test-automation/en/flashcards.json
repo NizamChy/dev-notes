@@ -1,0 +1,22 @@
+[
+  { "q": "QA vs QC?", "a": "QA: process-focused, prevents defects (reviews, standards, CI rules). QC: product-focused, finds defects (testing, inspection)." },
+  { "q": "Error vs defect vs failure?", "a": "Error: a human mistake. Defect: that mistake in the code. Failure: the defect runs and the user sees wrong behaviour." },
+  { "q": "Verification vs validation?", "a": "Verification: are we building the product right (matches the spec)? Validation: are we building the right product (meets the user's need)?" },
+  { "q": "The six STLC phases?", "a": "Requirement analysis, test planning, test case design, environment setup, test execution, test closure." },
+  { "q": "Entry vs exit criteria?", "a": "Entry: conditions to start a phase (build on staging, smoke passed). Exit: conditions to finish (critical cases run, no open Critical/High bugs)." },
+  { "q": "Four test levels?", "a": "Unit, integration, system, acceptance (UAT)." },
+  { "q": "Test pyramid?", "a": "Many fast unit tests at the bottom, fewer API/integration tests, few slow end-to-end UI tests at the top." },
+  { "q": "Smoke vs sanity vs regression?", "a": "Smoke: wide and shallow, is the build testable? Sanity: narrow, does this fix work? Regression: wide and deep, did anything old break?" },
+  { "q": "Equivalence partitioning?", "a": "Split inputs into groups the system treats the same; test one value per group (below, in, above range, wrong type)." },
+  { "q": "Boundary value analysis for 1–10?", "a": "Test 0, 1, 2 and 9, 10, 11: on and just around each edge." },
+  { "q": "When to use state transition testing?", "a": "When behaviour depends on the current state, e.g. order status Pending → Confirmed → Shipped → Delivered; test valid and invalid moves." },
+  { "q": "Parts of a good bug report?", "a": "Title (where + what), environment/build, steps, expected vs actual, severity/priority, evidence (screenshot, video, logs, IDs)." },
+  { "q": "Severity vs priority?", "a": "Severity: how bad the impact is (QA sets). Priority: how soon to fix (business sets)." },
+  { "q": "What to automate first?", "a": "Smoke tests and critical, stable, repeated flows (cart → checkout → place order, admin create order), plus data-heavy checks." },
+  { "q": "Playwright locator priority?", "a": "getByRole with name → getByLabel → getByText/placeholder → getByTestId → CSS/XPath last." },
+  { "q": "What are web-first assertions?", "a": "Assertions like `await expect(locator).toHaveText('3')` that retry until they pass or time out, instead of checking once." },
+  { "q": "How do you fix a flaky test?", "a": "Reproduce with --repeat-each, read the trace, replace sleeps with conditions, use unique data, remove dependencies between tests; quarantine with test.fixme if needed." },
+  { "q": "What is storageState used for?", "a": "Save cookies/localStorage after logging in once (setup project), then reuse it so tests skip the login UI." },
+  { "q": "Key steps of the Playwright GitHub Actions workflow?", "a": "checkout → setup-node → npm ci → npx playwright install --with-deps → npx playwright test → upload playwright-report (if: !cancelled())." },
+  { "q": "What to check in an API test?", "a": "Status code, body values, schema, headers, response time, and side effects (created resource can be fetched)." }
+]

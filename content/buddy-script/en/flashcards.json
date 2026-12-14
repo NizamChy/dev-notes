@@ -1,0 +1,20 @@
+[
+  { "q": "Stack of Buddy Script?", "a": "Next.js 16 web, Express 5 API, Prisma + PostgreSQL, optional Redis, Playwright e2e, all TypeScript. Two Vercel projects, Neon, Vercel Blob." },
+  { "q": "Why rewrite /api/* through Next.js?", "a": "First-party cookies (SameSite=Lax works), no CORS, the API URL stays server-side." },
+  { "q": "Access token vs refresh token here?", "a": "Access: HS256 JWT, 15 min, verified by signature. Refresh: random 48 bytes, 30 days, only its SHA-256 hash stored in sessions." },
+  { "q": "Refresh-token rotation with reuse detection?", "a": "Every refresh revokes the old token and issues a new one in the same family. A revoked token used again after 10 s revokes the whole family." },
+  { "q": "Why httpOnly cookies?", "a": "JavaScript can't read them, so an XSS bug can't steal the tokens." },
+  { "q": "How does the web client handle an expired token?", "a": "401 TOKEN_EXPIRED → POST /auth/refresh → retry once. Concurrent 401s share one refresh promise. Failure → hard redirect to /login?next=..." },
+  { "q": "CSRF defence?", "a": "SameSite=Lax cookies plus originGuard: non-GET requests with an Origin/Referer outside CORS_ORIGINS get 403." },
+  { "q": "What does the Next.js proxy (proxy.ts) check?", "a": "Only whether the bs_rt cookie exists, to redirect before HTML is sent. The API is the real authority." },
+  { "q": "Visibility rule for posts?", "a": "visibleTo = PUBLIC OR authorId = viewer. Others' private posts, their likes and comments return 404." },
+  { "q": "Feed query shape?", "a": "UNION ALL of public posts and my private posts, each ORDER BY created_at DESC, id DESC LIMIT n+1 on its own index, then merged and limited." },
+  { "q": "Keyset pagination?", "a": "WHERE (created_at, id) < cursor instead of OFFSET. Constant cost per page, no duplicates or skips when new rows arrive." },
+  { "q": "How are likes idempotent and counts consistent?", "a": "PUT/DELETE, composite PK, createMany skipDuplicates; likeCount moves only if count is 1, in the same transaction." },
+  { "q": "How are the 3 recent likers loaded for a whole page?", "a": "One query: unnest(post ids) CROSS JOIN LATERAL (... ORDER BY created_at DESC LIMIT 3)." },
+  { "q": "How deep can replies go?", "a": "One level. A reply to a reply gets the root comment as parentId (rootId = parent.parentId ?? parent.id)." },
+  { "q": "Who can delete a comment?", "a": "Its author, the author of the post (moderation) or an admin. Only the author can edit." },
+  { "q": "Following timeline design?", "a": "Fan-out on write into Redis sorted sets tl:<userId>, capped at 800; celebrities (> FANOUT_FOLLOWER_LIMIT) merged at read time; SQL fallback if Redis is down." },
+  { "q": "Transactional outbox?", "a": "The job row is inserted in the same transaction as the post, so a job exists if and only if the post committed." },
+  { "q": "Image pipeline?", "a": "Header check with sharp in the request, post saved as PROCESSING, a job re-encodes to WebP, strips EXIF, makes a blur placeholder, uploads, sets READY. The web polls until ready." }
+]

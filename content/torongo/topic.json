@@ -1,0 +1,14 @@
+{
+  "title": "Torongo",
+  "summary": {
+    "en": "A live TV website with thousands of free, official channels, built as a static Astro + Preact site with no server. Covers a daily data pipeline from iptv-org, browser-realistic stream health checks, compact tuple JSON and staged loading, an HLS player with hls.js and fallbacks, YouTube live embeds, a sharded TV guide, a TMDB movie page, and deployment with GitHub Actions to Cloudflare Pages.",
+    "banglish": "Hajar hajar free, official channel er ekta live TV website, server chara static Astro + Preact site hishebe banano. iptv-org theke protidin data pipeline, browser er moto kore stream health check, chhoto tuple JSON ar dhape dhape load, hls.js diye fallback shoho HLS player, YouTube live embed, shard kora TV guide, TMDB movie page, ar GitHub Actions diye Cloudflare Pages e deploy, shob ache.",
+    "bn": "হাজার হাজার free, official channel-এর একটা live TV website, server ছাড়া static Astro + Preact site হিসেবে বানানো। iptv-org থেকে প্রতিদিন data pipeline, browser-এর মতো করে stream health check, ছোট tuple JSON আর ধাপে ধাপে load, hls.js দিয়ে fallback সহ HLS player, YouTube live embed, shard করা TV guide, TMDB movie page, আর GitHub Actions দিয়ে Cloudflare Pages-এ deploy, সবই আছে।"
+  },
+  "tags": ["Astro", "Preact", "hls.js", "GitHub Actions", "Cloudflare Pages", "TypeScript"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/NizamChy/torongo" },
+    { "label": "Live demo", "url": "https://torongo.pages.dev/" }
+  ],
+  "updated": "2026-12-15"
+}

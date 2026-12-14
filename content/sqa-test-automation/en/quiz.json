@@ -1,0 +1,178 @@
+[
+  {
+    "q": "Which statement best describes QA compared with QC?",
+    "options": [
+      "QA finds bugs in the product, QC improves the process",
+      "QA improves the process to prevent defects, QC checks the product to find them",
+      "They are the same thing",
+      "QA is only automation, QC is only manual"
+    ],
+    "answer": 1,
+    "explain": "QA is process-oriented and preventive; QC is product-oriented and detective. Testing is the main activity inside QC."
+  },
+  {
+    "q": "Running the same old regression tests for months stops finding new bugs. Which principle is this?",
+    "options": [
+      "Defect clustering",
+      "Absence-of-errors fallacy",
+      "Early testing",
+      "Pesticide paradox"
+    ],
+    "answer": 3,
+    "explain": "Like pests getting used to a pesticide, a fixed test set stops catching new bugs. Review and add tests regularly."
+  },
+  {
+    "q": "In which STLC phase is the test plan written?",
+    "options": [
+      "Requirement analysis",
+      "Test planning",
+      "Test execution",
+      "Test closure"
+    ],
+    "answer": 1,
+    "explain": "Test planning sets scope, approach, tools, schedule, risks and entry/exit criteria."
+  },
+  {
+    "q": "A new build arrives. You quickly check that the homepage loads, login works and add to cart works before deeper testing. This is:",
+    "options": [
+      "Sanity testing",
+      "Regression testing",
+      "Smoke testing",
+      "Acceptance testing"
+    ],
+    "answer": 2,
+    "explain": "Smoke testing is wide and shallow: is the build stable enough to test at all?"
+  },
+  {
+    "q": "A developer fixes a coupon bug. You confirm that bug is gone. What is this called?",
+    "options": [
+      "Retesting",
+      "Regression testing",
+      "Smoke testing",
+      "Exploratory testing"
+    ],
+    "answer": 0,
+    "explain": "Retesting checks the specific fixed bug. Regression checks that the fix did not break anything else."
+  },
+  {
+    "q": "Cart quantity must be 1 to 10. Which set is boundary value analysis?",
+    "options": [
+      "5 only",
+      "1 and 10 only",
+      "0, 1, 2, 9, 10, 11",
+      "-100, 5, 100"
+    ],
+    "answer": 2,
+    "explain": "BVA tests on and just around each boundary, where off-by-one bugs live."
+  },
+  {
+    "q": "Free delivery depends on order total, login status and a coupon. Which technique fits best?",
+    "options": [
+      "Decision table",
+      "State transition",
+      "Boundary value analysis",
+      "Error guessing"
+    ],
+    "answer": 0,
+    "explain": "When the result depends on combinations of conditions, each column of a decision table becomes a test case."
+  },
+  {
+    "q": "The brand name is misspelled on the homepage. Severity and priority?",
+    "options": [
+      "High severity, high priority",
+      "High severity, low priority",
+      "Low severity, low priority",
+      "Low severity, high priority"
+    ],
+    "answer": 3,
+    "explain": "Functionally nothing breaks (low severity), but it is visible to every visitor and hurts the brand (high priority)."
+  },
+  {
+    "q": "A retest shows the bug still happens. What is the bug's next status?",
+    "options": [
+      "Closed",
+      "Deferred",
+      "Reopened",
+      "Rejected"
+    ],
+    "answer": 2,
+    "explain": "A failed retest reopens the bug, with new evidence attached."
+  },
+  {
+    "q": "Which is the poorest candidate for automation?",
+    "options": [
+      "Cart → checkout → place order regression",
+      "A feature whose UI changes every week",
+      "Login smoke test",
+      "Coupon checks with 20 data sets"
+    ],
+    "answer": 1,
+    "explain": "Constantly changing UI means constant test maintenance. Automate stable, repeated, critical flows."
+  },
+  {
+    "q": "Which Playwright locator is preferred?",
+    "options": [
+      "page.getByRole('button', { name: 'Place order' })",
+      "page.locator('div > div:nth-child(3) > button')",
+      "XPath by absolute path",
+      "page.locator('.btn-primary')"
+    ],
+    "answer": 0,
+    "explain": "Role + accessible name follows what users see and survives layout changes. CSS/XPath tied to structure is a last resort."
+  },
+  {
+    "q": "Why is `await page.waitForTimeout(3000)` after a click a problem?",
+    "options": [
+      "It is not allowed in Playwright",
+      "It disables auto-waiting",
+      "It only works in Chromium",
+      "It is too short on slow days (flaky) and wastes time on fast days"
+    ],
+    "answer": 3,
+    "explain": "A fixed sleep guesses the timing. Wait for a condition instead, e.g. `await expect(cartCount).toHaveText('1')`."
+  },
+  {
+    "q": "What does `forbidOnly: !!process.env.CI` do?",
+    "options": [
+      "Runs only one test on CI",
+      "Fails the CI run if a `test.only` was left in the code",
+      "Disables retries",
+      "Forbids headed mode"
+    ],
+    "answer": 1,
+    "explain": "A forgotten `test.only` would silently skip the rest of the suite; on CI it becomes an error."
+  },
+  {
+    "q": "In the GitHub Actions workflow, why does the report upload step use `if: ${{ !cancelled() }}`?",
+    "options": [
+      "To upload only when all tests pass",
+      "To skip uploading on pull requests",
+      "To upload the report even when tests fail",
+      "To make the job faster"
+    ],
+    "answer": 2,
+    "explain": "A failing run is exactly when you need the HTML report and traces, so the step runs unless the job was cancelled."
+  },
+  {
+    "q": "An API returns 403 for a request. What does it mean?",
+    "options": [
+      "Not logged in",
+      "Resource not found",
+      "Server crashed",
+      "Logged in but not allowed"
+    ],
+    "answer": 3,
+    "explain": "401 = not authenticated; 403 = authenticated but forbidden; 404 = not found; 500 = server error."
+  },
+  {
+    "q": "Where should admin login credentials for automation live?",
+    "options": [
+      "In a git-ignored .env locally and in GitHub Secrets on CI",
+      "Hard-coded in the spec file",
+      "In the README",
+      "Printed with console.log for debugging"
+    ],
+    "answer": 0,
+    "explain": "Only variable names go into the repo (e.g. a .env.example). Values stay in .env locally and in Secrets on CI."
+  }
+]

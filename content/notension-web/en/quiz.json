@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Why does the web app call `/api-proxy/<service>/...` instead of the API's own URL?",
+    "options": ["To hide the API from search engines", "So the HTTP-only session cookie is first-party", "Because Hono can't handle CORS", "To cache every response on the CDN"],
+    "answer": 1,
+    "explain": "The rewrite in next.config.mjs keeps requests on the site's own domain, so the login cookie is first-party and not blocked as a third-party cookie."
+  },
+  {
+    "q": "What does the `location` column on the `store` table hold?",
+    "options": ["A JSON object with the address", "A PostGIS geography point generated from latitude and longitude", "The Google Maps place id", "The district name"],
+    "answer": 1,
+    "explain": "It is a generated column: ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography, with a GiST index."
+  },
+  {
+    "q": "What unit does `ST_Distance` return on a `geography` value?",
+    "options": ["Degrees", "Kilometres", "Metres", "Miles"],
+    "answer": 2,
+    "explain": "On geography, PostGIS measures on the earth's surface and returns metres. The query rounds it to an int."
+  },
+  {
+    "q": "The checkout sends `totalAmount` in the order body. What does the API do with it?",
+    "options": ["Saves it as the order total", "Checks it matches and rejects if not", "Ignores it and computes totals from the store's current prices", "Adds VAT to it"],
+    "answer": 2,
+    "explain": "Browser amounts can be edited. The API reloads items from that store and uses the shared orderTotals rule."
+  },
+  {
+    "q": "Where do order codes like GRO-20261120-2001 get their running number?",
+    "options": ["Math.random()", "Counting rows in the order table", "A Postgres sequence (nextval)", "The current timestamp"],
+    "answer": 2,
+    "explain": "order_number_seq is a Postgres sequence, which is atomic, so two concurrent orders never get the same number."
+  },
+  {
+    "q": "How does the API stop two patients from getting the same doctor serial number?",
+    "options": ["A setTimeout between bookings", "It locks the chamber row with SELECT ... FOR UPDATE inside a transaction", "The frontend disables the button", "Serial numbers are random"],
+    "answer": 1,
+    "explain": "The second booking waits for the lock, then counts the booked serials again and sees the real number."
+  },
+  {
+    "q": "What does the CHECK constraint `user_role_scope` enforce?",
+    "options": ["Every user has exactly one role", "Store roles must have a store_id and global roles must not", "Only super_admin can have a store", "Customers can't be staff"],
+    "answer": 1,
+    "explain": "merchant_owner / manager / staff need a store_id; global roles like admin or rider must have none."
+  },
+  {
+    "q": "Without an SMS provider, the OTP comes back in the response. Which accounts are refused this?",
+    "options": ["None", "The demo customer", "Any account holding a non-customer (staff) role", "New accounts"],
+    "answer": 2,
+    "explain": "hasStaffRole throws FORBIDDEN, so nobody can log in as staff with an echoed code. Staff use phone + password."
+  },
+  {
+    "q": "In demo mode, when does a POST fall back to sample data?",
+    "options": ["On any error", "On a 500 error", "Only on 502/503 or a pure network error", "Never"],
+    "answer": 2,
+    "explain": "A 500 might mean the write already happened. Falling back then could fake a success or place an order twice."
+  },
+  {
+    "q": "What does `validate()` in the web app do when a live response breaks the contract in production?",
+    "options": ["Throws and shows an error page", "Logs a warning once per endpoint and returns the data", "Retries the request", "Switches to demo mode"],
+    "answer": 1,
+    "explain": "Strict (throws ContractError) only in development on live answers; in production it warns so users don't get a broken page."
+  },
+  {
+    "q": "Why do the Zustand stores use `skipHydration: true`?",
+    "options": ["To save memory", "So StoreProvider loads them in an effect and the legacy Redux data can be migrated first", "Because persist doesn't work with Next.js", "To disable localStorage"],
+    "answer": 1,
+    "explain": "hydrateStores() rehydrates all stores together, writes migrated ones under new keys and then removes the old persist:root data."
+  },
+  {
+    "q": "Why does the QueryClient's retry function return false for 4xx errors?",
+    "options": ["4xx errors are always network problems", "A missing shop or product won't appear on a retry, and retrying delays the not-found page", "TanStack Query can't retry POST", "To save battery"],
+    "answer": 1,
+    "explain": "Network and 5xx errors are retried up to 3 times; client errors are final."
+  },
+  {
+    "q": "What happens when a customer adds an item from store B while the cart holds items from store A?",
+    "options": ["Both stores go in one order", "The item is silently ignored", "A store-switch prompt asks first, then clears the cart", "The API splits the order"],
+    "answer": 2,
+    "explain": "requestStoreSwitch asks for confirmation; on confirm the cart is cleared and the new item saved with the new store."
+  },
+  {
+    "q": "How do the API tests get a Postgres database with PostGIS?",
+    "options": ["Docker in CI", "A shared Neon test branch", "PGlite (Postgres in WebAssembly) in memory", "SQLite"],
+    "answer": 2,
+    "explain": "createDb({}) without a URL starts an in-memory PGlite with the PostGIS extension, so tests need nothing installed."
+  }
+]

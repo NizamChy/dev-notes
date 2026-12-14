@@ -1,0 +1,18 @@
+[
+  { "q": "Ek line e Torongo?", "a": "Ekta static live TV website: hajar hajar free, official channel, browser e shorashori broadcaster theke chole. Astro + Preact, server nai, data protidin GitHub Actions e rebuild hoy." },
+  { "q": "Channel list kothay theke ashe?", "a": "Open iptv-org database (iptv-org.github.io/api: channels, streams, feeds, logos, countries, categories, blocklist), shathe scripts/youtube.json er official YouTube live channel." },
+  { "q": "Static filter er rule?", "a": "Shudhu https, user_agent/referrer na, NSFW na, closed/replaced na, iptv-org er blocklist e na, exclude.json er paid network na." },
+  { "q": "Health check ki jachai kore?", "a": "Status OK, CORS (`*` ba amader origin), redirect er poreo https, body te #EXTM3U, http:// variant line na. 12 s timeout, ekshathe 48 ta." },
+  { "q": "--no-check / data:quick ki?", "a": "Shob stream abar fetch na kore node_modules/.cache/torongo-status.json er save kora result use kore. Local e ar push build e." },
+  { "q": "Channel tuple format?", "a": "[num, id, name, country, categoryIndexes[], logo, streams[], quality, flags]. src/lib/channels.ts er decode() eta ke typed object banay." },
+  { "q": "Flag bit gulo?", "a": "1 geo-blocked, 2 24/7 na, 4 YouTube theke chole, 8 TV guide ache." },
+  { "q": "Live TV page e load er kram?", "a": "Age meta.json (preload). Kache scroll korle channels.json ar map.json (IntersectionObserver). Guide ache emon channel chole tokhon ekta guide shard." },
+  { "q": "Popularity kivabe score hoy?", "a": "Wikidata sitelinks: koyta Wikipedia bhashay channel niye lekha. Website domain (shared site e bhag kore) ba normalised name + country diye match. Cache kora." },
+  { "q": "Channel number stable keno?", "a": "Popularity sort er age country + name order e deya hoy, tai rank bodlale number bodlay na." },
+  { "q": "YouTube live channel kivabe chole?", "a": "yt:<channelId> hishebe rakha; page youtube-nocookie.com/embed/live_stream?channel=… embed kore ar postMessage diye mute/unMute pathay." },
+  { "q": "Shonkkhepe usePlayer?", "a": "Shorbochcho 3 link try; native HLS ba dynamic import diye hls.js/light; 15 s timeout; FRAG_BUFFERED e shofol; shera level e laph; token purono call ignore kore; shob fail hole onFail." },
+  { "q": "TV guide kivabe banano hoy?", "a": "epgshare01 er gzip XMLTV createGunzip diye stream, chunk by chunk regex diye parse, name (+country) diye match, -1 h theke +36 h window, shomoy minute e, hash diye 64 shard." },
+  { "q": "Account chara favorite kivabe kaj kore?", "a": "localStorage (torongo:favorites, torongo:recent shorbochcho 20). Read validate kora ar try/catch e; ajker channels.json theke id diye link refresh hoy." },
+  { "q": "Movies page TMDB token gopon rakhe kivabe?", "a": "Shudhu build-movies.mjs CI te TMDB_TOKEN use kore. Eta static home.json ar 16 ta detail shard lekhe; browser shudhu segulo fetch kore." },
+  { "q": "Site kivabe deploy hoy?", "a": "deploy.yml push e ar daily cron e: cache restore, data ar movies build, duibar build (REDIRECT_TO shoho /torongo te GitHub Pages, BASE=/ diye Cloudflare Pages), duitatei deploy." }
+]

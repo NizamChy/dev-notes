@@ -1,0 +1,20 @@
+[
+  { "q": "Prokriti Zone in one line?", "a": "A Bangla-first organic food shop with Cash on Delivery, order tracking and an admin panel. Next.js 16, Supabase, Tailwind v4, Netlify." },
+  { "q": "Who talks to the database?", "a": "Only server code with SUPABASE_SECRET_KEY (serviceClient). RLS is on with no policies, so the public key gets nothing." },
+  { "q": "What is in the cart in localStorage?", "a": "Only slug, weight label and qty (key pz-cart-v1). Price, name, image and max qty are derived from server data every render." },
+  { "q": "How is the order total calculated?", "a": "On the server: price from getProducts() (salePrice ?? price) × qty, plus the zone charge from site.ts (60 / 70 / 100 taka)." },
+  { "q": "What does normalisePhone do?", "a": "Turns Bangla digits into ASCII, removes spaces and dashes, strips +88 / 88. Result must match ^01[3-9]\\d{8}$." },
+  { "q": "What does place_order do?", "a": "In one transaction: insert the order, insert the items from a JSONB array, take stock out with adjust_stock, raise out_of_stock if any counted weight went below zero." },
+  { "q": "Order number format?", "a": "PZ + yymmdd in Dhaka time + 4 random digits, e.g. PZ2611294821. Retries on 23505 (unique violation), up to 4 times." },
+  { "q": "How does adjust_stock edit JSONB?", "a": "Unpacks variants with ordinality, jsonb_set on the matching label's stock, jsonb_agg back in the same order. p_sign = -1 / +1, p_clamp keeps it at 0 or more." },
+  { "q": "Why does order_items copy name and price?", "a": "It is a snapshot. Products can be edited or deleted and old orders still show what was sold." },
+  { "q": "How does tracking work without accounts?", "a": "Order number + normalised phone in one query, with embedded order_items. Same error for both failures. Only safe columns selected." },
+  { "q": "How is the product cache set up?", "a": "\"use cache\" + cacheTag(\"products\") + cacheLife(\"max\"). Cleared with updateTag on admin edits, stock-changing orders and cancellations." },
+  { "q": "sessionClient vs serviceClient?", "a": "sessionClient: publishable key + cookies, only for who is logged in. serviceClient: secret key, bypasses RLS, used after the check." },
+  { "q": "How is admin access decided?", "a": "Supabase password login, then the email must be in ADMIN_EMAILS. requireAdmin() verifies the JWT with getClaims() and the allowlist in every page and action." },
+  { "q": "What does proxy.ts do?", "a": "Next.js 16's middleware. On /admin/* only: refreshes Supabase cookies and redirects to /admin/login with no session. Optimistic, not the real check." },
+  { "q": "What happens to stock on cancel / reopen?", "a": "set_order_status: cancel adds it back, reopen takes it out again clamped at 0. The order row is locked with for update." },
+  { "q": "Why shrink photos in the browser?", "a": "Phone photos are large. Canvas resize to 1200 px WEBP (800 for categories, 1920 for slides) uploads fast; the server still checks type and 5 MB." },
+  { "q": "How are orphan photos avoided?", "a": "Uploads in a request are tracked and deleted if a later step fails; replaced or removed photos are deleted after a successful save." },
+  { "q": "What does dashboard_stats return?", "a": "One JSON: orders, revenue, customers, previous-period numbers, a daily series (generate_series), top 8 products, zones and open orders, in Dhaka days." }
+]

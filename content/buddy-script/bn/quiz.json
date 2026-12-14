@@ -1,0 +1,92 @@
+[
+  {
+    "q": "Browser Express host এর বদলে Next.js app এর `/api/*` call করে কেন?",
+    "options": ["Next.js এটা Express এ rewrite করে, তাই auth cookie first-party আর API URL server এ থাকে", "এটা দ্রুত", "Express HTTPS serve করতে পারে না", "প্রতিটা API response cache করতে"],
+    "answer": 0,
+    "explain": "Same origin মানে SameSite=Lax cookie কাজ করে, CORS নেই, আর API_URL কখনো client এ যায় না।"
+  },
+  {
+    "q": "Default এ access JWT কতক্ষণ বাঁচে?",
+    "options": ["1 মিনিট", "30 দিন", "Logout পর্যন্ত", "15 মিনিট"],
+    "answer": 3,
+    "explain": "ACCESS_TOKEN_TTL_SECONDS এর default 15 * 60। Refresh token 30 দিন।"
+  },
+  {
+    "q": "Refresh token এর জন্য `sessions` table এ কী রাখা হয়?",
+    "options": ["Plain text এ token", "JWT টা", "শুধু token এর SHA-256 hash, আর একটা familyId", "User এর password hash"],
+    "answer": 2,
+    "explain": "তাহলে database leak হলেও কাজে লাগার মতো token পাওয়া যায় না।"
+  },
+  {
+    "q": "আগেই rotate হওয়া একটা refresh token 1 মিনিট পরে আবার পাঠানো হলো। কী হয়?",
+    "options": ["আর একবার কাজ করে", "পুরো token family revoke হয় আর request 401 পায়", "শুধু ওই token reject হয়", "User admin হয়ে যায়"],
+    "answer": 1,
+    "explain": "10 second grace এর পরে reuse মানে token copy হয়েছে, তাই ওই family এর সব session revoke।"
+  },
+  {
+    "q": "Email না থাকলে login একটা dummy bcrypt hash এর সাথে compare করে কেন?",
+    "options": ["Account বানাতে", "bcrypt এর দরকার", "যাতে response time দেখে বোঝা না যায় কোন email আছে", "Attempt log করতে"],
+    "answer": 2,
+    "explain": "সমান timing আর একই generic error message user enumeration আটকায়।"
+  },
+  {
+    "q": "`originGuard` কী করে?",
+    "options": ["State বদলানো request এ CORS_ORIGINS এ নেই এমন Origin/Referer reject করে", "সব GET request block করে", "JWT check করে", "Request size limit করে"],
+    "answer": 0,
+    "explain": "এটা SameSite=Lax cookie এর উপর CSRF এর defence in depth।"
+  },
+  {
+    "q": "কেউ অন্য user এর private post চাইলে কী status পায়?",
+    "options": ["403", "401", "খালি body সহ 200", "404"],
+    "answer": 3,
+    "explain": "404 post এর অস্তিত্ব লুকায়; 403 দিলে তা confirm হয়ে যেত।"
+  },
+  {
+    "q": "Feed `visibility = PUBLIC OR author_id = me` এর বদলে `UNION ALL` দিয়ে দুইটা SELECT কেন ব্যবহার করে?",
+    "options": ["Prisma OR support করে না", "প্রতিটা branch নিজের sorted index এ হেঁটে N row এ থামে; OR একটা index order এ ব্যবহার করতে পারে না", "Duplicate মুছতে", "UNION ALL নিজেই sort করে"],
+    "answer": 1,
+    "explain": "দুইটা index হলো (visibility, created_at, id) আর (author_id, visibility, created_at, id)।"
+  },
+  {
+    "q": "Feed cursor এর ভেতরে কী থাকে?",
+    "options": ["Page number", "একটা OFFSET", "শেষ item এর createdAt আর id এর base64url JSON", "User এর id"],
+    "answer": 2,
+    "explain": "Keyset: পরের page হলো (created_at, id) < cursor এমন row।"
+  },
+  {
+    "q": "Post like কীভাবে idempotent করা হয়েছে?",
+    "options": ["একটা toggle endpoint", "একটা Redis lock", "Client button disable করে", "PUT/DELETE, (post_id, user_id) composite primary key আর skipDuplicates সহ createMany"],
+    "answer": 3,
+    "explain": "দ্বিতীয় like কিছু insert করে না, তাই count 0 আর counter বাড়ে না।"
+  },
+  {
+    "q": "Optimistic like mutation এ `onError` কী করে?",
+    "options": ["onMutate এ রাখা post ফেরত বসায় আর toast দেখায়", "চিরকাল retry করে", "Page reload করে", "কিছু না"],
+    "answer": 0,
+    "explain": "onMutate { before } ফেরত দেয়; onError সেটা প্রতিটা cached list এ আবার patch করে।"
+  },
+  {
+    "q": "User একটা reply এর reply দিল। নতুন comment এর `parentId` কী হয়?",
+    "options": ["Reply এর id", "null", "Top-level (root) comment এর id", "Post id"],
+    "answer": 2,
+    "explain": "rootId = parent.parentId ?? parent.id reply কে এক level এ রাখে।"
+  },
+  {
+    "q": "4টা reply সহ একটা top-level comment delete করলে post এর commentCount কত কমে?",
+    "options": ["1", "5", "4", "0"],
+    "answer": 1,
+    "explain": "removed = 1 + replyCount, কারণ ON DELETE CASCADE এ reply গুলোও যায়।"
+  },
+  {
+    "q": "FANOUT_FOLLOWER_LIMIT এর বেশি follower এর author কে write এ fan-out করা হয় না কেন?",
+    "options": ["তারা কম post করে", "Redis নিষেধ করে", "তাদের post private", "প্রতিটা post এ দশ লাখ timeline এ লেখা scale করে না, তাই তাদের post read এর সময় merge হয়"],
+    "answer": 3,
+    "explain": "Hybrid fan-out: সাধারণ author write এ, celebrity read এ।"
+  },
+  {
+    "q": "`FOR UPDATE SKIP LOCKED` Postgres job queue কে কী দেয়?",
+    "options": ["অনেক worker একসাথে আলাদা job claim করতে পারে, অপেক্ষা বা দুইবার process ছাড়া", "দ্রুত insert", "Automatic retry", "Priority অনুযায়ী order"],
+    "answer": 0,
+    "explain": "Lock করা row অন্য worker block না হয়ে skip করে।"
+  }
+]

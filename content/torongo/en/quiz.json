@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Where does Torongo's video come from?",
+    "options": ["From Torongo's own server, which re-streams it", "Straight from each broadcaster's HLS stream, or YouTube's embed", "From a CDN that caches the video", "From the service worker cache"],
+    "answer": 1,
+    "explain": "Video never passes through the site. The browser plays the broadcaster's stream directly, or YouTube's player for YouTube channels."
+  },
+  {
+    "q": "Why are streams with a `user_agent` or `referrer` in iptv-org dropped?",
+    "options": ["They are always paid channels", "A web page can't set those headers, so the stream would never play", "They are too slow", "They are not HLS"],
+    "answer": 1,
+    "explain": "Those streams need special request headers. A browser page can't send a custom User-Agent or Referer, so they would fail."
+  },
+  {
+    "q": "Which of these is NOT part of the build-time health check?",
+    "options": ["The response allows CORS (`*` or our origin)", "The body contains `#EXTM3U`", "The final URL is still https", "The stream plays for 60 seconds"],
+    "answer": 3,
+    "explain": "The check fetches only the playlist: status, CORS, https after redirects, #EXTM3U, and no http:// variant lines. It doesn't play video."
+  },
+  {
+    "q": "A stream labelled Geo-blocked answers 403. What does the build do?",
+    "options": ["Drops it as dead", "Marks it `geo`: kept, ranked lower and tagged Region locked", "Retries it from another country", "Replaces it with a YouTube link"],
+    "answer": 1,
+    "explain": "403/451 on a Geo-blocked stream means it works in its home country. It is kept with flag 1 and sorted after non-geo streams."
+  },
+  {
+    "q": "Why does the stream checker use 48 workers sharing one index instead of `Promise.all(allStreams.map(check))`?",
+    "options": ["To cap open connections at 48 at a time", "Because Promise.all doesn't work in Node", "To check streams in random order", "To use several CPU threads"],
+    "answer": 0,
+    "explain": "Mapping all streams would fire thousands of requests at once. The pool keeps at most 48 in flight; JS is single-threaded so `i++` can't race."
+  },
+  {
+    "q": "In a channel tuple, what does `flags & 4` mean?",
+    "options": ["Geo-blocked", "Not on air 24/7", "Plays from YouTube", "Has a TV guide"],
+    "answer": 2,
+    "explain": "1 = geo-blocked, 2 = not 24/7, 4 = plays from YouTube, 8 = has a TV guide."
+  },
+  {
+    "q": "When is `channels.json` (the full list) loaded?",
+    "options": ["On first page load, always", "When the user scrolls near Every channel, focuses search, or types a channel number", "Only after login", "Never, it is inlined in the HTML"],
+    "answer": 1,
+    "explain": "The first load needs only meta.json. The full list waits for an IntersectionObserver, search focus, or a digit key."
+  },
+  {
+    "q": "Why are YouTube channels stored as `yt:<channelId>` instead of a video id?",
+    "options": ["Video ids are secret", "A live stream gets a new video id each time it restarts; the `live_stream?channel=` embed always follows the channel", "Channel ids are shorter", "YouTube forbids embedding by video id"],
+    "answer": 1,
+    "explain": "The build comment says it directly: the channel's live embed follows it when a stream restarts with a new video id."
+  },
+  {
+    "q": "What does the `token` ref in `usePlayer` prevent?",
+    "options": ["Unauthorised playback", "A slow earlier `play()` call taking over after the user already zapped to another channel", "Memory leaks in localStorage", "CORS errors"],
+    "answer": 1,
+    "explain": "Each play() takes a new number; after every await it returns if a newer call has started. Latest request wins."
+  },
+  {
+    "q": "How does the page know which guide file holds a channel's programmes?",
+    "options": ["It downloads all 64 files", "It asks a server API", "It computes `shardOf(id)`, the same hash as the build, modulo 64", "The channel tuple stores the file name"],
+    "answer": 2,
+    "explain": "shardOf is copied from scripts/lib/epg.mjs into src/lib/channels.ts, so no index file is needed."
+  },
+  {
+    "q": "Why is the first featured row cartoons?",
+    "options": ["Cartoons have the most channels", "The page auto-plays the first channel of the first row, so it must be reliable, HD, never geo-locked and fine for everyone", "Cartoons need no CORS", "TMDB ranks them highest"],
+    "answer": 1,
+    "explain": "The build comment calls this row the front door: English/Hindi/Bangla, at least 720p, not geo-locked, on air 24/7."
+  },
+  {
+    "q": "What happens if TMDB is down on build day?",
+    "options": ["The movies page is empty", "The build fails and nothing deploys", "The last complete movie build is restored from the cache", "The browser calls TMDB directly instead"],
+    "answer": 2,
+    "explain": "build-movies.mjs copies each good build to node_modules/.cache/torongo-movies and restores it when TMDB fails."
+  },
+  {
+    "q": "In the service worker, which requests are cache-first?",
+    "options": ["Live video segments", "Hashed files under `/_astro/`", "data/*.json", "Everything"],
+    "answer": 1,
+    "explain": "Hashed build files never change, so cache-first is safe. Data is network-first, and other origins (video) are never touched."
+  },
+  {
+    "q": "Why does curate.yml run `gh workflow run deploy.yml` after pushing?",
+    "options": ["To deploy twice for safety", "A push made with the workflow's GITHUB_TOKEN doesn't trigger other workflows", "Because deploy.yml has no push trigger", "To clear the cache"],
+    "answer": 1,
+    "explain": "GitHub skips workflow triggers for pushes made with GITHUB_TOKEN (to avoid loops), so the deploy is started explicitly."
+  }
+]

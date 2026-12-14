@@ -1,0 +1,92 @@
+[
+  {
+    "q": "Browser Express host er bodole Next.js app er `/api/*` call kore keno?",
+    "options": ["Next.js eta Express e rewrite kore, tai auth cookie first-party ar API URL server e thake", "Eta druto", "Express HTTPS serve korte pare na", "Protita API response cache korte"],
+    "answer": 0,
+    "explain": "Same origin mane SameSite=Lax cookie kaj kore, CORS nai, ar API_URL kokhono client e jay na."
+  },
+  {
+    "q": "Default e access JWT koto khon bache?",
+    "options": ["1 minute", "30 din", "Logout porjonto", "15 minute"],
+    "answer": 3,
+    "explain": "ACCESS_TOKEN_TTL_SECONDS er default 15 * 60. Refresh token 30 din."
+  },
+  {
+    "q": "Refresh token er jonno `sessions` table e ki rakha hoy?",
+    "options": ["Plain text e token", "JWT ta", "Shudhu token er SHA-256 hash, ar ekta familyId", "User er password hash"],
+    "answer": 2,
+    "explain": "Tahole database leak holeo kaje lagar moto token pawa jay na."
+  },
+  {
+    "q": "Agei rotate howa ekta refresh token 1 minute pore abar pathano holo. Ki hoy?",
+    "options": ["Ar ekbar kaj kore", "Puro token family revoke hoy ar request 401 pay", "Shudhu oi token reject hoy", "User admin hoye jay"],
+    "answer": 1,
+    "explain": "10 second grace er pore reuse mane token copy hoyeche, tai oi family er shob session revoke."
+  },
+  {
+    "q": "Email na thakle login ekta dummy bcrypt hash er sathe compare kore keno?",
+    "options": ["Account banate", "bcrypt er dorkar", "Jate response time dekhe bojha na jay kon email ache", "Attempt log korte"],
+    "answer": 2,
+    "explain": "Shoman timing ar ekoi generic error message user enumeration atkay."
+  },
+  {
+    "q": "`originGuard` ki kore?",
+    "options": ["State bodlano request e CORS_ORIGINS e nai emon Origin/Referer reject kore", "Shob GET request block kore", "JWT check kore", "Request size limit kore"],
+    "answer": 0,
+    "explain": "Eta SameSite=Lax cookie er upor CSRF er defence in depth."
+  },
+  {
+    "q": "Keu onno user er private post chaile ki status pay?",
+    "options": ["403", "401", "Khali body shoho 200", "404"],
+    "answer": 3,
+    "explain": "404 post er ostitto lukay; 403 dile ta confirm hoye jeto."
+  },
+  {
+    "q": "Feed `visibility = PUBLIC OR author_id = me` er bodole `UNION ALL` diye duita SELECT keno use kore?",
+    "options": ["Prisma OR support kore na", "Protita branch nijer sorted index e hete N row e thame; OR ekta index order e use korte pare na", "Duplicate muchte", "UNION ALL nijei sort kore"],
+    "answer": 1,
+    "explain": "Duita index holo (visibility, created_at, id) ar (author_id, visibility, created_at, id)."
+  },
+  {
+    "q": "Feed cursor er bhitore ki thake?",
+    "options": ["Page number", "Ekta OFFSET", "Shesh item er createdAt ar id er base64url JSON", "User er id"],
+    "answer": 2,
+    "explain": "Keyset: porer page holo (created_at, id) < cursor emon row."
+  },
+  {
+    "q": "Post like kivabe idempotent kora hoyeche?",
+    "options": ["Ekta toggle endpoint", "Ekta Redis lock", "Client button disable kore", "PUT/DELETE, (post_id, user_id) composite primary key ar skipDuplicates shoho createMany"],
+    "answer": 3,
+    "explain": "Ditiyo like kichu insert kore na, tai count 0 ar counter bare na."
+  },
+  {
+    "q": "Optimistic like mutation e `onError` ki kore?",
+    "options": ["onMutate e rakha post ferot boshay ar toast dekhay", "Chirokal retry kore", "Page reload kore", "Kichu na"],
+    "answer": 0,
+    "explain": "onMutate { before } ferot dey; onError seta protita cached list e abar patch kore."
+  },
+  {
+    "q": "User ekta reply er reply dilo. Notun comment er `parentId` ki hoy?",
+    "options": ["Reply er id", "null", "Top-level (root) comment er id", "Post id"],
+    "answer": 2,
+    "explain": "rootId = parent.parentId ?? parent.id reply ke ek level e rakhe."
+  },
+  {
+    "q": "4 ta reply shoho ekta top-level comment delete korle post er commentCount koto kome?",
+    "options": ["1", "5", "4", "0"],
+    "answer": 1,
+    "explain": "removed = 1 + replyCount, karon ON DELETE CASCADE e reply gulo-o jay."
+  },
+  {
+    "q": "FANOUT_FOLLOWER_LIMIT er beshi follower er author ke write e fan-out kora hoy na keno?",
+    "options": ["Ora kom post kore", "Redis nished kore", "Tader post private", "Protita post e dosh lakh timeline e lekha scale kore na, tai tader post read er shomoy merge hoy"],
+    "answer": 3,
+    "explain": "Hybrid fan-out: shadharon author write e, celebrity read e."
+  },
+  {
+    "q": "`FOR UPDATE SKIP LOCKED` Postgres job queue ke ki dey?",
+    "options": ["Onek worker ekshathe alada job claim korte pare, opekkha ba duibar process chara", "Druto insert", "Automatic retry", "Priority onujayi order"],
+    "answer": 0,
+    "explain": "Lock kora row onno worker block na hoye skip kore."
+  }
+]

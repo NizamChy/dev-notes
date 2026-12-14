@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Public (publishable) key দিয়ে browser কেন orders table পড়তে পারে না?",
+    "options": ["Table private schema-তে", "RLS on, কোনো policy নেই, তাই anon আর authenticated role কিছুই পায় না", "Login-এর পরে key expire হয়", "Netlify request block করে"],
+    "answer": 1,
+    "explain": "Row-level security on আর কোনো policy বানানো হয়নি। শুধু service role (secret key, শুধু server-এ) RLS bypass করে।"
+  },
+  {
+    "q": "Cart localStorage-এ কী save করে?",
+    "options": ["slug, weight label আর qty", "slug, দাম আর qty", "পুরো product object", "কিছুই না, cart Supabase-এ"],
+    "answer": 0,
+    "explain": "শুধু slug, label আর qty। দাম, নাম আর stock limit প্রতিটা render-এ server data থেকে বের হয়।"
+  },
+  {
+    "q": "placeOrder প্রতিটা line-এর দাম কোথা থেকে নেয়?",
+    "options": ["Hidden price input থেকে", "localStorage থেকে", "getProducts() থেকে, server-এর catalog", "Telegram message থেকে"],
+    "answer": 2,
+    "explain": "Server catalog থেকে প্রতিটা line-এর দাম আবার হিসাব করে। Browser যা পাঠায় তা edit করা যায়।"
+  },
+  {
+    "q": "JS থেকে দুটো insert না করে place_order Postgres function দিয়ে order save কেন?",
+    "options": ["Function লেখা দ্রুত", "UUID পাওয়ার জন্য", "JS client row insert করতে পারে না", "Order, item আর stock change এক transaction-এ, হয় সব নয় কিছুই না"],
+    "answer": 3,
+    "explain": "দুটো আলাদা call item ছাড়া order রেখে দিতে পারে। এক function = এক transaction।"
+  },
+  {
+    "q": "দুজন customer একসাথে শেষ packet কিনলে কী হয়?",
+    "options": ["দুটো order-ই save, stock -1", "প্রথম customer-এর cart খালি হয়", "দ্বিতীয় order stock শূন্যের নিচে নামায়, place_order out_of_stock raise করে rollback করে", "Admin-কে বেছে নিতে হয়"],
+    "answer": 2,
+    "explain": "place_order stock কমায়, তারপর কোনো counted variant শূন্যের নিচে কিনা দেখে raise করে। পুরো order rollback।"
+  },
+  {
+    "q": "Checkout loop-এ Postgres error code 23505 হলে কী হয়?",
+    "options": ["Order error দিয়ে fail", "নতুন random order number দিয়ে আবার try", "Cart clear", "Stock ফেরত"],
+    "answer": 1,
+    "explain": "23505 হলো unique violation: order number আগে থেকেই আছে। Loop ৪টা পর্যন্ত নতুন number try করে।"
+  },
+  {
+    "q": "Variant-এ `stock` key না থাকলে মানে কী?",
+    "options": ["গোনা হয় না, সবসময় available", "Stock 0", "Sold out", "Shop থেকে লুকানো"],
+    "answer": 0,
+    "explain": "isCounted() numeric stock দেখে। না থাকলে weight সবসময় order করা যায়, আর adjust_stock তাকে ছোঁয় না।"
+  },
+  {
+    "q": "Order tracking অজানা order আর ভুল phone-এ একই error কেন দেখায়?",
+    "options": ["Code ছোট রাখতে", "Phone optional", "Supabase একটা error দেয়", "যাতে কেউ probe করে জানতে না পারে কোন order number আছে"],
+    "answer": 3,
+    "explain": "আলাদা message বলে দিত যে order আছে। এক message কিছুই ফাঁস করে না।"
+  },
+  {
+    "q": "Admin edit-এর পর shop page সাথে সাথে update হয় কীভাবে?",
+    "options": ["60 second-এর cacheLife", "Admin action-এ updateTag(PRODUCTS_TAG)", "Netlify-এ পুরো rebuild", "Browser-এ router.refresh()"],
+    "answer": 1,
+    "explain": "Loader \"use cache\" + cacheTag(\"products\") + cacheLife(\"max\") use করে। updateTag দরকারমতো tag clear করে।"
+  },
+  {
+    "q": "src/proxy.ts-এর কাজ কী?",
+    "options": ["প্রতিটা page-এ ADMIN_EMAILS allowlist check", "Browser-এর সব Supabase call proxy করা", "/admin route-এ admin session cookie refresh আর logout visitor-কে redirect", "Order-এর দাম আবার হিসাব"],
+    "answer": 2,
+    "explain": "/admin/*-এর জন্য optimistic layer। আসল check (JWT + allowlist) প্রতিটা page আর action-এ requireAdmin()।"
+  },
+  {
+    "q": "প্রতিটা admin server action কেন requireAdmin() দিয়ে শুরু?",
+    "options": ["Server action public HTTP endpoint, button লুকানো security না", "Admin-এর email দেখানোর জন্য", "Next.js-এর নিয়ম", "Cache refresh-এর জন্য"],
+    "answer": 0,
+    "explain": "যে কেউ server action-এ POST করতে পারে। Action নিজেই caller verify করবে।"
+  },
+  {
+    "q": "Order cancelled থেকে আবার pending-এ গেলে set_order_status কী করে?",
+    "options": ["Stock-এ কিছু না", "Item stock-এ ফেরত দেয়", "Order item delete করে", "আবার stock থেকে বের করে, 0-এর নিচে না"],
+    "answer": 3,
+    "explain": "Reopen adjust_stock(id, -1, true) call করে। Clamp count 0 বা বেশি রাখে।"
+  },
+  {
+    "q": "Admin order search , ( ) % * কে space দিয়ে বদলায় কেন?",
+    "options": ["বাংলা text-এ ilike ভাঙে", "Query দ্রুত করতে", "PostgREST-এর or() filter syntax-এ এগুলোর মানে আছে, raw input filter বদলাতে পারত", "Supabase comma reject করে"],
+    "answer": 2,
+    "explain": "or() filter string নেয়। Comma নতুন condition শুরু করত। এগুলো ফেললে input plain text থাকে।"
+  },
+  {
+    "q": "dashboard_stats কেন generate_series আর left join use করে?",
+    "options": ["যাতে শূন্য order-এর দিনও daily chart-এ থাকে", "Order sort করতে", "Time zone বদলাতে", "Customer গুনতে"],
+    "answer": 0,
+    "explain": "Order group করলে শুধু order থাকা দিন আসে। generate_series প্রতিটা দিন দেয়, left join total ভরে।"
+  }
+]

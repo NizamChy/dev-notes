@@ -1,0 +1,11 @@
+{
+  "title": "Playwright Starter Kit",
+  "summary": {
+    "en": "A Playwright + TypeScript end-to-end starter kit with 20 working tests against a real Next.js shop demo. Covers the config and its three projects, page objects with a shared base class, custom fixtures, logging in once with a setup project and storageState, accessible locators and web-first assertions, test data builders, and a sharded GitHub Actions pipeline that merges blob reports into one HTML report.",
+    "banglish": "Playwright + TypeScript diye banano ekta end-to-end starter kit, ekta real Next.js shop demo er upor 20 ta chalu test shoho. Config ar tar tin ta project, shared base class shoho page object, custom fixture, setup project ar storageState diye ekbar login, accessible locator ar web-first assertion, test data builder, ar sharded GitHub Actions pipeline jeta blob report jor kore ekta HTML report banay, shob ache.",
+    "bn": "Playwright + TypeScript দিয়ে বানানো একটা end-to-end starter kit, একটা real Next.js shop demo-র উপর 20টা চালু test সহ। Config আর তার তিনটা project, shared base class সহ page object, custom fixture, setup project আর storageState দিয়ে একবার login, accessible locator আর web-first assertion, test data builder, আর sharded GitHub Actions pipeline যেটা blob report জোড়া দিয়ে একটা HTML report বানায়, সবই আছে।"
+  },
+  "tags": ["Playwright", "TypeScript", "E2E Testing", "Page Object Model", "GitHub Actions", "SQA"],
+  "links": [{ "label": "Playwright docs", "url": "https://playwright.dev" }],
+  "updated": "2026-12-15"
+}

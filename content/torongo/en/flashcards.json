@@ -1,0 +1,18 @@
+[
+  { "q": "Torongo in one line?", "a": "A static live TV website: thousands of free, official channels, played in the browser straight from each broadcaster. Astro + Preact, no server, data rebuilt daily in GitHub Actions." },
+  { "q": "Where does the channel list come from?", "a": "The open iptv-org database (iptv-org.github.io/api: channels, streams, feeds, logos, countries, categories, blocklist), plus official YouTube live channels from scripts/youtube.json." },
+  { "q": "The static filter rules?", "a": "https only, no user_agent/referrer, no NSFW, no closed/replaced, not on iptv-org's blocklist, not a paid network from exclude.json." },
+  { "q": "What does the health check verify?", "a": "Status OK, CORS (`*` or our origin), still https after redirects, body has #EXTM3U, no http:// variant lines. 12 s timeout, 48 at a time." },
+  { "q": "What is --no-check / data:quick?", "a": "Reuses the saved check results from node_modules/.cache/torongo-status.json instead of fetching every stream again. Used locally and on push builds." },
+  { "q": "Channel tuple format?", "a": "[num, id, name, country, categoryIndexes[], logo, streams[], quality, flags]. decode() in src/lib/channels.ts turns it into a typed object." },
+  { "q": "Flag bits?", "a": "1 geo-blocked, 2 not 24/7, 4 plays from YouTube, 8 has a TV guide." },
+  { "q": "Load order on the Live TV page?", "a": "meta.json first (preloaded). channels.json and map.json when scrolled near (IntersectionObserver). One guide shard when a channel with a guide plays." },
+  { "q": "How is popularity scored?", "a": "Wikidata sitelinks: how many Wikipedia languages cover the channel. Matched by website domain (split across shared sites) or by normalised name + country. Cached." },
+  { "q": "Why are channel numbers stable?", "a": "They are assigned in country + name order before the popularity sort, so ranking changes don't renumber channels." },
+  { "q": "How is a YouTube live channel played?", "a": "Stored as yt:<channelId>; the page embeds youtube-nocookie.com/embed/live_stream?channel=… and sends mute/unMute with postMessage." },
+  { "q": "usePlayer in short?", "a": "Try up to 3 links; native HLS or hls.js/light via dynamic import; 15 s timeout; success on FRAG_BUFFERED; jump to the top level; a token ignores stale calls; onFail when all fail." },
+  { "q": "How is the TV guide built?", "a": "Gzipped XMLTV from epgshare01 streamed through createGunzip, parsed with regexes chunk by chunk, matched by name (+country), window -1 h to +36 h, times in minutes, 64 shards by hash." },
+  { "q": "How do favorites work without an account?", "a": "localStorage (torongo:favorites, torongo:recent max 20). Reads are validated and wrapped in try/catch; links are refreshed from today's channels.json by id." },
+  { "q": "How does the movies page keep the TMDB token secret?", "a": "Only build-movies.mjs uses TMDB_TOKEN, in CI. It writes static home.json and 16 detail shards; the browser only fetches those." },
+  { "q": "How is the site deployed?", "a": "deploy.yml on push and daily cron: restore caches, build data and movies, build twice (GitHub Pages /torongo with REDIRECT_TO, Cloudflare Pages with BASE=/), deploy both." }
+]

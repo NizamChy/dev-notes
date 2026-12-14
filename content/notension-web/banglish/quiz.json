@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Web app API er nijer URL na diye `/api-proxy/<service>/...` call kore keno?",
+    "options": ["Search engine theke API lukate", "Jate HTTP-only session cookie first-party hoy", "Karon Hono CORS shamlate pare na", "CDN e shob response cache korte"],
+    "answer": 1,
+    "explain": "next.config.mjs er rewrite request ke site er nijer domain e rakhe, tai login cookie first-party, third-party hisebe block hoy na."
+  },
+  {
+    "q": "`store` table er `location` column e ki thake?",
+    "options": ["Address er JSON object", "Latitude ar longitude theke generate kora PostGIS geography point", "Google Maps place id", "District er nam"],
+    "answer": 1,
+    "explain": "Eta generated column: ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography, GiST index shoho."
+  },
+  {
+    "q": "`geography` value e `ST_Distance` kon unit e dey?",
+    "options": ["Degree", "Kilometre", "Meter", "Mile"],
+    "answer": 2,
+    "explain": "Geography te PostGIS prithibir upor mape ar meter dey. Query ta int e round kore."
+  },
+  {
+    "q": "Checkout order body te `totalAmount` pathay. API eta diye ki kore?",
+    "options": ["Order total hisebe save kore", "Mile kina check kore, na mille reject", "Bad diye store er ekhonkar dam theke total hishab kore", "Er upor VAT jog kore"],
+    "answer": 2,
+    "explain": "Browser er amount edit kora jay. API oi store theke item abar load kore shared orderTotals rule use kore."
+  },
+  {
+    "q": "GRO-20261120-2001 er moto order code er cholti number kothay theke ashe?",
+    "options": ["Math.random()", "Order table er row gune", "Postgres sequence (nextval)", "Ekhonkar timestamp"],
+    "answer": 2,
+    "explain": "order_number_seq ekta Postgres sequence, jeta atomic, tai eki shathe duita order kokhono eki number pay na."
+  },
+  {
+    "q": "Duijon patient eki doctor serial number pay na, API eta kivabe thekay?",
+    "options": ["Booking er majhe setTimeout", "Transaction er bhitore SELECT ... FOR UPDATE diye chamber row lock kore", "Frontend button disable kore", "Serial number random"],
+    "answer": 1,
+    "explain": "Ditiyo booking lock er jonno wait kore, tarpor booked serial abar gune ashol number dekhe."
+  },
+  {
+    "q": "CHECK constraint `user_role_scope` ki badhyo kore?",
+    "options": ["Protita user er thik ekta role", "Store role e store_id thakte hobe ar global role e thakbe na", "Shudhu super_admin er store thakte pare", "Customer staff hote pare na"],
+    "answer": 1,
+    "explain": "merchant_owner / manager / staff e store_id lage; admin ba rider er moto global role e thake na."
+  },
+  {
+    "q": "SMS provider chara OTP response e ferot ashe. Kon account er jonno eta bondho?",
+    "options": ["Kono na", "Demo customer", "Customer chara onno (staff) role ache emon je kono account", "Notun account"],
+    "answer": 2,
+    "explain": "hasStaffRole FORBIDDEN throw kore, tai echo kora code diye keu staff hoye dhukte pare na. Staff phone + password use kore."
+  },
+  {
+    "q": "Demo mode e POST kokhon sample data te fallback kore?",
+    "options": ["Je kono error e", "500 error e", "Shudhu 502/503 ba pure network error e", "Kokhono na"],
+    "answer": 2,
+    "explain": "500 mane write hoye gechhe hote pare. Tokhon fallback korle nokol success dekhabe ba order duibar hote pare."
+  },
+  {
+    "q": "Production e live response contract bhangle web app er `validate()` ki kore?",
+    "options": ["Throw kore error page dekhay", "Endpoint proti ekbar warning log kore data ferot dey", "Request retry kore", "Demo mode e chole jay"],
+    "answer": 1,
+    "explain": "Strict (ContractError throw) shudhu development e live answer e; production e warn, jate user bhanga page na pay."
+  },
+  {
+    "q": "Zustand store gula `skipHydration: true` use kore keno?",
+    "options": ["Memory bachate", "Jate StoreProvider effect e load kore ar age purono Redux data migrate kora jay", "Karon persist Next.js e chole na", "localStorage bondho korte"],
+    "answer": 1,
+    "explain": "hydrateStores() shob store ek shathe rehydrate kore, migrate kora gula notun key te lekhe, tarpor purono persist:root muche fele."
+  },
+  {
+    "q": "QueryClient er retry function 4xx e false dey keno?",
+    "options": ["4xx shob shomoy network problem", "Missing shop ba product retry te asbe na, ar retry not-found page deri koray", "TanStack Query POST retry korte pare na", "Battery bachate"],
+    "answer": 1,
+    "explain": "Network ar 5xx error 3 bar porjonto retry; client error final."
+  },
+  {
+    "q": "Cart e store A er item thakte customer store B theke item add korle ki hoy?",
+    "options": ["Duita store ek order e jay", "Item chupchap bad jay", "Store-switch prompt age jiggesh kore, tarpor cart khali kore", "API order bhag kore"],
+    "answer": 2,
+    "explain": "requestStoreSwitch confirm chay; confirm korle cart khali hoy ar notun item notun store shoho save hoy."
+  },
+  {
+    "q": "API test PostGIS shoho Postgres database kivabe pay?",
+    "options": ["CI te Docker", "Shared Neon test branch", "Memory te PGlite (WebAssembly te Postgres)", "SQLite"],
+    "answer": 2,
+    "explain": "URL chara createDb({}) PostGIS extension shoho in-memory PGlite chalu kore, tai test e kichu install lage na."
+  }
+]

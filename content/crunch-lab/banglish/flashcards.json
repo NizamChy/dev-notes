@@ -1,0 +1,20 @@
+[
+  { "q": "Crunch Lab e kon tool ki kore?", "a": "GSAP ScrollTrigger: pinned scroll story. Lenis: smooth scroll. Motion: UI, spring, drag, enter/exit. React Three Fiber: 3D intro. Zustand: basket, sound, urte thaka bag." },
+  { "q": "Lenis ar ScrollTrigger kivabe sync?", "a": "lenis.on(\"scroll\", ScrollTrigger.update), ar gsap.ticker theke lenis.raf(time * 1000) call, tai duijon ek loop e." },
+  { "q": "gsap.ticker.lagSmoothing(0) keno?", "a": "Jate lomba frame er poreo scroll-linked animation asol scroll er pichone na pore." },
+  { "q": "ScrollTrigger.config({ ignoreMobileResize: true }) keno?", "a": "Mobile address bar viewport er size bodlay; tate refresh hole pinned section laph dey." },
+  { "q": "pin bonam scrub?", "a": "pin trigger cholakalin section fixed rakhe (spacer shoho). scrub timeline progress ke scroll position e bandhe; scrub: 1 e 1 s smoothing." },
+  { "q": "useGSAP ki dey?", "a": "Code er charpashe ekta gsap.context(), unmount e revert: tween, trigger, pin spacer, inline style porishkar. scope selector ke shimito kore." },
+  { "q": "autoAlpha?", "a": "opacity ar visibility. 0 te element visibility: hidden o, tai click kora jay na." },
+  { "q": "Inside timeline e step gulo kivabe boshano?", "a": "Absolute position parameter: step 1 0 te, step 2 2 te, step 3 4 e, burst 6 theke 7.2. Ekta number bodlalei retime." },
+  { "q": "Bag pechon dike kivabe ulte?", "a": "preserve-3d parent e duita face, pechon ta age theke 180° ghurano, duitatei backface-visibility: hidden; GSAP rotateY tween kore." },
+  { "q": "Burst e function-based value?", "a": "x: (i) => `${chips[i].x}vw` protita target e chole, tai ekta tween 70 ta chip ke alada dike pathay." },
+  { "q": "Seeded random keno?", "a": "Chip size HTML e thake; ek-i seed server ar client e ek-i value dey, tai hydration mismatch nai." },
+  { "q": "3D chip er shape kivabe banano?", "a": "Ekta RingGeometry, protita vertex bakano: kinaray wobble, z = saddle (x² − y²) + sine ridge − cup; tarpor computeVertexNormals." },
+  { "q": "InstancedMesh + useFrame pattern?", "a": "Shob chip ek draw call e. useFrame e shadharon data update, bar bar use kora Object3D e copy, setMatrixAt, tarpor instanceMatrix.needsUpdate = true. React render nai." },
+  { "q": "Intro scroll bug ar fix?", "a": "Interval chirokal protita 50 ms e lenis.stop() call korto (Intro unmount hoy na). Fix: Lenis thakle ekbar stop, tarpor callback er bhitore clearInterval." },
+  { "q": "Parallax e useState er bodle motion value keno?", "a": "useMotionValue.set() re-render kore na; useSpring/useTransform value banay ar Motion sorashori DOM e lekhe." },
+  { "q": "Bag basket e kivabe ure?", "a": "Zustand from/to rect rakhe; ekta motion value p 0→1 quadratic bezier e x/y chalay (control point 220px upore), shathe scale, rotate, opacity." },
+  { "q": "Phone e mul performance kat?", "a": "Blur filter ar blend-mode grain nai, odrishyo boro ring bad, idle pulse nai, 28 ta burst chip, DPR cap shoho kom low-poly 3D chip, drop-shadow er bodle floor shadow." },
+  { "q": "Reduced motion er obostha?", "a": "Shudhu CSS animation/transition chhoto hoy. Porer dhap: MotionConfig reducedMotion=\"user\", gsap.matchMedia(), 3D intro skip." }
+]

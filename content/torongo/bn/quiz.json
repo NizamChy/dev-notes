@@ -1,0 +1,86 @@
+[
+  {
+    "q": "Torongo-র video কোথা থেকে আসে?",
+    "options": ["Torongo-র নিজের server থেকে, যেটা re-stream করে", "সরাসরি প্রতিটা broadcaster-এর HLS stream, বা YouTube-এর embed থেকে", "একটা CDN থেকে যেটা video cache করে", "Service worker cache থেকে"],
+    "answer": 1,
+    "explain": "Video কখনো site-এর মধ্য দিয়ে যায় না। Browser broadcaster-এর stream সরাসরি চালায়, YouTube channel হলে YouTube-এর player।"
+  },
+  {
+    "q": "iptv-org-এ `user_agent` বা `referrer` থাকা stream বাদ দেওয়া হয় কেন?",
+    "options": ["এগুলো সবসময় paid channel", "Web page ঐ header set করতে পারে না, তাই stream কখনো চলবে না", "এগুলো খুব ধীর", "এগুলো HLS না"],
+    "answer": 1,
+    "explain": "এসব stream-এ বিশেষ request header লাগে। Browser page custom User-Agent বা Referer পাঠাতে পারে না, তাই fail করবে।"
+  },
+  {
+    "q": "নিচের কোনটা build time-এর health check-এর অংশ না?",
+    "options": ["Response CORS দেয় (`*` বা আমাদের origin)", "Body-তে `#EXTM3U` আছে", "শেষ URL এখনো https", "Stream 60 সেকেন্ড চলে"],
+    "answer": 3,
+    "explain": "Check শুধু playlist fetch করে: status, CORS, redirect-এর পর https, #EXTM3U, আর http:// variant line না। Video চালায় না।"
+  },
+  {
+    "q": "Geo-blocked label-এর একটা stream 403 দিল। Build কী করে?",
+    "options": ["Dead হিসেবে বাদ দেয়", "`geo` mark করে: রাখে, rank কম, Region locked tag", "অন্য দেশ থেকে আবার চেষ্টা করে", "YouTube link দিয়ে বদলে দেয়"],
+    "answer": 1,
+    "explain": "Geo-blocked stream-এ 403/451 মানে নিজের দেশে চলে। Flag 1 সহ রাখা হয় আর non-geo stream-এর পরে sort হয়।"
+  },
+  {
+    "q": "Stream checker `Promise.all(allStreams.map(check))`-এর বদলে একটা index share করা 48 worker কেন ব্যবহার করে?",
+    "options": ["একসাথে সর্বোচ্চ 48 টা connection রাখতে", "কারণ Node-এ Promise.all কাজ করে না", "Random order-এ check করতে", "কয়েকটা CPU thread ব্যবহার করতে"],
+    "answer": 0,
+    "explain": "সব stream map করলে একসাথে হাজার হাজার request যেত। Pool সর্বোচ্চ 48 টা চালু রাখে; JS single-threaded তাই `i++`-এ race হয় না।"
+  },
+  {
+    "q": "Channel tuple-এ `flags & 4` মানে কী?",
+    "options": ["Geo-blocked", "24/7 on air না", "YouTube থেকে চলে", "TV guide আছে"],
+    "answer": 2,
+    "explain": "1 = geo-blocked, 2 = 24/7 না, 4 = YouTube থেকে চলে, 8 = TV guide আছে।"
+  },
+  {
+    "q": "`channels.json` (পুরো list) কখন load হয়?",
+    "options": ["প্রথম page load-এ, সবসময়", "User Every channel-এর কাছে scroll করলে, search-এ focus দিলে, বা channel number type করলে", "শুধু login-এর পর", "কখনো না, HTML-এ inline করা"],
+    "answer": 1,
+    "explain": "প্রথম load-এ শুধু meta.json লাগে। পুরো list IntersectionObserver, search focus বা digit key-এর জন্য অপেক্ষা করে।"
+  },
+  {
+    "q": "YouTube channel video id না রেখে `yt:<channelId>` হিসেবে রাখা হয় কেন?",
+    "options": ["Video id গোপন", "Live stream প্রতিবার restart-এ নতুন video id পায়; `live_stream?channel=` embed সবসময় channel follow করে", "Channel id ছোট", "YouTube video id দিয়ে embed নিষেধ করে"],
+    "answer": 1,
+    "explain": "Build-এর comment সরাসরি বলে: stream নতুন video id নিয়ে restart হলেও channel-এর live embed তাকে follow করে।"
+  },
+  {
+    "q": "`usePlayer`-এর `token` ref কী ঠেকায়?",
+    "options": ["Unauthorised playback", "User অন্য channel-এ চলে যাওয়ার পর আগের ধীর `play()` call-এর screen দখল", "localStorage-এ memory leak", "CORS error"],
+    "answer": 1,
+    "explain": "প্রতিটা play() নতুন number নেয়; প্রতিটা await-এর পর নতুন call শুরু হয়ে থাকলে return করে। Latest request wins।"
+  },
+  {
+    "q": "Page কীভাবে জানে কোন guide file-এ একটা channel-এর programme আছে?",
+    "options": ["64 টা file-ই download করে", "Server API-কে জিজ্ঞেস করে", "`shardOf(id)` হিসাব করে, build-এর একই hash, modulo 64", "Channel tuple-এ file name থাকে"],
+    "answer": 2,
+    "explain": "shardOf scripts/lib/epg.mjs থেকে src/lib/channels.ts-এ copy করা, তাই index file লাগে না।"
+  },
+  {
+    "q": "প্রথম featured row cartoon কেন?",
+    "options": ["Cartoon-এর channel সবচেয়ে বেশি", "Page প্রথম row-এর প্রথম channel নিজে চালায়, তাই সেটা reliable, HD, কখনো geo-lock না আর সবার জন্য ঠিক হতে হবে", "Cartoon-এ CORS লাগে না", "TMDB এগুলোকে সবচেয়ে উপরে রাখে"],
+    "answer": 1,
+    "explain": "Build comment এই row-কে front door বলে: English/Hindi/Bangla, কমপক্ষে 720p, geo-lock না, 24/7 on air।"
+  },
+  {
+    "q": "Build-এর দিন TMDB down থাকলে কী হয়?",
+    "options": ["Movies page খালি থাকে", "Build fail করে, কিছু deploy হয় না", "Cache থেকে শেষ সম্পূর্ণ movie build ফিরিয়ে আনা হয়", "Browser সরাসরি TMDB call করে"],
+    "answer": 2,
+    "explain": "build-movies.mjs প্রতিটা ভালো build node_modules/.cache/torongo-movies-এ copy করে আর TMDB fail করলে সেটা restore করে।"
+  },
+  {
+    "q": "Service worker-এ কোন request cache-first?",
+    "options": ["Live video segment", "`/_astro/`-এর নিচের hash করা file", "data/*.json", "সবকিছু"],
+    "answer": 1,
+    "explain": "Hash করা build file কখনো বদলায় না, তাই cache-first নিরাপদ। Data network-first, আর অন্য origin (video) ধরাই হয় না।"
+  },
+  {
+    "q": "curate.yml push-এর পর `gh workflow run deploy.yml` কেন চালায়?",
+    "options": ["নিরাপত্তার জন্য দুইবার deploy", "Workflow-এর GITHUB_TOKEN দিয়ে করা push অন্য workflow trigger করে না", "কারণ deploy.yml-এ push trigger নেই", "Cache মুছতে"],
+    "answer": 1,
+    "explain": "GITHUB_TOKEN দিয়ে করা push-এ GitHub workflow trigger skip করে (loop ঠেকাতে), তাই deploy নিজে চালু করতে হয়।"
+  }
+]

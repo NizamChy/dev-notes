@@ -1,0 +1,20 @@
+[
+  { "q": "এক line এ kit টা কী?", "a": "Playwright + TypeScript E2E starter kit: Next.js shop demo এর উপর 20টা চালু test, page object, fixture, একবার-login setup আর sharded CI।" },
+  { "q": "playwright.config.ts এর তিনটা project কী?", "a": "setup (login করে, storageState save), storefront (default এ guest), admin (admin baseURL + save করা staff session)। দুইটাই setup এর উপর নির্ভর করে।" },
+  { "q": "BasePage প্রতিটা page object কে কী দেয়?", "a": "একটা `path`, `goto(query)` যেটা navigate করে `expectLoaded()` call করে, আর h1 এর জন্য `heading(name)`।" },
+  { "q": "StorePage বনাম AdminPage?", "a": "StorePage StoreHeader component যোগ করে। AdminPage sidebar, read-only banner, sign-out button, pageSearch() আর navigate() যোগ করে।" },
+  { "q": "Component object কী?", "a": "অনেক page এ share হয় এমন UI অংশের class, যেমন StoreHeader (nav, search, bag আর wishlist count)। Page এটা `header` হিসেবে রাখে।" },
+  { "q": "Page object এ কী থাকবে, কী থাকবে না?", "a": "Locator আর user action, সাথে 'ready' wait। Business assertion spec এ।" },
+  { "q": "`productPage` factory fixture কেন?", "a": "এতে slug লাগে যেটা শুধু test জানে, তাই fixture function দেয়: `productPage(slug).goto()`।" },
+  { "q": "customerTest কী?", "a": "`test.extend({ storageState: authFile.customer })`: একই fixture, কিন্তু browser customer হিসেবে signed in অবস্থায় শুরু।" },
+  { "q": "auth.setup.ts এ cookie count assert কেন?", "a": "Login চুপচাপ fail করলে খালি session file save হতো, আর পরের প্রতিটা test confusing error এ fail করত।" },
+  { "q": "Password set না থাকলে কী হয়?", "a": "USE_DEMO_LOGIN true হলে setup demo এর one-click account button এ click করে; না হলে password চেয়ে পরিষ্কার error throw করে।" },
+  { "q": "কোন file process.env পড়ে?", "a": "শুধু src/config/env.ts। dotenv দিয়ে .env load করে, TEST_ENV preset বাছে, আর typed `env` object export করে।" },
+  { "q": "Kit এ locator এর priority?", "a": "getByRole, getByLabel, getByText, তারপর কিছু না মিললে getByTestId (data-testid)। CSS class না; XPath শুধু ছোট sibling hop।" },
+  { "q": "Form error এর জন্য `getByRole('main').getByRole('alert')` কেন?", "a": "Next.js একটা page-wide route announcer ও render করে role=alert দিয়ে। main এ scope করলে ওটা বাদ পড়ে।" },
+  { "q": "buildShopper() কী return করে?", "a": "Unique tag আর valid বাংলাদেশি mobile সহ একটা fresh, valid shopper। Negative test এ field override: buildShopper({ phone: '12345' })।" },
+  { "q": "CI shard কীভাবে একটা report হয়?", "a": "প্রতিটা shard blob report লিখে upload করে; merge-reports সব download করে `merge-reports --reporter html` চালায়, playwright-report upload করে (14 দিন)।" },
+  { "q": "কোন reporter কোথায় চলে?", "a": "Local: html (open never) + list। CI: blob + github + list।" },
+  { "q": "Test stable রাখে এমন চারটা ESLint rule বলো।", "a": "no-floating-promises (missing await), playwright/no-wait-for-timeout, playwright/no-force-option, playwright/expect-expect।" },
+  { "q": "Kit এ কী নেই (সৎ সীমা)?", "a": "শুধু Chromium, আলাদা API test layer নেই, আর shared public demo তে চলে যার data বদলাতে পারে।" }
+]
